@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Ubuntu 使用 APT 管理软件的完整过程</title>
+  <desc id="desc">软件源保存可用软件包，apt update 更新本地索引，apt search 和 apt show 查询软件，apt install 安装到系统，命令和版本验证成功后，可用 apt upgrade 更新，或用 remove、purge 和 autoremove 卸载清理。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.13"/>
+    </filter>
+    <style>
+      .title { font: 700 30px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .heading { font: 700 19px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .body { font: 400 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #334155; }
+      .code { font: 600 15px Consolas,'Microsoft YaHei',monospace; fill: #0f172a; }
+      .step { font: 700 15px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #ffffff; }
+      .small { font: 400 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">Ubuntu 使用 APT 管理软件</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">先更新索引，再查询和安装；最后按原安装方式卸载</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="125" width="210" height="130" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+    <circle cx="95" cy="165" r="23" fill="#4f46e5"/>
+    <text x="95" y="171" text-anchor="middle" class="step">1</text>
+    <text x="130" y="160" class="heading">Ubuntu 软件源</text>
+    <text x="80" y="203" class="body">服务器上的包和版本</text>
+    <text x="80" y="230" class="code">/etc/apt/sources...</text>
+  </g>
+
+  <line x1="265" y1="190" x2="335" y2="190" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="125" width="210" height="130" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="390" cy="165" r="23" fill="#2563eb"/>
+    <text x="390" y="171" text-anchor="middle" class="step">2</text>
+    <text x="425" y="160" class="heading">更新本地索引</text>
+    <text x="375" y="205" class="code">sudo apt update</text>
+    <text x="375" y="232" class="body">不安装、不升级程序</text>
+  </g>
+
+  <line x1="560" y1="190" x2="630" y2="190" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="645" y="125" width="210" height="130" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <circle cx="685" cy="165" r="23" fill="#ea580c"/>
+    <text x="685" y="171" text-anchor="middle" class="step">3</text>
+    <text x="720" y="160" class="heading">查询软件包</text>
+    <text x="670" y="203" class="code">apt search 名称</text>
+    <text x="670" y="230" class="code">apt show 包名</text>
+  </g>
+
+  <line x1="855" y1="190" x2="925" y2="190" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="940" y="125" width="210" height="130" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+    <circle cx="980" cy="165" r="23" fill="#ca8a04"/>
+    <text x="980" y="171" text-anchor="middle" class="step">4</text>
+    <text x="1015" y="160" class="heading">安装软件包</text>
+    <text x="965" y="205" class="code">sudo apt install</text>
+    <text x="965" y="232" class="body">读取变更清单后确认</text>
+  </g>
+
+  <line x1="1045" y1="255" x2="1045" y2="330" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="750" y="345" width="400" height="135" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <circle cx="795" cy="390" r="23" fill="#059669"/>
+    <text x="795" y="396" text-anchor="middle" class="step">5</text>
+    <text x="835" y="383" class="heading">验证确实可用</text>
+    <text x="785" y="425" class="code">command -v 程序　程序 --version</text>
+    <text x="785" y="454" class="body">安装过程无错误 + 路径存在 + 能运行</text>
+  </g>
+
+  <path d="M750 412 H635" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="345" width="270" height="135" rx="16" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2"/>
+    <text x="485" y="382" text-anchor="middle" class="heading">以后需要更新</text>
+    <text x="385" y="420" class="code">sudo apt update</text>
+    <text x="385" y="449" class="code">sudo apt upgrade</text>
+  </g>
+
+  <path d="M950 480 C950 540 725 540 725 595" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="180" y="610" width="840" height="105" rx="16" fill="#fff1f2" stroke="#fb7185" stroke-width="2"/>
+    <text x="230" y="650" class="heading">不再需要时，三种动作分开选择</text>
+    <text x="230" y="684" class="code">apt remove：保留系统配置　 apt purge：连系统配置移除　 autoremove：清理孤立依赖</text>
+  </g>
+
+  <text x="600" y="744" text-anchor="middle" class="small">APT、Snap、Python 虚拟环境和手工脚本各有自己的卸载入口，不能混用</text>
+</svg>

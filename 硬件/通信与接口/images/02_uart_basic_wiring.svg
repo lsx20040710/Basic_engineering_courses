@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">UART 的 TX、RX 和 GND 基本接线</title>
+  <desc id="desc">设备 A 的 TX 连接设备 B 的 RX，设备 B 的 TX 连接设备 A 的 RX，两端 GND 相连作为共同电压参考。本图仅适用于逻辑电平兼容的普通 TTL 或 CMOS UART。</desc>
+  <defs>
+    <style>
+      .title { font: 700 30px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .device-title { font: 700 23px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .pin { font: 700 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .pin-note { font: 14px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #486581; }
+      .wire-label { font: 17px "Microsoft YaHei", "Segoe UI", sans-serif; }
+      .note { font: 18px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #7c2d12; }
+    </style>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2878b5"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#49a078"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="470" fill="#f7fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">UART 最基本接线：TX 接 RX，RX 接 TX，GND 共地</text>
+
+  <rect x="55" y="95" width="265" height="240" rx="14" fill="#dbeafe" stroke="#2878b5" stroke-width="2"/>
+  <text x="187.5" y="134" text-anchor="middle" class="device-title">设备 A</text>
+  <rect x="200" y="157" width="92" height="48" rx="8" fill="#ffffff" stroke="#2878b5" stroke-width="2"/>
+  <rect x="200" y="217" width="92" height="48" rx="8" fill="#ffffff" stroke="#49a078" stroke-width="2"/>
+  <rect x="200" y="277" width="92" height="48" rx="8" fill="#ffffff" stroke="#627d98" stroke-width="2"/>
+  <text x="246" y="178" text-anchor="middle" class="pin">TX</text>
+  <text x="246" y="197" text-anchor="middle" class="pin-note">发送</text>
+  <text x="246" y="238" text-anchor="middle" class="pin">RX</text>
+  <text x="246" y="257" text-anchor="middle" class="pin-note">接收</text>
+  <text x="246" y="298" text-anchor="middle" class="pin">GND</text>
+  <text x="246" y="317" text-anchor="middle" class="pin-note">参考地</text>
+
+  <rect x="880" y="95" width="265" height="240" rx="14" fill="#dcfce7" stroke="#49a078" stroke-width="2"/>
+  <text x="1012.5" y="134" text-anchor="middle" class="device-title">设备 B</text>
+  <rect x="908" y="157" width="92" height="48" rx="8" fill="#ffffff" stroke="#2878b5" stroke-width="2"/>
+  <rect x="908" y="217" width="92" height="48" rx="8" fill="#ffffff" stroke="#49a078" stroke-width="2"/>
+  <rect x="908" y="277" width="92" height="48" rx="8" fill="#ffffff" stroke="#627d98" stroke-width="2"/>
+  <text x="954" y="178" text-anchor="middle" class="pin">RX</text>
+  <text x="954" y="197" text-anchor="middle" class="pin-note">接收</text>
+  <text x="954" y="238" text-anchor="middle" class="pin">TX</text>
+  <text x="954" y="257" text-anchor="middle" class="pin-note">发送</text>
+  <text x="954" y="298" text-anchor="middle" class="pin">GND</text>
+  <text x="954" y="317" text-anchor="middle" class="pin-note">参考地</text>
+
+  <line x1="292" y1="181" x2="898" y2="181" stroke="#2878b5" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="595" y="166" text-anchor="middle" class="wire-label" fill="#2878b5">设备 A 发送给设备 B</text>
+
+  <line x1="908" y1="241" x2="302" y2="241" stroke="#49a078" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <text x="605" y="226" text-anchor="middle" class="wire-label" fill="#357a57">设备 B 发送给设备 A</text>
+
+  <line x1="292" y1="301" x2="908" y2="301" stroke="#627d98" stroke-width="3"/>
+  <text x="600" y="286" text-anchor="middle" class="wire-label" fill="#486581">共同电压参考</text>
+
+  <rect x="120" y="365" width="960" height="76" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+  <text x="600" y="397" text-anchor="middle" class="note">
+    <tspan>本图只适用于逻辑电平兼容的普通 </tspan>
+    <tspan font-weight="700">TTL/CMOS UART</tspan>
+    <tspan>。</tspan>
+    <tspan x="600" dy="27">RS-232、RS-485 或不同电压设备需要相应收发器或电平转换。</tspan>
+  </text>
+</svg>

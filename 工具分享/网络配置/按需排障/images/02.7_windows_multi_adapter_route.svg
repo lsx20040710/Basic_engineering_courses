@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 多网卡路由选择</title>
+  <desc id="desc">展示 Windows 路由表如何把机器人网段交给 ROV 专用网卡，把互联网流量交给 Wi-Fi，以及 TUN 错误接管本地网段时的异常路径。</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#15803d"/></marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .box-title { font-size: 23px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; fill: #4b5563; }
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#f8fafc"/>
+  <text x="700" y="52" text-anchor="middle" class="title">目标 IP 先查路由表，再决定使用哪块网卡</text>
+  <text x="700" y="84" text-anchor="middle" class="subtitle">接口名称只是标签；真正要核对的是目标前缀、接口、源地址和下一跳</text>
+
+  <rect x="65" y="150" width="280" height="150" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="205" y="188" text-anchor="middle" class="box-title">应用程序</text>
+  <text x="205" y="226" text-anchor="middle" class="body">QGC / 浏览器 / ping</text>
+  <text x="205" y="260" text-anchor="middle" class="small">只给出目标：192.168.2.2</text>
+
+  <rect x="520" y="125" width="360" height="210" rx="18" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="700" y="166" text-anchor="middle" class="box-title">Windows 路由表</text>
+  <line x1="550" y1="185" x2="850" y2="185" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="555" y="220" class="body">192.168.2.0/24</text>
+  <text x="842" y="220" text-anchor="end" class="body" fill="#2563eb">→ ROV 网卡</text>
+  <text x="555" y="258" class="body">0.0.0.0/0</text>
+  <text x="842" y="258" text-anchor="end" class="body" fill="#15803d">→ Wi-Fi 网关</text>
+  <text x="555" y="296" class="body" fill="#dc2626">异常的更具体规则</text>
+  <text x="842" y="296" text-anchor="end" class="body" fill="#dc2626">→ TUN</text>
+
+  <path d="M345 225 H505" stroke="#334155" stroke-width="4" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="425" y="210" text-anchor="middle" class="small">查找最长匹配前缀</text>
+
+  <rect x="1040" y="105" width="285" height="145" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="1182" y="145" text-anchor="middle" class="box-title">ROV 专用网卡</text>
+  <text x="1182" y="182" text-anchor="middle" class="body">192.168.2.1/24</text>
+  <text x="1182" y="216" text-anchor="middle" class="small">同网段直连，不经网关</text>
+
+  <rect x="1040" y="305" width="285" height="145" rx="18" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+  <text x="1182" y="345" text-anchor="middle" class="box-title">Wi-Fi</text>
+  <text x="1182" y="382" text-anchor="middle" class="body">DHCP 地址 + 默认网关</text>
+  <text x="1182" y="416" text-anchor="middle" class="small">其他网络和互联网</text>
+
+  <rect x="1040" y="505" width="285" height="145" rx="18" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="1182" y="545" text-anchor="middle" class="box-title">VPN / TUN 虚拟网卡</text>
+  <text x="1182" y="582" text-anchor="middle" class="body">可能添加本地网段路由</text>
+  <text x="1182" y="616" text-anchor="middle" class="small">错误接管时需先记录证据</text>
+
+  <path d="M880 190 C950 190 970 178 1025 178" stroke="#2563eb" stroke-width="5" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M880 245 C950 270 970 355 1025 378" stroke="#15803d" stroke-width="5" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M880 300 C950 360 970 555 1025 578" stroke="#dc2626" stroke-width="4" stroke-dasharray="12 9" fill="none" marker-end="url(#arrow-red)"/>
+
+  <rect x="65" y="430" width="815" height="240" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="95" y="472" class="box-title">正常路径要同时满足</text>
+  <circle cx="105" cy="515" r="13" fill="#2563eb"/><text x="105" y="521" text-anchor="middle" font-size="16" fill="#ffffff">1</text>
+  <text x="135" y="522" class="body">192.168.2.1/24 配在实际已连接的 ROV 网卡上</text>
+  <circle cx="105" cy="560" r="13" fill="#2563eb"/><text x="105" y="566" text-anchor="middle" font-size="16" fill="#ffffff">2</text>
+  <text x="135" y="567" class="body">发往 192.168.2.2 时，出口和源地址都属于该网卡</text>
+  <circle cx="105" cy="605" r="13" fill="#2563eb"/><text x="105" y="611" text-anchor="middle" font-size="16" fill="#ffffff">3</text>
+  <text x="135" y="612" class="body">Wi-Fi 保留默认网关；ROV 直连接口不需要抢默认路由</text>
+  <text x="95" y="650" class="small">只看到 ping 成功还不够：需要把路由、ARP、端口和应用结果串成完整证据。</text>
+</svg>

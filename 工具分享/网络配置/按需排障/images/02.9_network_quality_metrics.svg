@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820" role="img" aria-labelledby="title desc">
+  <title id="title">网络质量指标对机器人数据的影响</title>
+  <desc id="desc">分别展示带宽不足产生队列、固定延迟、抖动和丢包，并比较它们对控制、遥测、视频和文件的影响。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .row-title { font-size: 24px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; fill: #4b5563; }
+    </style>
+  </defs>
+  <rect width="1500" height="820" fill="#f8fafc"/>
+  <text x="750" y="50" text-anchor="middle" class="title">连通性只回答“有没有路”，性能指标回答“能不能及时稳定送达”</text>
+  <text x="750" y="84" text-anchor="middle" class="subtitle">观察平均值时，还要同时记录峰值、连续超时和应用现象发生的时间</text>
+
+  <rect x="55" y="120" width="1390" height="135" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="85" y="164" class="row-title" fill="#7c3aed">带宽不足</text>
+  <text x="85" y="202" class="body">输入速率 &gt; 可送出速率</text>
+  <rect x="405" y="155" width="70" height="55" fill="#c4b5fd"/><rect x="480" y="155" width="70" height="55" fill="#c4b5fd"/><rect x="555" y="155" width="70" height="55" fill="#c4b5fd"/>
+  <path d="M635 182 H715" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="735" y="142" width="230" height="80" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="850" y="174" text-anchor="middle" class="body">队列越来越长</text><text x="850" y="202" text-anchor="middle" class="small">等待后才轮到发送</text>
+  <path d="M975 182 H1055" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1080" y="174" class="body">延迟上升 → 队列满 → 丢包</text>
+  <text x="1080" y="207" class="small">视频常先卡顿，控制反馈随后变慢</text>
+
+  <rect x="55" y="280" width="1390" height="135" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="85" y="324" class="row-title" fill="#2563eb">延迟</text>
+  <text x="85" y="362" class="body">每个包都整体晚到</text>
+  <circle cx="430" cy="348" r="16" fill="#60a5fa"/><circle cx="510" cy="348" r="16" fill="#60a5fa"/><circle cx="590" cy="348" r="16" fill="#60a5fa"/>
+  <path d="M620 348 H870" stroke="#93c5fd" stroke-width="8" marker-end="url(#arrow)"/>
+  <circle cx="930" cy="348" r="16" fill="#2563eb"/><circle cx="1010" cy="348" r="16" fill="#2563eb"/><circle cx="1090" cy="348" r="16" fill="#2563eb"/>
+  <text x="1185" y="342" class="body">画面落后</text><text x="1185" y="373" class="small">动作反馈迟到</text>
+
+  <rect x="55" y="440" width="1390" height="135" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="85" y="484" class="row-title" fill="#ca8a04">抖动</text>
+  <text x="85" y="522" class="body">到达间隔忽快忽慢</text>
+  <line x1="405" y1="508" x2="1110" y2="508" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="440" cy="508" r="15" fill="#facc15"/><circle cx="500" cy="508" r="15" fill="#facc15"/><circle cx="730" cy="508" r="15" fill="#facc15"/><circle cx="765" cy="508" r="15" fill="#facc15"/><circle cx="1050" cy="508" r="15" fill="#facc15"/>
+  <text x="1185" y="502" class="body">间歇卡顿</text><text x="1185" y="533" class="small">加缓冲会更稳，也会更晚</text>
+
+  <rect x="55" y="600" width="1390" height="135" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="85" y="644" class="row-title" fill="#dc2626">丢包</text>
+  <text x="85" y="682" class="body">部分包没有到达</text>
+  <circle cx="430" cy="668" r="16" fill="#fb7185"/><circle cx="510" cy="668" r="16" fill="#fb7185"/>
+  <circle cx="590" cy="668" r="16" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 5"/>
+  <circle cx="670" cy="668" r="16" fill="#fb7185"/><circle cx="750" cy="668" r="16" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 5"/>
+  <circle cx="830" cy="668" r="16" fill="#fb7185"/>
+  <path d="M860 668 H1040" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1070" y="654" class="body">遥测缺点、视频花屏</text><text x="1070" y="686" class="small">连续丢失比单个偶发丢失更危险</text>
+
+  <rect x="280" y="760" width="940" height="42" rx="12" fill="#e2e8f0"/>
+  <text x="750" y="788" text-anchor="middle" class="body">控制看及时性　遥测看连续状态　视频同时需要较大吞吐与较低延迟　文件更看重完整可靠</text>
+</svg>

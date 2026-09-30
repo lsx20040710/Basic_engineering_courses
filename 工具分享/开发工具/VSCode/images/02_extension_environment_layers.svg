@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">VS Code 插件与 Python、C++ 编程环境的分层</title>
+  <desc id="desc">VS Code 是共同编辑器；Python 插件连接本机 Python 解释器，C/C++ 插件在 Windows 连接 MSVC、在 Linux 连接 GCC/GDB。插件提供编辑器功能，环境工具真正运行或编译源码。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .title { font: 700 30px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .heading { font: 700 20px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .body { font: 400 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #334155; }
+      .code { font: 600 15px Consolas,'Microsoft YaHei',monospace; fill: #0f172a; }
+      .row { font: 700 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .small { font: 400 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1200" height="780" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">插件与编程环境不是同一层</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">插件负责编辑器能力；解释器、编译器和调试器负责产生真实运行结果</text>
+
+  <g filter="url(#shadow)">
+    <rect x="250" y="105" width="860" height="85" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+    <text x="680" y="140" text-anchor="middle" class="heading">VS Code 编辑器</text>
+    <text x="680" y="168" text-anchor="middle" class="body">打开工程、显示源码、集成终端、命令面板和调试界面</text>
+  </g>
+
+  <text x="95" y="255" class="row">编辑器插件</text>
+  <text x="95" y="380" class="row">环境工具</text>
+  <text x="95" y="505" class="row">项目依赖</text>
+  <text x="95" y="630" class="row">最终动作</text>
+
+  <text x="480" y="225" text-anchor="middle" class="heading">Python 路线</text>
+  <text x="900" y="225" text-anchor="middle" class="heading">C++ 路线</text>
+
+  <line x1="510" y1="190" x2="480" y2="250" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="850" y1="190" x2="900" y2="250" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="280" y="265" width="400" height="85" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="480" y="300" text-anchor="middle" class="heading">Python 插件</text>
+    <text x="480" y="328" text-anchor="middle" class="code">ms-python.python</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="265" width="400" height="85" rx="14" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="900" y="300" text-anchor="middle" class="heading">C/C++ 插件</text>
+    <text x="900" y="328" text-anchor="middle" class="code">ms-vscode.cpptools</text>
+  </g>
+
+  <line x1="480" y1="350" x2="480" y2="385" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="900" y1="350" x2="900" y2="385" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="280" y="400" width="400" height="85" rx="14" fill="#ecfeff" stroke="#22d3ee" stroke-width="2"/>
+    <text x="480" y="435" text-anchor="middle" class="heading">Python 解释器</text>
+    <text x="480" y="463" text-anchor="middle" class="code">Windows 本机 python.exe</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="400" width="400" height="85" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="900" y="435" text-anchor="middle" class="heading">Windows MSVC / Linux GCC</text>
+    <text x="900" y="463" text-anchor="middle" class="code">cl.exe　/　g++.exe</text>
+  </g>
+
+  <line x1="480" y1="485" x2="480" y2="520" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="900" y1="485" x2="900" y2="520" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="280" y="535" width="400" height="85" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+    <text x="480" y="570" text-anchor="middle" class="heading">当前解释器中的 Python 包</text>
+    <text x="480" y="598" text-anchor="middle" class="code">python -m pip list</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="535" width="400" height="85" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+    <text x="900" y="570" text-anchor="middle" class="heading">头文件、库和构建规则</text>
+    <text x="900" y="598" text-anchor="middle" class="body">标准库 / 第三方库 / CMake</text>
+  </g>
+
+  <line x1="480" y1="620" x2="480" y2="655" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="900" y1="620" x2="900" y2="655" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="280" y="670" width="400" height="70" rx="14" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+    <text x="480" y="713" text-anchor="middle" class="heading">解释器执行 hello.py</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="700" y="670" width="400" height="70" rx="14" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+    <text x="900" y="713" text-anchor="middle" class="heading">编译后运行 .\hello.exe</text>
+  </g>
+
+  <text x="600" y="768" text-anchor="middle" class="small">任一层缺失都会失败；先用终端验证环境工具，再检查插件选择和配置</text>
+</svg>

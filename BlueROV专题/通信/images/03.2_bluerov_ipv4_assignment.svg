@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+  <title id="title">BlueROV 默认 IPv4 地址分配</title>
+  <desc id="desc">展示水面电脑 Wi-Fi 使用 DHCP，ROV 专用网卡使用 192.168.2.1/24，艇载 Companion 使用 192.168.2.2/24，以及网关和 DNS 的职责边界。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .box-title { font-size: 24px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; fill: #4b5563; }
+      .good { fill: #166534; }
+      .bad { fill: #b91c1c; }
+    </style>
+  </defs>
+  <rect width="1500" height="760" fill="#f8fafc"/>
+  <text x="750" y="50" text-anchor="middle" class="title">192.168.2.1 是水面电脑 ROV 网卡的地址</text>
+  <text x="750" y="84" text-anchor="middle" class="subtitle">末尾是 1 不代表它一定是路由器；地址必须绑定到正确接口</text>
+
+  <rect x="55" y="130" width="600" height="440" rx="24" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="355" y="178" text-anchor="middle" class="box-title">Windows 水面电脑</text>
+  <rect x="100" y="220" width="510" height="120" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="3"/>
+  <text x="135" y="260" class="box-title">Wi-Fi</text>
+  <text x="135" y="297" class="body">IPv4、默认网关、DNS：通常由路由器 DHCP 分配</text>
+  <text x="135" y="324" class="small">职责：访问其他网络和互联网</text>
+  <rect x="100" y="385" width="510" height="140" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="135" y="427" class="box-title">ROV 专用网卡</text>
+  <text x="135" y="466" class="body">IP：192.168.2.1　掩码：255.255.255.0（/24）</text>
+  <text x="135" y="499" class="body">默认网关：留空　DNS：留空</text>
+
+  <rect x="845" y="205" width="560" height="280" rx="24" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+  <text x="1125" y="252" text-anchor="middle" class="box-title">艇载 Raspberry Pi Companion</text>
+  <text x="1125" y="302" text-anchor="middle" class="body">IP：192.168.2.2</text>
+  <text x="1125" y="340" text-anchor="middle" class="body">掩码：255.255.255.0（/24）</text>
+  <text x="1125" y="386" text-anchor="middle" class="good">两端网络前缀相同：192.168.2</text>
+  <text x="1125" y="424" text-anchor="middle" class="body">同网段直接交换，不需要默认网关</text>
+  <text x="1125" y="456" text-anchor="middle" class="small">192.168.2.255 是广播地址，不能分配给设备</text>
+
+  <path d="M610 455 H825" stroke="#2563eb" stroke-width="6" marker-end="url(#arrow)"/>
+  <text x="718" y="430" text-anchor="middle" class="body">系留局域网</text>
+  <text x="718" y="485" text-anchor="middle" class="small">192.168.2.0/24</text>
+
+  <rect x="80" y="620" width="1340" height="95" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+  <text x="115" y="657" class="bad" font-size="19" font-weight="700">常见错误：</text>
+  <text x="250" y="657" class="body">把 .1 配在断开的旧网卡　｜　当前接口变成 169.254.x.x　｜　两块网卡重复使用 .1</text>
+  <text x="250" y="692" class="body">ROV 网卡填写错误网关　｜　TUN/虚拟网卡接管 192.168.2.0/24　｜　把 .255 分配给设备</text>
+</svg>

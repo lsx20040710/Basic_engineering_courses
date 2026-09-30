@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">Linux 系统 Python 的使用边界</title>
+  <desc id="desc">APT 管理系统 Python 和软件包，VS Code 与 ROS 2 共同使用 /usr/bin/python3，不在基础路线中建立虚拟环境。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#365a7a"/>
+    </marker>
+    <style>
+      .title { font: 700 28px 'Microsoft YaHei', sans-serif; fill: #183b56; }
+      .label { font: 700 20px 'Microsoft YaHei', sans-serif; fill: #183b56; }
+      .body { font: 16px 'Microsoft YaHei', sans-serif; fill: #29485f; }
+      .small { font: 15px 'Microsoft YaHei', sans-serif; fill: #546e7a; }
+      .box { stroke: #5b7890; stroke-width: 2; rx: 18; }
+      .arrow { stroke: #365a7a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1120" height="560" fill="#f7fbfe"/>
+  <text x="560" y="48" text-anchor="middle" class="title">Linux 实践直接使用系统 Python</text>
+
+  <rect x="55" y="110" width="250" height="230" class="box" fill="#e9f3ff"/>
+  <text x="180" y="155" text-anchor="middle" class="label">Ubuntu APT</text>
+  <text x="180" y="198" text-anchor="middle" class="body">安装与升级 Python</text>
+  <text x="180" y="232" text-anchor="middle" class="body">管理系统软件包</text>
+  <text x="180" y="266" text-anchor="middle" class="body">安装 ROS 2 组件</text>
+  <text x="180" y="307" text-anchor="middle" class="small">保持系统依赖可追踪</text>
+
+  <rect x="435" y="135" width="250" height="180" class="box" fill="#e9f9ee"/>
+  <text x="560" y="180" text-anchor="middle" class="label">/usr/bin/python3</text>
+  <text x="560" y="222" text-anchor="middle" class="body">Ubuntu 系统解释器</text>
+  <text x="560" y="258" text-anchor="middle" class="body">不创建 .venv</text>
+  <text x="560" y="291" text-anchor="middle" class="small">不使用 sudo pip 覆盖</text>
+
+  <rect x="815" y="88" width="250" height="135" class="box" fill="#fff4df"/>
+  <text x="940" y="133" text-anchor="middle" class="label">VS Code</text>
+  <text x="940" y="174" text-anchor="middle" class="body">选择 /usr/bin/python3</text>
+  <text x="940" y="202" text-anchor="middle" class="small">编辑、运行、调试</text>
+
+  <rect x="815" y="270" width="250" height="135" class="box" fill="#f2edff"/>
+  <text x="940" y="315" text-anchor="middle" class="label">ROS 2</text>
+  <text x="940" y="356" text-anchor="middle" class="body">复用系统 Python</text>
+  <text x="940" y="384" text-anchor="middle" class="small">依赖由 APT/ROS 包管理</text>
+
+  <path d="M305 225 H425" class="arrow"/>
+  <path d="M685 195 C735 195 755 155 805 155" class="arrow"/>
+  <path d="M685 255 C735 255 755 337 805 337" class="arrow"/>
+
+  <rect x="175" y="445" width="770" height="72" rx="16" fill="#fff0f0" stroke="#c76666" stroke-width="2"/>
+  <text x="560" y="477" text-anchor="middle" class="label" fill="#8d3434">系统边界</text>
+  <text x="560" y="504" text-anchor="middle" class="body" fill="#7b3e3e">优先使用 APT 或 ROS 软件包；不执行 sudo pip install，也不强制突破系统保护。</text>
+</svg>

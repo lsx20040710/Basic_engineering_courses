@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">FishROS 安装 ROS 2 操作流程</title>
+  <desc id="desc">先检查 Ubuntu 系统和现有 ROS，运行 FishROS 一键命令，由安装器检测系统并列出可安装的 ROS 版本，用户选择发行版和安装类型，最后按实际发行版验证目录、环境变量和 ros2 命令。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .title { font: 700 30px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .step { font: 700 19px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .body { font: 400 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #334155; }
+      .command { font: 600 16px Consolas,'Microsoft YaHei',monospace; fill: #0f172a; }
+      .label { font: 700 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #ffffff; }
+      .small { font: 400 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">FishROS 安装 ROS 2</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">检测当前 Ubuntu → 列出可安装版本 → 用户按实际需求选择</text>
+
+  <g filter="url(#shadow)">
+    <rect x="330" y="110" width="540" height="105" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="385" cy="162" r="27" fill="#2563eb"/>
+    <text x="385" y="168" text-anchor="middle" class="label">1</text>
+    <text x="435" y="151" class="step">先检查现有安装</text>
+    <text x="435" y="182" class="command">ls /opt/ros</text>
+  </g>
+
+  <path d="M870 162 C1040 162 1040 660 890 660" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1000" y="395" width="150" height="34" rx="17" fill="#059669"/>
+  <text x="1075" y="417" text-anchor="middle" class="label">已有 ROS 2</text>
+
+  <line x1="600" y1="215" x2="600" y2="260" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="625" y="226" width="105" height="30" rx="15" fill="#64748b"/>
+  <text x="677" y="246" text-anchor="middle" class="label">尚未安装</text>
+
+  <g filter="url(#shadow)">
+    <rect x="190" y="275" width="820" height="105" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <circle cx="245" cy="327" r="27" fill="#ea580c"/>
+    <text x="245" y="333" text-anchor="middle" class="label">2</text>
+    <text x="295" y="316" class="step">在 Ubuntu 终端运行一键命令</text>
+    <text x="295" y="348" class="command">wget http://fishros.com/install -O fishros &amp;&amp; . fishros</text>
+  </g>
+
+  <line x1="600" y1="380" x2="600" y2="425" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="440" width="1060" height="130" rx="16" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="125" cy="505" r="27" fill="#d97706"/>
+    <text x="125" y="511" text-anchor="middle" class="label">3</text>
+    <text x="170" y="479" class="step">安装器检测系统，用户按菜单文字选择</text>
+
+    <rect x="170" y="502" width="170" height="42" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="255" y="528" text-anchor="middle" class="body">安装 ROS</text>
+    <line x1="348" y1="523" x2="382" y2="523" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="502" width="170" height="42" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="480" y="528" text-anchor="middle" class="body">更换系统源</text>
+    <line x1="573" y1="523" x2="607" y2="523" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="620" y="502" width="170" height="42" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="705" y="528" text-anchor="middle" class="body">中科大镜像</text>
+    <line x1="798" y1="523" x2="832" y2="523" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="845" y="492" width="225" height="62" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+    <text x="957" y="518" text-anchor="middle" class="body">菜单中的 ROS2 发行版</text>
+    <text x="957" y="541" text-anchor="middle" class="body">桌面版 / 基础版</text>
+  </g>
+
+  <line x1="600" y1="570" x2="600" y2="615" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="190" y="630" width="820" height="105" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <circle cx="245" cy="682" r="27" fill="#059669"/>
+    <path d="M233 682 L242 691 L258 674" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="295" y="670" class="step">完成标准</text>
+    <text x="295" y="701" class="command">/opt/ros/&lt;发行版名&gt;　 ROS_VERSION=2　 ros2 --help</text>
+  </g>
+
+  <text x="600" y="772" text-anchor="middle" class="small">菜单数字可能随 FishROS 更新变化，以菜单文字和最终验证结果为准</text>
+</svg>

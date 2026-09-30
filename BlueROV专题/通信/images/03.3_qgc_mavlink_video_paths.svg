@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">QGroundControl 的 MAVLink 与视频两条独立路径</title>
+  <desc id="desc">展示传统 Companion 中 MAVProxy 经 UDP 14550 双向传输 MAVLink，以及 GStreamer 向 192.168.2.1:5600 单向推送 H.264 RTP 视频。</desc>
+  <defs>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#15803d"/></marker>
+    <marker id="orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .box-title { font-size: 23px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; fill: #4b5563; }
+      .label { font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1600" height="850" fill="#f8fafc"/>
+  <text x="800" y="50" text-anchor="middle" class="title">同一个 QGC 窗口，背后是两条独立的数据处理链</text>
+  <text x="800" y="84" text-anchor="middle" class="subtitle">14550 与 5600 是传统 Companion 常见默认值，发送端和接收端的实际配置才是最终依据</text>
+
+  <rect x="70" y="125" width="400" height="610" rx="24" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="270" y="172" text-anchor="middle" class="box-title">水面电脑 192.168.2.1</text>
+  <rect x="115" y="220" width="310" height="185" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="270" y="262" text-anchor="middle" class="box-title">QGC：MAVLink</text>
+  <text x="270" y="303" text-anchor="middle" class="body">UDP 自动连接 / 监听 14550</text>
+  <text x="270" y="340" text-anchor="middle" class="body">解析 HEARTBEAT、姿态、深度</text>
+  <text x="270" y="375" text-anchor="middle" class="small">并发送 MANUAL_CONTROL 等消息</text>
+  <rect x="115" y="475" width="310" height="185" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="270" y="517" text-anchor="middle" class="box-title">QGC：视频接收</text>
+  <text x="270" y="558" text-anchor="middle" class="body">UDP H.264</text>
+  <text x="270" y="595" text-anchor="middle" class="body">监听 0.0.0.0:5600</text>
+  <text x="270" y="630" text-anchor="middle" class="small">RTP 重组 → H.264 解码 → 显示</text>
+
+  <rect x="650" y="125" width="400" height="610" rx="24" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="850" y="172" text-anchor="middle" class="box-title">艇载 Companion 192.168.2.2</text>
+  <rect x="695" y="220" width="310" height="185" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+  <text x="850" y="262" text-anchor="middle" class="box-title">MAVProxy</text>
+  <text x="850" y="303" text-anchor="middle" class="body">连接飞控的 USB/串行端</text>
+  <text x="850" y="340" text-anchor="middle" class="body">udpbcast 先广播发现</text>
+  <text x="850" y="375" text-anchor="middle" class="small">.255:14550 → 锁定首个回应端</text>
+  <rect x="695" y="475" width="310" height="185" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="850" y="517" text-anchor="middle" class="box-title">GStreamer</text>
+  <text x="850" y="558" text-anchor="middle" class="body">摄像头 H.264 → RTP</text>
+  <text x="850" y="595" text-anchor="middle" class="body">UDP 单播到</text>
+  <text x="850" y="630" text-anchor="middle" class="small">192.168.2.1:5600</text>
+
+  <rect x="1230" y="220" width="300" height="185" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1380" y="262" text-anchor="middle" class="box-title">Pixhawk / ArduSub</text>
+  <text x="1380" y="305" text-anchor="middle" class="body">生成状态与传感器消息</text>
+  <text x="1380" y="342" text-anchor="middle" class="body">接收允许的控制命令</text>
+  <text x="1380" y="375" text-anchor="middle" class="small">通过内部链路使用 MAVLink</text>
+  <rect x="1230" y="475" width="300" height="185" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1380" y="517" text-anchor="middle" class="box-title">摄像头</text>
+  <text x="1380" y="558" text-anchor="middle" class="body">持续产生图像</text>
+  <text x="1380" y="595" text-anchor="middle" class="body">由硬件或 Companion 编码</text>
+  <text x="1380" y="630" text-anchor="middle" class="small">不通过 MAVLink 传整段视频</text>
+
+  <path d="M470 275 H635" stroke="#2563eb" stroke-width="5" marker-end="url(#blue)"/>
+  <path d="M650 350 H485" stroke="#15803d" stroke-width="5" marker-end="url(#green)"/>
+  <text x="560" y="254" text-anchor="middle" class="label" fill="#2563eb">控制 →</text>
+  <text x="560" y="382" text-anchor="middle" class="label" fill="#15803d">← 遥测/心跳</text>
+  <path d="M1050 310 H1215" stroke="#2563eb" stroke-width="5" marker-end="url(#blue)"/>
+  <path d="M1230 360 H1065" stroke="#15803d" stroke-width="5" marker-end="url(#green)"/>
+  <path d="M1230 565 H1020" stroke="#ea580c" stroke-width="5" marker-end="url(#orange)"/>
+  <path d="M680 565 H485" stroke="#ea580c" stroke-width="5" marker-end="url(#orange)"/>
+  <text x="575" y="544" text-anchor="middle" class="label" fill="#ea580c">视频单向推送 ←</text>
+
+  <rect x="170" y="770" width="1260" height="50" rx="14" fill="#e2e8f0"/>
+  <text x="800" y="802" text-anchor="middle" class="body">有遥测无视频：重点查摄像头/GStreamer/5600/解码　｜　有视频无遥测：重点查飞控/MAVProxy/14550</text>
+</svg>

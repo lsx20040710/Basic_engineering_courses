@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 中 VS Code、CMake、Ninja 和 MSVC 的分工</title>
+  <desc id="desc">从编辑源码到生成可执行文件的完整构建链路。</desc>
+  <style>
+    .title { font: 700 34px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .subtitle { font: 20px "Microsoft YaHei", sans-serif; fill: #486581; }
+    .box-title { font: 700 25px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .box-text { font: 18px "Microsoft YaHei", sans-serif; fill: #334e68; }
+    .arrow-text { font: 17px "Microsoft YaHei", sans-serif; fill: #0f766e; }
+    .note-title { font: 700 22px "Microsoft YaHei", sans-serif; fill: #7c2d12; }
+    .note { font: 18px "Microsoft YaHei", sans-serif; fill: #7c2d12; }
+  </style>
+  <rect width="1280" height="720" rx="30" fill="#f8fbff"/>
+  <text x="640" y="58" text-anchor="middle" class="title">在 VS Code 中直接编译，背后仍有一条工具链</text>
+  <text x="640" y="96" text-anchor="middle" class="subtitle">VS Code 负责入口；CMake、Ninja、编译器和调试器分别完成真实工作</text>
+
+  <rect x="45" y="175" width="210" height="190" rx="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+  <text x="150" y="225" text-anchor="middle" class="box-title">VS Code</text>
+  <text x="150" y="268" text-anchor="middle" class="box-text">编辑源码</text>
+  <text x="150" y="302" text-anchor="middle" class="box-text">点击配置/生成/调试</text>
+  <text x="150" y="336" text-anchor="middle" class="box-text">展示错误和断点</text>
+
+  <path d="M255 270 H315" stroke="#0f766e" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="285" y="250" text-anchor="middle" class="arrow-text">调用</text>
+
+  <rect x="315" y="175" width="210" height="190" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+  <text x="420" y="225" text-anchor="middle" class="box-title">CMake</text>
+  <text x="420" y="268" text-anchor="middle" class="box-text">读取 CMakeLists.txt</text>
+  <text x="420" y="302" text-anchor="middle" class="box-text">识别源文件与依赖</text>
+  <text x="420" y="336" text-anchor="middle" class="box-text">生成构建规则</text>
+
+  <path d="M525 270 H585" stroke="#0f766e" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="555" y="250" text-anchor="middle" class="arrow-text">生成</text>
+
+  <rect x="585" y="175" width="210" height="190" rx="22" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="690" y="225" text-anchor="middle" class="box-title">Ninja</text>
+  <text x="690" y="268" text-anchor="middle" class="box-text">执行构建规则</text>
+  <text x="690" y="302" text-anchor="middle" class="box-text">只重编译改动部分</text>
+  <text x="690" y="336" text-anchor="middle" class="box-text">组织命令顺序</text>
+
+  <path d="M795 270 H855" stroke="#0f766e" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="825" y="250" text-anchor="middle" class="arrow-text">执行</text>
+
+  <rect x="855" y="175" width="210" height="190" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <text x="960" y="225" text-anchor="middle" class="box-title">MSVC / CL</text>
+  <text x="960" y="268" text-anchor="middle" class="box-text">编译与链接</text>
+  <text x="960" y="302" text-anchor="middle" class="box-text">把源码变成机器程序</text>
+  <text x="960" y="336" text-anchor="middle" class="box-text">来自 Visual Studio</text>
+
+  <path d="M1065 270 H1125" stroke="#0f766e" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="1095" y="250" text-anchor="middle" class="arrow-text">产出</text>
+
+  <rect x="1125" y="175" width="120" height="190" rx="22" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+  <text x="1185" y="230" text-anchor="middle" class="box-title">.exe</text>
+  <text x="1185" y="278" text-anchor="middle" class="box-text">运行</text>
+  <text x="1185" y="312" text-anchor="middle" class="box-text">程序</text>
+
+  <rect x="105" y="445" width="1070" height="180" rx="24" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="640" y="490" text-anchor="middle" class="note-title">只选择一次“使用 C++ 的桌面开发”工作负载</text>
+  <text x="640" y="530" text-anchor="middle" class="note">Visual Studio 安装器同时提供 MSVC、Windows SDK、CMake、Ninja 与调试组件。</text>
+  <text x="640" y="570" text-anchor="middle" class="box-text">C/C++ 与 CMake Tools 扩展把这些工具接入 VS Code 的运行、构建和调试界面。</text>
+  <text x="640" y="604" text-anchor="middle" class="box-text">单文件直接调用 cl.exe；多文件由 CMake 生成规则后再调用同一个 MSVC 工具链。</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+</svg>

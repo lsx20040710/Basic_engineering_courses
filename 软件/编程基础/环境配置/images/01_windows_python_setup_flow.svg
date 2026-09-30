@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Windows Python 初学阶段运行链路</title>
+  <desc id="desc">本机 Python 通过 VS Code 插件直接运行学习代码，虚拟环境留到后续 Conda 课程。</desc>
+  <style>
+    .title { font: 700 34px "Microsoft YaHei", sans-serif; fill: #12344d; }
+    .subtitle { font: 20px "Microsoft YaHei", sans-serif; fill: #456477; }
+    .box-title { font: 700 25px "Microsoft YaHei", sans-serif; fill: #12344d; }
+    .box-text { font: 18px "Microsoft YaHei", sans-serif; fill: #294d60; }
+    .arrow-text { font: 18px "Microsoft YaHei", sans-serif; fill: #166534; }
+    .note-title { font: 700 22px "Microsoft YaHei", sans-serif; fill: #7c2d12; }
+    .note { font: 18px "Microsoft YaHei", sans-serif; fill: #7c2d12; }
+  </style>
+  <rect width="1200" height="640" rx="28" fill="#f7fbfe"/>
+  <text x="600" y="58" text-anchor="middle" class="title">初学 Python：先把本机解释器接到 VS Code</text>
+  <text x="600" y="94" text-anchor="middle" class="subtitle">学习变量、判断和函数时只有一个解释器，不先引入虚拟环境</text>
+
+  <rect x="70" y="165" width="270" height="185" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+  <text x="205" y="220" text-anchor="middle" class="box-title">本机 Python</text>
+  <text x="205" y="265" text-anchor="middle" class="box-text">由 Python 官方安装</text>
+  <text x="205" y="300" text-anchor="middle" class="box-text">真正解释并运行 .py 文件</text>
+
+  <path d="M340 258 H455" stroke="#16a34a" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="398" y="238" text-anchor="middle" class="arrow-text">选择解释器</text>
+
+  <rect x="455" y="165" width="290" height="185" rx="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+  <text x="600" y="220" text-anchor="middle" class="box-title">VS Code + Python 插件</text>
+  <text x="600" y="265" text-anchor="middle" class="box-text">提供编辑、运行和报错入口</text>
+  <text x="600" y="300" text-anchor="middle" class="box-text">插件本身不包含 Python</text>
+
+  <path d="M745 258 H860" stroke="#16a34a" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="802" y="238" text-anchor="middle" class="arrow-text">运行</text>
+
+  <rect x="860" y="165" width="270" height="185" rx="22" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+  <text x="995" y="220" text-anchor="middle" class="box-title">lesson_01.py</text>
+  <text x="995" y="265" text-anchor="middle" class="box-text">右上角三角形运行</text>
+  <text x="995" y="300" text-anchor="middle" class="box-text">在终端查看输出</text>
+
+  <rect x="100" y="420" width="1000" height="145" rx="22" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="600" y="464" text-anchor="middle" class="note-title">什么时候再学 Conda</text>
+  <text x="600" y="505" text-anchor="middle" class="box-text">完成基础语法，开始安装 NumPy、PySerial、视觉或其他项目依赖时。</text>
+  <text x="600" y="540" text-anchor="middle" class="note">Conda 负责隔离不同项目的 Python 与软件包，不是学习 Python 语法的前置条件。</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+</svg>

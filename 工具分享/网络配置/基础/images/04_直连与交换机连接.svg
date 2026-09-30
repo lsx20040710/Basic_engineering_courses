@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="title desc">
+  <title id="title">两台设备直连与通过交换机连接</title>
+  <desc id="desc">左侧展示两台电脑用一根网线直连，右侧展示两台电脑分别用一根网线连接交换机。</desc>
+  <style>
+    text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172033}
+    .title{font-size:32px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:19px}.note{font-size:17px;fill:#475569}
+    .panel{stroke-width:2}.device{stroke:#334155;stroke-width:2}.cable{stroke:#2563eb;stroke-width:7;fill:none;stroke-linecap:round}
+  </style>
+  <rect width="1440" height="620" fill="#f8fafc"/>
+  <text x="720" y="52" text-anchor="middle" class="title">有线设备的两种基础接法</text>
+
+  <rect x="50" y="92" width="635" height="410" rx="22" fill="#eff6ff" stroke="#60a5fa" class="panel"/>
+  <text x="85" y="137" class="head">一、两台设备直连</text>
+  <rect x="105" y="220" width="195" height="110" rx="16" fill="#dbeafe" class="device"/>
+  <text x="202" y="264" text-anchor="middle" class="head">电脑 A</text>
+  <text x="202" y="297" text-anchor="middle" class="body">有线网络接口</text>
+  <path d="M300 275H435" class="cable"/>
+  <text x="368" y="252" text-anchor="middle" class="body">一根网线</text>
+  <rect x="435" y="220" width="195" height="110" rx="16" fill="#dcfce7" class="device"/>
+  <text x="532" y="264" text-anchor="middle" class="head">电脑 B</text>
+  <text x="532" y="297" text-anchor="middle" class="body">有线网络接口</text>
+  <text x="368" y="395" text-anchor="middle" class="body">2 个接口，1 根网线，不需要交换机</text>
+  <text x="368" y="435" text-anchor="middle" class="note">两端接口与网线必须兼容</text>
+
+  <rect x="755" y="92" width="635" height="410" rx="22" fill="#ecfdf5" stroke="#34d399" class="panel"/>
+  <text x="790" y="137" class="head">二、通过交换机连接</text>
+  <rect x="800" y="183" width="175" height="90" rx="16" fill="#dbeafe" class="device"/>
+  <text x="887" y="221" text-anchor="middle" class="head">电脑 A</text>
+  <text x="887" y="249" text-anchor="middle" class="body">有线接口</text>
+  <rect x="800" y="323" width="175" height="90" rx="16" fill="#dcfce7" class="device"/>
+  <text x="887" y="361" text-anchor="middle" class="head">电脑 B</text>
+  <text x="887" y="389" text-anchor="middle" class="body">有线接口</text>
+  <rect x="1175" y="240" width="165" height="120" rx="16" fill="#fef3c7" class="device"/>
+  <text x="1257" y="289" text-anchor="middle" class="head">交换机</text>
+  <text x="1257" y="322" text-anchor="middle" class="body">需要供电</text>
+  <path d="M975 228H1070V270H1175" class="cable"/>
+  <path d="M975 368H1070V330H1175" class="cable"/>
+  <text x="1072" y="205" text-anchor="middle" class="body">第一根网线</text>
+  <text x="1072" y="408" text-anchor="middle" class="body">第二根网线</text>
+  <text x="1072" y="458" text-anchor="middle" class="note">每台终端各用一根网线接入交换机</text>
+
+  <rect x="175" y="535" width="1090" height="58" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="720" y="571" text-anchor="middle" class="body">交换机提供集中连接位置，但不会代替终端与交换机之间的网线。</text>
+</svg>

@@ -1,0 +1,49 @@
+<!-- 文件作用：说明 Linux 根目录、主目录、当前目录以及绝对路径和相对路径的关系。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Linux 目录与路径关系</title>
+  <desc id="desc">目录树从根目录开始，home 下是用户主目录，用户主目录中包含 robot_ws；右侧对照绝对路径、主目录路径和相对路径。</desc>
+  <defs>
+    <style>
+      .title{font:700 32px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#17324d}
+      .label{font:600 23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#17324d}
+      .text{font:400 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#29445e}
+      .code{font:500 19px Consolas,'Microsoft YaHei',monospace;fill:#17324d}
+      .box{fill:#f7fbff;stroke:#5d87ad;stroke-width:2}
+      .focus{fill:#e8f3fc;stroke:#315f8c;stroke-width:3}
+      .line{fill:none;stroke:#7a91a8;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#ffffff"/>
+  <text x="600" y="52" text-anchor="middle" class="title">Linux 目录与路径关系</text>
+  <text x="290" y="100" text-anchor="middle" class="label">目录树</text>
+  <rect x="210" y="125" width="160" height="70" rx="12" class="focus"/>
+  <text x="290" y="169" text-anchor="middle" class="label">/ 根目录</text>
+  <path d="M290 195 V235 M120 235 H460 M120 235 V270 M290 235 V270 M460 235 V270" class="line"/>
+  <rect x="45" y="270" width="150" height="65" rx="12" class="box"/>
+  <text x="120" y="312" text-anchor="middle" class="label">home</text>
+  <rect x="215" y="270" width="150" height="65" rx="12" class="box"/>
+  <text x="290" y="312" text-anchor="middle" class="label">opt</text>
+  <rect x="385" y="270" width="150" height="65" rx="12" class="box"/>
+  <text x="460" y="312" text-anchor="middle" class="label">etc</text>
+  <path d="M120 335 V390" class="line"/>
+  <rect x="45" y="390" width="150" height="65" rx="12" class="focus"/>
+  <text x="120" y="416" text-anchor="middle" class="label">user</text>
+  <text x="120" y="444" text-anchor="middle" class="text">~ 主目录</text>
+  <path d="M120 455 V510" class="line"/>
+  <rect x="30" y="510" width="180" height="75" rx="12" class="box"/>
+  <text x="120" y="540" text-anchor="middle" class="label">robot_ws</text>
+  <text x="120" y="568" text-anchor="middle" class="text">示例工作目录</text>
+
+  <rect x="610" y="125" width="520" height="460" rx="18" class="box"/>
+  <text x="870" y="172" text-anchor="middle" class="label">同一个目录的 3 种写法</text>
+  <text x="655" y="235" class="text">绝对路径：从 / 开始</text>
+  <text x="655" y="274" class="code">/home/user/robot_ws</text>
+  <text x="655" y="346" class="text">主目录写法：~ 自动展开</text>
+  <text x="655" y="385" class="code">~/robot_ws</text>
+  <text x="655" y="457" class="text">当前位于 /home/user 时的相对路径</text>
+  <text x="655" y="496" class="code">./robot_ws</text>
+  <text x="655" y="553" class="text">pwd 用于确认当前目录</text>
+
+  <rect x="45" y="615" width="1085" height="42" rx="10" fill="#f4f6f8" stroke="#a8b6c4"/>
+  <text x="588" y="643" text-anchor="middle" class="text">执行文件操作前：先看 pwd，再确认路径从 /、~、. 还是目录名开始。</text>
+</svg>

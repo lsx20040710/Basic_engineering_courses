@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">使用 WSL 2 安装 Ubuntu 24.04 LTS 的流程</title>
+  <desc id="desc">先在 Windows 管理员 PowerShell 中查看在线发行版并安装 Ubuntu-24.04，进入 Ubuntu 创建 Linux 用户并更新软件包，最后分别验证 Ubuntu 版本和 WSL 版本。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .title { font: 700 30px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .lane-title { font: 700 21px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #ffffff; }
+      .step-title { font: 700 18px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .body { font: 400 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #334155; }
+      .command { font: 600 16px Consolas,'Microsoft YaHei',monospace; fill: #0f172a; }
+      .small { font: 400 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .lane-small { font: 400 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">WSL 2 安装 Ubuntu 24.04 LTS</text>
+  <text x="600" y="82" text-anchor="middle" class="subtitle">先在 Windows 中安装，再进入 Ubuntu 完成 Linux 初始化</text>
+
+  <g filter="url(#shadow)">
+    <rect x="50" y="120" width="1100" height="180" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="50" y="120" width="245" height="180" rx="18" fill="#2563eb"/>
+    <path d="M277 120 H295 V300 H277 Q295 210 277 120" fill="#2563eb"/>
+    <text x="172" y="185" text-anchor="middle" class="lane-title">Windows 管理员</text>
+    <text x="172" y="215" text-anchor="middle" class="lane-title">PowerShell</text>
+    <text x="172" y="252" text-anchor="middle" class="lane-small">管理 WSL 和发行版</text>
+
+    <rect x="335" y="157" width="300" height="105" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="485" y="190" text-anchor="middle" class="step-title">1. 查看当前在线名称</text>
+    <text x="485" y="226" text-anchor="middle" class="command">wsl --list --online</text>
+
+    <line x1="653" y1="210" x2="723" y2="210" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="745" y="157" width="355" height="105" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="922" y="190" text-anchor="middle" class="step-title">2. 安装指定 Ubuntu 版本</text>
+    <text x="922" y="226" text-anchor="middle" class="command">wsl --install -d Ubuntu-24.04</text>
+  </g>
+
+  <line x1="600" y1="310" x2="600" y2="360" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="480" y="320" width="240" height="36" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="600" y="344" text-anchor="middle" class="small">系统要求时重启 Windows</text>
+
+  <g filter="url(#shadow)">
+    <rect x="50" y="375" width="1100" height="180" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+    <rect x="50" y="375" width="245" height="180" rx="18" fill="#e95420"/>
+    <path d="M277 375 H295 V555 H277 Q295 465 277 375" fill="#e95420"/>
+    <text x="172" y="455" text-anchor="middle" class="lane-title">Ubuntu 终端</text>
+    <text x="172" y="491" text-anchor="middle" class="lane-small">初始化 Linux 系统</text>
+
+    <rect x="335" y="412" width="300" height="105" rx="12" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="485" y="445" text-anchor="middle" class="step-title">3. 创建 Linux 用户</text>
+    <text x="485" y="480" text-anchor="middle" class="body">输入用户名和密码</text>
+
+    <line x1="653" y1="465" x2="723" y2="465" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="745" y="412" width="355" height="105" rx="12" fill="#ffffff" stroke="#fed7aa"/>
+    <text x="922" y="445" text-anchor="middle" class="step-title">4. 更新 Ubuntu 软件包</text>
+    <text x="922" y="478" text-anchor="middle" class="command">sudo apt update</text>
+    <text x="922" y="502" text-anchor="middle" class="command">sudo apt full-upgrade -y</text>
+  </g>
+
+  <line x1="600" y1="565" x2="600" y2="615" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="180" y="630" width="840" height="92" rx="18" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <circle cx="235" cy="676" r="26" fill="#059669"/>
+    <path d="M222 676 L232 686 L250 666" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="285" y="665" class="step-title">5. 两边分别验证</text>
+    <text x="285" y="694" class="body">Ubuntu：cat /etc/os-release　　PowerShell：wsl --list --verbose，VERSION 应为 2</text>
+  </g>
+</svg>

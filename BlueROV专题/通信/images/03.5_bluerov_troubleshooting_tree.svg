@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100" role="img" aria-labelledby="title desc">
+  <title id="title">BlueROV 连接、遥测与视频分层排障树</title>
+  <desc id="desc">从供电和Link开始，依次判断正确网卡、路由与192.168.2.2、Companion服务、MAVLink和视频，最终区分网络、控制设置与性能问题。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .node-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #4b5563; }
+      .yes { font-size: 16px; font-weight: 700; fill: #15803d; }
+      .no { font-size: 16px; font-weight: 700; fill: #dc2626; }
+    </style>
+  </defs>
+  <rect width="1700" height="1100" fill="#f8fafc"/>
+  <text x="850" y="48" text-anchor="middle" class="title">第一个失败的检查点，就是当前能确定的故障边界</text>
+  <text x="850" y="80" text-anchor="middle" class="subtitle">所有检查保持车辆未解锁；首轮先读状态，不升级固件、不恢复参数、不关闭全部防火墙</text>
+
+  <rect x="600" y="115" width="500" height="80" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+  <text x="850" y="148" text-anchor="middle" class="node-title">记录现象与版本</text>
+  <text x="850" y="178" text-anchor="middle" class="small">网页 / 遥测 / 视频 / 控制分别是否正常</text>
+  <path d="M850 195 V235" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="600" y="245" width="500" height="90" rx="18" fill="#ffffff" stroke="#ca8a04" stroke-width="3"/>
+  <text x="850" y="282" text-anchor="middle" class="node-title">Power、Link 和 Windows 网线状态正常？</text>
+  <text x="850" y="314" text-anchor="middle" class="small">只证明物理/链路建立，不证明 IP</text>
+  <path d="M600 290 H405" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="505" y="276" text-anchor="middle" class="no">否</text>
+  <rect x="80" y="245" width="305" height="90" rx="16" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="232" y="278" text-anchor="middle" class="node-title">物理链路</text>
+  <text x="232" y="308" text-anchor="middle" class="small">供电、接头、网线、系留、两端板卡</text>
+  <path d="M850 335 V375" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="872" y="360" class="yes">是</text>
+
+  <rect x="600" y="385" width="500" height="100" rx="18" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  <text x="850" y="422" text-anchor="middle" class="node-title">真正 ROV 网卡为 .1/24，去 .2 的路由正确？</text>
+  <text x="850" y="454" text-anchor="middle" class="small">检查 169.254、重复地址、旧网卡、Wi-Fi、VPN/TUN</text>
+  <path d="M600 435 H405" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="505" y="421" text-anchor="middle" class="no">否</text>
+  <rect x="80" y="385" width="305" height="100" rx="16" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="232" y="420" text-anchor="middle" class="node-title">本机接口与路由</text>
+  <text x="232" y="451" text-anchor="middle" class="small">只改已确认的接口或冲突规则</text>
+  <path d="M850 485 V525" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="872" y="510" class="yes">是</text>
+
+  <rect x="600" y="535" width="500" height="90" rx="18" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  <text x="850" y="572" text-anchor="middle" class="node-title">ARP 邻居正确，ping .2 从 ROV 网卡往返？</text>
+  <text x="850" y="604" text-anchor="middle" class="small">核对接口表与 SelectedSourceAddress</text>
+  <path d="M1100 580 H1295" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1197" y="565" text-anchor="middle" class="no">否</text>
+  <rect x="1315" y="535" width="305" height="90" rx="16" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="1467" y="568" text-anchor="middle" class="node-title">邻居/IP 层</text>
+  <text x="1467" y="598" text-anchor="middle" class="small">目标未启动、地址或链路仍不成立</text>
+  <path d="M850 625 V665" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="872" y="650" class="yes">是</text>
+
+  <rect x="600" y="675" width="500" height="90" rx="18" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  <text x="850" y="712" text-anchor="middle" class="node-title">当前艇载管理入口回应？</text>
+  <text x="850" y="744" text-anchor="middle" class="small">传统 Companion 常用 http://192.168.2.2:2770</text>
+  <path d="M1100 720 H1295" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1197" y="705" text-anchor="middle" class="no">否</text>
+  <rect x="1315" y="675" width="305" height="90" rx="16" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="1467" y="708" text-anchor="middle" class="node-title">艇载服务层</text>
+  <text x="1467" y="738" text-anchor="middle" class="small">服务、端口 2770 或系统入口</text>
+  <path d="M850 765 V805" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="872" y="790" class="yes">是</text>
+
+  <rect x="455" y="815" width="380" height="100" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="645" y="852" text-anchor="middle" class="node-title">QGC 收到 HEARTBEAT 与遥测？</text>
+  <text x="645" y="884" text-anchor="middle" class="small">飞控 → MAVProxy → UDP 14550 → QGC</text>
+  <rect x="865" y="815" width="380" height="100" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1055" y="852" text-anchor="middle" class="node-title">QGC 持续显示视频？</text>
+  <text x="1055" y="884" text-anchor="middle" class="small">摄像头 → 编码 → UDP 5600 → 解码</text>
+  <path d="M850 765 C760 785 690 790 650 805" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M850 765 C940 785 1010 790 1050 805" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <path d="M645 915 V965" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="665" y="949" class="no">否</text>
+  <rect x="420" y="980" width="450" height="80" rx="16" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="645" y="1011" text-anchor="middle" class="node-title">查 Pixhawk、MAVProxy、14550 和 QGC 监听</text>
+  <text x="645" y="1041" text-anchor="middle" class="small">视频正常也不能替代 MAVLink 证据</text>
+  <path d="M1055 915 V965" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1075" y="949" class="no">否</text>
+  <rect x="890" y="980" width="480" height="80" rx="16" fill="#fff1f2" stroke="#dc2626" stroke-width="3"/>
+  <text x="1130" y="1011" text-anchor="middle" class="node-title">查相机、编码、目标 .1:5600、监听和解码</text>
+  <text x="1130" y="1041" text-anchor="middle" class="small">MAVLink 正常也不能替代视频证据</text>
+
+  <rect x="80" y="815" width="295" height="245" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+  <text x="227" y="854" text-anchor="middle" class="node-title">两条都正常后</text>
+  <text x="105" y="895" class="body">摇杆不动作：</text>
+  <text x="105" y="925" class="small">校准、Enable、解锁、模式、</text>
+  <text x="105" y="950" class="small">失效保护与按键映射</text>
+  <text x="105" y="992" class="body">两条都卡顿：</text>
+  <text x="105" y="1022" class="small">带宽、延迟、抖动、丢包、</text>
+  <text x="105" y="1047" class="small">供电与路由是否波动</text>
+
+  <rect x="1390" y="815" width="230" height="245" rx="18" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+  <text x="1505" y="854" text-anchor="middle" class="node-title">修正闭环</text>
+  <text x="1420" y="900" class="body">一个证实原因</text>
+  <text x="1505" y="935" text-anchor="middle" class="body">↓</text>
+  <text x="1420" y="970" class="body">一个最小改动</text>
+  <text x="1505" y="1005" text-anchor="middle" class="body">↓</text>
+  <text x="1420" y="1040" class="body">原路径完整复测</text>
+</svg>

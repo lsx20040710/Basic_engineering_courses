@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">双绞线网线、光纤和电力线载波的接口关系</title>
+  <desc id="desc">三行分别展示双绞线连接两个铜缆以太网接口、光纤连接匹配光接口，以及电力线网络适配器借用建筑电线传送数据。</desc>
+  <style>
+    text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172033}
+    .title{font-size:31px;font-weight:700}
+    .head{font-size:24px;font-weight:700}
+    .body{font-size:18px}
+    .small{font-size:15px;fill:#475569}
+    .note{font-size:16px;fill:#7c2d12}
+    .box{stroke:#334155;stroke-width:2}
+    .line{stroke-width:7;fill:none;stroke-linecap:round}
+  </style>
+  <rect width="1440" height="860" fill="#f8fafc"/>
+  <text x="720" y="55" text-anchor="middle" class="title">三种有线传输方式：介质与两端接口必须匹配</text>
+
+  <rect x="44" y="95" width="1352" height="190" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="76" y="137" class="head">双绞线网线：电信号走成对铜导线</text>
+  <rect x="94" y="176" width="210" height="68" rx="14" class="box" fill="#dbeafe"/>
+  <text x="199" y="216" text-anchor="middle" class="body">终端 A 的铜缆网口</text>
+  <path d="M304 210H604" class="line" stroke="#2563eb"/>
+  <text x="454" y="194" text-anchor="middle" class="small">双绞线网线</text>
+  <rect x="604" y="176" width="210" height="68" rx="14" class="box" fill="#dbeafe"/>
+  <text x="709" y="216" text-anchor="middle" class="body">终端 B 的铜缆网口</text>
+  <text x="862" y="204" class="body">两端都要使用兼容的铜缆以太网接口</text>
+  <text x="862" y="234" class="small">插头能插入，不等于线缆类别和接口能力一定匹配</text>
+
+  <rect x="44" y="315" width="1352" height="190" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+  <text x="76" y="357" class="head">光纤：光信号沿纤芯传播</text>
+  <rect x="94" y="396" width="210" height="68" rx="14" class="box" fill="#dcfce7"/>
+  <text x="199" y="436" text-anchor="middle" class="body">匹配光接口或光模块</text>
+  <path d="M304 430H604" class="line" stroke="#16a34a"/>
+  <text x="454" y="414" text-anchor="middle" class="small">匹配的光纤</text>
+  <rect x="604" y="396" width="210" height="68" rx="14" class="box" fill="#dcfce7"/>
+  <text x="709" y="436" text-anchor="middle" class="body">匹配光接口或光模块</text>
+  <text x="862" y="424" class="body">普通铜缆网口不能直接插入光纤</text>
+  <text x="862" y="454" class="small">没有合适光接口时，可能需要光电转换器</text>
+
+  <rect x="44" y="535" width="1352" height="274" rx="18" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="76" y="577" class="head">电力线载波：专用适配器借用建筑电线</text>
+  <rect x="68" y="632" width="150" height="68" rx="14" class="box" fill="#dbeafe"/>
+  <text x="143" y="672" text-anchor="middle" class="body">终端 A 网口</text>
+  <path d="M218 666H292" class="line" stroke="#2563eb"/>
+  <text x="255" y="648" text-anchor="middle" class="small">短网线</text>
+  <rect x="292" y="622" width="174" height="88" rx="14" class="box" fill="#f3e8ff"/>
+  <text x="379" y="658" text-anchor="middle" class="body">适配器 A</text>
+  <text x="379" y="686" text-anchor="middle" class="small">连接电源插座</text>
+  <path d="M466 666H860" class="line" stroke="#9333ea"/>
+  <text x="663" y="648" text-anchor="middle" class="small">建筑内已有电线</text>
+  <rect x="860" y="622" width="174" height="88" rx="14" class="box" fill="#f3e8ff"/>
+  <text x="947" y="658" text-anchor="middle" class="body">适配器 B</text>
+  <text x="947" y="686" text-anchor="middle" class="small">连接电源插座</text>
+  <path d="M1034 666H1108" class="line" stroke="#2563eb"/>
+  <text x="1071" y="648" text-anchor="middle" class="small">短网线</text>
+  <rect x="1108" y="632" width="150" height="68" rx="14" class="box" fill="#dbeafe"/>
+  <text x="1183" y="672" text-anchor="middle" class="body">终端 B 网口</text>
+  <text x="76" y="764" class="note">电线是传输介质，适配器是转换设备；插座本身不是网络接口。</text>
+</svg>

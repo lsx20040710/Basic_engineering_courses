@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">常见网络设备在一种典型连接中的职责</title>
+  <desc id="desc">运营商网络经过光纤连接光网络终端，再经过路由器和交换机；交换机分别连接有线终端和无线接入点，无线接入点再连接无线终端。下方说明家用无线路由器的集成功能和可选的 PoE 供电能力。</desc>
+  <style>
+    text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172033}
+    .title{font-size:31px;font-weight:700}
+    .head{font-size:22px;font-weight:700}
+    .body{font-size:17px}
+    .small{font-size:14px;fill:#475569}
+    .box{stroke:#334155;stroke-width:2}
+    .line{stroke:#64748b;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .wireless{stroke:#0284c7;stroke-width:4;fill:none;stroke-dasharray:10 8}
+  </style>
+  <rect width="1440" height="860" fill="#f8fafc"/>
+  <text x="720" y="55" text-anchor="middle" class="title">先看职责，再看这些职责由几个外壳完成</text>
+
+  <rect x="38" y="92" width="1364" height="420" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="70" y="132" class="head">一种使用独立设备的常见连接</text>
+
+  <rect x="62" y="218" width="156" height="92" rx="14" class="box" fill="#e2e8f0"/>
+  <text x="140" y="255" text-anchor="middle" class="head">运营商网络</text>
+  <text x="140" y="284" text-anchor="middle" class="small">上游网络</text>
+
+  <path d="M218 264H292" class="line" stroke="#16a34a"/>
+  <text x="255" y="246" text-anchor="middle" class="small">入户光纤</text>
+
+  <rect x="292" y="202" width="194" height="124" rx="14" class="box" fill="#ede9fe"/>
+  <text x="389" y="244" text-anchor="middle" class="head">光网络终端</text>
+  <text x="389" y="274" text-anchor="middle" class="body">ONT（常称光猫）</text>
+  <text x="389" y="302" text-anchor="middle" class="small">终结运营商光纤接入</text>
+
+  <path d="M486 264H554" class="line"/>
+  <text x="520" y="246" text-anchor="middle" class="small">用户侧连接</text>
+
+  <rect x="554" y="202" width="174" height="124" rx="14" class="box" fill="#fee2e2"/>
+  <text x="641" y="244" text-anchor="middle" class="head">路由器</text>
+  <text x="641" y="274" text-anchor="middle" class="body">连接不同网络</text>
+  <text x="641" y="302" text-anchor="middle" class="small">位于网络边界</text>
+
+  <path d="M728 264H796" class="line"/>
+
+  <rect x="796" y="202" width="174" height="124" rx="14" class="box" fill="#fef3c7"/>
+  <text x="883" y="244" text-anchor="middle" class="head">交换机</text>
+  <text x="883" y="274" text-anchor="middle" class="body">连接本地有线接口</text>
+  <text x="883" y="302" text-anchor="middle" class="small">提供多个连接位置</text>
+
+  <path d="M970 238H1044V176H1084" class="line"/>
+  <rect x="1084" y="124" width="248" height="104" rx="14" class="box" fill="#dbeafe"/>
+  <text x="1208" y="164" text-anchor="middle" class="head">有线网卡 → 电脑</text>
+  <text x="1208" y="194" text-anchor="middle" class="small">网卡让终端接入有线网络</text>
+
+  <path d="M970 290H1044V382H1084" class="line"/>
+  <rect x="1084" y="330" width="180" height="104" rx="14" class="box" fill="#e0f2fe"/>
+  <text x="1174" y="370" text-anchor="middle" class="head">无线 AP</text>
+  <text x="1174" y="400" text-anchor="middle" class="small">提供无线接入</text>
+
+  <path d="M1264 382H1302" class="wireless"/>
+  <rect x="1302" y="330" width="82" height="104" rx="14" class="box" fill="#dbeafe"/>
+  <text x="1343" y="370" text-anchor="middle" class="body">手机</text>
+  <text x="1343" y="398" text-anchor="middle" class="small">Wi-Fi</text>
+  <text x="70" y="478" class="small">这是一种便于分清职责的示例，并不表示每个网络都必须拥有全部独立设备。</text>
+
+  <rect x="38" y="542" width="664" height="272" rx="20" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="70" y="584" class="head">家用无线路由器常把三项职责放进同一外壳</text>
+  <rect x="82" y="626" width="154" height="70" rx="14" class="box" fill="#fee2e2"/>
+  <text x="159" y="668" text-anchor="middle" class="body">路由转发</text>
+  <rect x="273" y="626" width="154" height="70" rx="14" class="box" fill="#fef3c7"/>
+  <text x="350" y="668" text-anchor="middle" class="body">LAN 交换</text>
+  <rect x="464" y="626" width="154" height="70" rx="14" class="box" fill="#e0f2fe"/>
+  <text x="541" y="668" text-anchor="middle" class="body">无线 AP</text>
+  <path d="M159 696V735H541V696M350 735V758" class="line"/>
+  <text x="350" y="788" text-anchor="middle" class="body">同一个家用无线路由器外壳</text>
+
+  <rect x="738" y="542" width="664" height="272" rx="20" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  <text x="770" y="584" class="head">PoE 是可选供电能力，不是第六类网络设备</text>
+  <rect x="776" y="634" width="166" height="76" rx="14" class="box" fill="#e2e8f0"/>
+  <text x="859" y="667" text-anchor="middle" class="body">普通数据接口</text>
+  <text x="859" y="693" text-anchor="middle" class="small">只提供数据</text>
+  <path d="M942 672H1010" class="line"/>
+  <rect x="1010" y="624" width="170" height="96" rx="14" class="box" fill="#dcfce7"/>
+  <text x="1095" y="662" text-anchor="middle" class="body">PoE 注入器</text>
+  <text x="1095" y="690" text-anchor="middle" class="small">加入兼容电力</text>
+  <path d="M1180 672H1248" class="line" stroke="#16a34a"/>
+  <text x="1214" y="653" text-anchor="middle" class="small">数据 + 电力</text>
+  <rect x="1248" y="634" width="122" height="76" rx="14" class="box" fill="#e0f2fe"/>
+  <text x="1309" y="667" text-anchor="middle" class="body">兼容 AP</text>
+  <text x="1309" y="693" text-anchor="middle" class="small">受电端</text>
+  <text x="770" y="772" class="small">供电端、受电端和线缆均须满足相容要求，不能只看网口外形。</text>
+</svg>

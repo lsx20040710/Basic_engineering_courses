@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 编程学习的分阶段路线</title>
+  <desc id="desc">共同准备后分为 Python 和 C++ 两条路线，先运行基础语法，再学习环境隔离或 CMake 工程。</desc>
+  <style>
+    .title { font: 700 36px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .subtitle { font: 20px "Microsoft YaHei", sans-serif; fill: #486581; }
+    .lane-title { font: 700 26px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .box-title { font: 700 21px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .box-text { font: 17px "Microsoft YaHei", sans-serif; fill: #334e68; }
+    .phase { font: 700 18px "Microsoft YaHei", sans-serif; fill: #7c2d12; }
+  </style>
+  <rect width="1400" height="800" rx="30" fill="#f8fbff"/>
+  <text x="700" y="58" text-anchor="middle" class="title">先能运行，再理解项目为什么需要环境和构建工具</text>
+  <text x="700" y="96" text-anchor="middle" class="subtitle">安装顺序与知识学习顺序可以不同：工具先黑盒装好，概念到真正需要时再展开</text>
+
+  <rect x="455" y="125" width="490" height="105" rx="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+  <text x="700" y="167" text-anchor="middle" class="box-title">共同准备：VS Code + 语言插件</text>
+  <text x="700" y="202" text-anchor="middle" class="box-text">只先认识编辑、打开文件夹、运行按钮和终端</text>
+
+  <path d="M620 230 C500 270 360 280 270 325" fill="none" stroke="#16a34a" stroke-width="5" marker-end="url(#greenArrow)"/>
+  <path d="M780 230 C900 270 1040 280 1130 325" fill="none" stroke="#0284c7" stroke-width="5" marker-end="url(#blueArrow)"/>
+
+  <text x="320" y="292" text-anchor="middle" class="lane-title">Python 路线</text>
+  <rect x="70" y="325" width="240" height="130" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+  <text x="190" y="367" text-anchor="middle" class="box-title">本机 Python</text>
+  <text x="190" y="402" text-anchor="middle" class="box-text">直接运行学习代码</text>
+  <text x="190" y="433" text-anchor="middle" class="phase">先装、先用</text>
+  <path d="M310 390 H365" stroke="#16a34a" stroke-width="5" marker-end="url(#greenArrow)"/>
+  <rect x="365" y="325" width="240" height="130" rx="20" fill="#ecfccb" stroke="#65a30d" stroke-width="3"/>
+  <text x="485" y="367" text-anchor="middle" class="box-title">4 节 Python 语法</text>
+  <text x="485" y="402" text-anchor="middle" class="box-text">变量到类与回调</text>
+  <text x="485" y="433" text-anchor="middle" class="phase">当前必修</text>
+  <path d="M485 455 V525" stroke="#16a34a" stroke-width="5" marker-end="url(#greenArrow)"/>
+  <rect x="365" y="525" width="240" height="130" rx="20" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+  <text x="485" y="567" text-anchor="middle" class="box-title">Conda 环境管理</text>
+  <text x="485" y="602" text-anchor="middle" class="box-text">项目依赖变多时再学</text>
+  <text x="485" y="633" text-anchor="middle" class="phase">后续选修</text>
+
+  <text x="1080" y="292" text-anchor="middle" class="lane-title">C/C++ 路线</text>
+  <rect x="795" y="325" width="240" height="130" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+  <text x="915" y="367" text-anchor="middle" class="box-title">Visual Studio 工具链</text>
+  <text x="915" y="402" text-anchor="middle" class="box-text">MSVC / CMake / Ninja</text>
+  <text x="915" y="433" text-anchor="middle" class="phase">黑盒安装</text>
+  <path d="M1035 390 H1090" stroke="#0284c7" stroke-width="5" marker-end="url(#blueArrow)"/>
+  <rect x="1090" y="325" width="240" height="130" rx="20" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="1210" y="367" text-anchor="middle" class="box-title">4 节 C++ 语法</text>
+  <text x="1210" y="402" text-anchor="middle" class="box-text">单文件 cl.exe 编译</text>
+  <text x="1210" y="433" text-anchor="middle" class="phase">当前必修</text>
+  <path d="M1210 455 V525" stroke="#0284c7" stroke-width="5" marker-end="url(#blueArrow)"/>
+  <rect x="1090" y="525" width="240" height="130" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <text x="1210" y="567" text-anchor="middle" class="box-title">工程文件 → CMake</text>
+  <text x="1210" y="602" text-anchor="middle" class="box-text">多文件时解释真实作用</text>
+  <text x="1210" y="633" text-anchor="middle" class="phase">后续必修</text>
+
+  <rect x="350" y="710" width="700" height="55" rx="18" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="700" y="745" text-anchor="middle" class="box-title">完成 Windows 基础后，再迁移 Linux 与 ROS 2</text>
+  <defs>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+</svg>

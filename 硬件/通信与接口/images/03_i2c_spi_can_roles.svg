@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">I2C、SPI 与 CAN 解决的问题对比</title>
+  <desc id="desc">I2C 用地址在两根信号线上连接多个低速外设，SPI 用独立片选换取板内高速全双工传输，CAN 用消息标识符在差分总线上连接多个控制节点。</desc>
+  <defs>
+    <style>
+      .title { font: 700 34px "Microsoft YaHei", sans-serif; fill: #102a43; }
+      .heading { font: 700 28px "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .label { font: 600 19px "Microsoft YaHei", sans-serif; fill: #102a43; }
+      .text { font: 16px "Microsoft YaHei", sans-serif; fill: #334e68; }
+      .small { font: 14px "Microsoft YaHei", sans-serif; fill: #486581; }
+      .box { fill: #ffffff; stroke: #9fb3c8; stroke-width: 2; rx: 12; }
+      .device { fill: #f0f4f8; stroke: #627d98; stroke-width: 2; rx: 8; }
+      .wire { fill: none; stroke-width: 4; stroke-linecap: round; }
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#f7fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">三种总线分别解决什么问题</text>
+
+  <rect x="35" y="85" width="350" height="540" class="box"/>
+  <rect x="35" y="85" width="350" height="62" fill="#2878b5" rx="12"/>
+  <text x="210" y="125" text-anchor="middle" class="heading">I2C</text>
+  <text x="210" y="180" text-anchor="middle" class="label">少量信号线连接多个外设</text>
+  <rect x="65" y="215" width="120" height="58" class="device"/>
+  <text x="125" y="250" text-anchor="middle" class="text">控制器</text>
+  <line x1="185" y1="232" x2="350" y2="232" class="wire" stroke="#2878b5"/>
+  <line x1="185" y1="256" x2="350" y2="256" class="wire" stroke="#49a078"/>
+  <text x="205" y="224" class="small">SCL</text>
+  <text x="205" y="282" class="small">SDA</text>
+  <line x1="245" y1="232" x2="245" y2="324" class="wire" stroke="#2878b5"/>
+  <line x1="260" y1="256" x2="260" y2="324" class="wire" stroke="#49a078"/>
+  <line x1="315" y1="232" x2="315" y2="395" class="wire" stroke="#2878b5"/>
+  <line x1="330" y1="256" x2="330" y2="395" class="wire" stroke="#49a078"/>
+  <rect x="205" y="324" width="95" height="56" class="device"/>
+  <rect x="285" y="395" width="95" height="56" class="device"/>
+  <text x="252" y="348" text-anchor="middle" class="small">传感器</text>
+  <text x="252" y="369" text-anchor="middle" class="small">地址 0x76</text>
+  <text x="332" y="419" text-anchor="middle" class="small">传感器</text>
+  <text x="332" y="440" text-anchor="middle" class="small">地址 0x68</text>
+  <text x="210" y="500" text-anchor="middle" class="text">地址选择目标</text>
+  <text x="210" y="530" text-anchor="middle" class="text">时钟与数据共用两根线</text>
+  <text x="210" y="574" text-anchor="middle" class="small">典型关注：地址、上拉、ACK</text>
+
+  <rect x="425" y="85" width="350" height="540" class="box"/>
+  <rect x="425" y="85" width="350" height="62" fill="#d97706" rx="12"/>
+  <text x="600" y="125" text-anchor="middle" class="heading">SPI</text>
+  <text x="600" y="180" text-anchor="middle" class="label">增加信号线换取板内高速传输</text>
+  <rect x="450" y="250" width="100" height="130" class="device"/>
+  <rect x="665" y="210" width="85" height="95" class="device"/>
+  <rect x="665" y="355" width="85" height="95" class="device"/>
+  <text x="500" y="322" text-anchor="middle" class="text">控制器</text>
+  <text x="707" y="263" text-anchor="middle" class="text">外设 A</text>
+  <text x="707" y="408" text-anchor="middle" class="text">外设 B</text>
+
+  <line x1="550" y1="270" x2="620" y2="270" class="wire" stroke="#d97706"/>
+  <line x1="620" y1="230" x2="620" y2="375" class="wire" stroke="#d97706"/>
+  <line x1="620" y1="230" x2="665" y2="230" class="wire" stroke="#d97706"/>
+  <line x1="620" y1="375" x2="665" y2="375" class="wire" stroke="#d97706"/>
+
+  <line x1="550" y1="300" x2="600" y2="300" class="wire" stroke="#2878b5"/>
+  <line x1="600" y1="250" x2="600" y2="395" class="wire" stroke="#2878b5"/>
+  <line x1="600" y1="250" x2="665" y2="250" class="wire" stroke="#2878b5"/>
+  <line x1="600" y1="395" x2="665" y2="395" class="wire" stroke="#2878b5"/>
+
+  <line x1="550" y1="330" x2="580" y2="330" class="wire" stroke="#49a078"/>
+  <line x1="580" y1="270" x2="580" y2="415" class="wire" stroke="#49a078"/>
+  <line x1="580" y1="270" x2="665" y2="270" class="wire" stroke="#49a078"/>
+  <line x1="580" y1="415" x2="665" y2="415" class="wire" stroke="#49a078"/>
+
+  <polyline points="550,360 640,360 640,290 665,290" class="wire" stroke="#b83280"/>
+  <polyline points="500,380 500,435 665,435" class="wire" stroke="#7c3aed"/>
+
+  <text x="570" y="263" text-anchor="middle" class="small">SCLK</text>
+  <text x="570" y="293" text-anchor="middle" class="small">MOSI</text>
+  <text x="565" y="323" text-anchor="middle" class="small">MISO</text>
+  <text x="635" y="345" text-anchor="middle" class="small">CS_A</text>
+  <text x="565" y="456" text-anchor="middle" class="small">CS_B</text>
+  <text x="600" y="500" text-anchor="middle" class="text">片选线直接选择外设</text>
+  <text x="600" y="530" text-anchor="middle" class="text">发送与接收可同时发生</text>
+  <text x="600" y="574" text-anchor="middle" class="small">典型关注：模式、位序、片选</text>
+
+  <rect x="815" y="85" width="350" height="540" class="box"/>
+  <rect x="815" y="85" width="350" height="62" fill="#276749" rx="12"/>
+  <text x="990" y="125" text-anchor="middle" class="heading">CAN</text>
+  <text x="990" y="180" text-anchor="middle" class="label">多个控制节点共享抗干扰总线</text>
+  <line x1="850" y1="330" x2="1130" y2="330" class="wire" stroke="#276749"/>
+  <line x1="850" y1="350" x2="1130" y2="350" class="wire" stroke="#2878b5"/>
+  <text x="990" y="316" text-anchor="middle" class="small">CAN_H</text>
+  <text x="990" y="380" text-anchor="middle" class="small">CAN_L</text>
+  <rect x="842" y="258" width="16" height="164" fill="#f6c453" stroke="#9c6d00" stroke-width="2"/>
+  <rect x="1122" y="258" width="16" height="164" fill="#f6c453" stroke="#9c6d00" stroke-width="2"/>
+  <text x="850" y="445" text-anchor="middle" class="small">终端</text>
+  <text x="1130" y="445" text-anchor="middle" class="small">终端</text>
+  <rect x="875" y="220" width="90" height="58" class="device"/>
+  <rect x="1015" y="220" width="90" height="58" class="device"/>
+  <line x1="920" y1="278" x2="920" y2="330" class="wire" stroke="#627d98"/>
+  <line x1="1060" y1="278" x2="1060" y2="330" class="wire" stroke="#627d98"/>
+  <text x="920" y="255" text-anchor="middle" class="text">节点 A</text>
+  <text x="1060" y="255" text-anchor="middle" class="text">节点 B</text>
+  <text x="990" y="500" text-anchor="middle" class="text">消息 ID 表示内容与优先级</text>
+  <text x="990" y="530" text-anchor="middle" class="text">所有节点都能看到总线消息</text>
+  <text x="990" y="574" text-anchor="middle" class="small">典型关注：位率、终端、ID</text>
+</svg>

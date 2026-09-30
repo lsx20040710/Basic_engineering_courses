@@ -1,0 +1,45 @@
+<!-- 本图用于说明 target 依赖和 PUBLIC、PRIVATE、INTERFACE 的传播关系。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
+  <title id="title">CMake target 属性传播</title>
+  <desc id="desc">robot_math 库的 public include 会传播给 app，private 编译选项只作用在 robot_math 自身。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#345995"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fbff; }
+      .target { fill: #ffffff; stroke: #345995; stroke-width: 2; rx: 16; }
+      .app { fill: #f0fff4; stroke: #2f855a; stroke-width: 2; rx: 16; }
+      .tagPublic { fill: #e7f0ff; stroke: #9bbcf2; rx: 8; }
+      .tagPrivate { fill: #fff1f1; stroke: #eba4a4; rx: 8; }
+      .tagInterface { fill: #f5edff; stroke: #c8a8f0; rx: 8; }
+      .title { font: 700 28px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .head { font: 700 23px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .text { font: 18px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #344054; }
+      .code { font: 16px Consolas, "Microsoft YaHei", monospace; fill: #243b53; }
+      .arrow { stroke: #345995; stroke-width: 3; marker-end: url(#arrow); fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="980" height="430"/>
+  <text class="title" x="40" y="48">现代 CMake 的核心：把规则挂到 target 上</text>
+
+  <rect class="target" x="70" y="100" width="360" height="230"/>
+  <text class="head" x="105" y="140">库 target：robot_math</text>
+  <rect class="tagPublic" x="105" y="165" width="280" height="42"/>
+  <text class="code" x="122" y="191">PUBLIC include/</text>
+  <rect class="tagPrivate" x="105" y="218" width="280" height="42"/>
+  <text class="code" x="122" y="244">PRIVATE src/detail.cpp</text>
+  <rect class="tagInterface" x="105" y="271" width="280" height="42"/>
+  <text class="code" x="122" y="297">INTERFACE 使用要求</text>
+
+  <path class="arrow" d="M445 210 C520 210 520 210 595 210"/>
+  <text class="text" x="466" y="190">target_link_libraries</text>
+
+  <rect class="app" x="610" y="125" width="310" height="170"/>
+  <text class="head" x="650" y="165">可执行 target：app</text>
+  <text class="text" x="650" y="205">链接 robot_math 后：</text>
+  <text class="text" x="650" y="238">能看到 PUBLIC / INTERFACE</text>
+  <text class="text" x="650" y="270">看不到 PRIVATE</text>
+
+  <text class="text" x="85" y="375">判断规则：自己用写 PRIVATE；自己和依赖者都要用写 PUBLIC；只给依赖者用写 INTERFACE。</text>
+</svg>

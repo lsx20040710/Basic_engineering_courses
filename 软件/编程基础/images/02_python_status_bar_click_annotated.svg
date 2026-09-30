@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2560" height="2100" viewBox="0 0 2560 2100" role="img"
+     aria-labelledby="title description">
+  <title id="title">在 VS Code 状态栏中点击 Python 版本</title>
+  <desc id="description">完整 VS Code 界面截图，右下角 Python 版本文字使用橙色方框、箭头和局部放大图标出。</desc>
+
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6"
+            markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#ffb300" stroke="#2b1800" stroke-width="1"/>
+    </marker>
+    <clipPath id="main-image-clip">
+      <rect x="0" y="120" width="2560" height="1600"/>
+    </clipPath>
+  </defs>
+
+  <rect width="2560" height="2100" fill="#101418"/>
+  <rect x="0" y="0" width="2560" height="120" fill="#18242d"/>
+  <text x="90" y="78" fill="#ffffff" font-size="52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="700">
+    选择 Python 解释器：点击右下角的版本文字
+  </text>
+
+  <g clip-path="url(#main-image-clip)">
+    <image x="0" y="120" width="2560" height="1600"
+           href="02_python_status_bar_source.png" xlink:href="02_python_status_bar_source.png"/>
+  </g>
+
+  <!-- 目标控件在原图右下角状态栏中，橙色边框保留足够外边距，避免遮住版本文字。 -->
+  <rect x="2160" y="1590" width="355" height="52" rx="8"
+        fill="#ffb300" fill-opacity="0.10" stroke="#ffb300" stroke-width="9" filter="url(#glow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="1590" y="1370" width="655" height="160" rx="22"
+          fill="#1d252c" stroke="#ffb300" stroke-width="6"/>
+    <text x="1635" y="1435" fill="#ffca28" font-size="48"
+          font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="700">点击这里</text>
+    <text x="1635" y="1495" fill="#ffffff" font-size="38"
+          font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">Python 3.12.3.final.0</text>
+  </g>
+  <path d="M 2095 1530 C 2200 1550, 2265 1565, 2310 1590"
+        fill="none" stroke="#2b1800" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 2095 1530 C 2200 1550, 2265 1565, 2310 1590"
+        fill="none" stroke="#ffb300" stroke-width="10" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <rect x="0" y="1720" width="2560" height="380" fill="#eef3f6"/>
+  <text x="90" y="1785" fill="#24313a" font-size="40"
+        font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="700">状态栏局部放大</text>
+
+  <rect x="270" y="1810" width="1800" height="270" rx="16"
+        fill="#11161a" stroke="#546e7a" stroke-width="5"/>
+  <svg x="280" y="1820" width="1780" height="250" viewBox="1770 1415 790 111" preserveAspectRatio="none">
+    <image x="0" y="0" width="2560" height="1600"
+           href="02_python_status_bar_source.png" xlink:href="02_python_status_bar_source.png"/>
+    <rect x="2155" y="1466" width="360" height="53" rx="6"
+          fill="#ffb300" fill-opacity="0.10" stroke="#ffb300" stroke-width="8"/>
+  </svg>
+
+  <path d="M 2210 1875 C 2110 1888, 2035 1910, 1950 1940"
+        fill="none" stroke="#2b1800" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 2210 1875 C 2110 1888, 2035 1910, 1950 1940"
+        fill="none" stroke="#ff8f00" stroke-width="10" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="2080" y="1795" width="420" height="150" rx="20"
+          fill="#ffffff" stroke="#ff8f00" stroke-width="6"/>
+    <text x="2120" y="1855" fill="#8a3f00" font-size="38"
+          font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="700">点版本文字</text>
+    <text x="2120" y="1910" fill="#37474f" font-size="32"
+          font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">打开解释器列表</text>
+  </g>
+</svg>

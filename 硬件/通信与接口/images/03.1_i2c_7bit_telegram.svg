@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2050" height="700" viewBox="0 0 2050 700" role="img" aria-labelledby="title desc">
+  <title id="title">I2C 写入、直接读取和寄存器读取的方向区别</title>
+  <desc id="desc">蓝色块表示控制器驱动数据线，紫色块表示目标设备驱动数据线，分别展示写入一字节、直接读取一字节以及先写寄存器地址再读取数据的完整顺序。</desc>
+  <rect width="2050" height="700" fill="#ffffff"/>
+  <style>
+    .title { font: 700 34px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #172033; }
+    .row-title { font: 700 25px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #172033; }
+    .block-main { font: 700 21px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #ffffff; text-anchor: middle; }
+    .block-role { font: 18px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #ffffff; text-anchor: middle; }
+    .arrow { font: 700 28px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #667085; text-anchor: middle; }
+    .legend { font: 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #344054; }
+    .note { font: 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #475467; }
+  </style>
+
+  <text x="40" y="48" class="title">同一根 SDA：写入和读取的数据方向相反</text>
+
+  <rect x="40" y="76" width="24" height="24" rx="5" fill="#2563eb"/>
+  <text x="76" y="96" class="legend">控制器驱动 SDA</text>
+  <rect x="270" y="76" width="24" height="24" rx="5" fill="#7c3aed"/>
+  <text x="306" y="96" class="legend">目标设备驱动 SDA</text>
+  <rect x="535" y="76" width="24" height="24" rx="5" fill="#d97706"/>
+  <text x="571" y="96" class="legend">控制器产生事务边界</text>
+
+  <text x="40" y="172" class="row-title">写入 1 字节</text>
+  <rect x="220" y="125" width="120" height="82" rx="12" fill="#d97706"/>
+  <text x="280" y="160" class="block-main">START</text>
+  <text x="280" y="187" class="block-role">控制器</text>
+  <text x="355" y="174" class="arrow">→</text>
+  <rect x="380" y="125" width="210" height="82" rx="12" fill="#2563eb"/>
+  <text x="485" y="160" class="block-main">7 位地址 + W</text>
+  <text x="485" y="187" class="block-role">控制器发送</text>
+  <text x="605" y="174" class="arrow">→</text>
+  <rect x="630" y="125" width="180" height="82" rx="12" fill="#7c3aed"/>
+  <text x="720" y="160" class="block-main">地址 ACK</text>
+  <text x="720" y="187" class="block-role">目标设备发送</text>
+  <text x="825" y="174" class="arrow">→</text>
+  <rect x="850" y="125" width="200" height="82" rx="12" fill="#2563eb"/>
+  <text x="950" y="160" class="block-main">数据字节</text>
+  <text x="950" y="187" class="block-role">控制器发送</text>
+  <text x="1065" y="174" class="arrow">→</text>
+  <rect x="1090" y="125" width="180" height="82" rx="12" fill="#7c3aed"/>
+  <text x="1180" y="160" class="block-main">数据 ACK</text>
+  <text x="1180" y="187" class="block-role">目标设备发送</text>
+  <text x="1285" y="174" class="arrow">→</text>
+  <rect x="1310" y="125" width="120" height="82" rx="12" fill="#d97706"/>
+  <text x="1370" y="160" class="block-main">STOP</text>
+  <text x="1370" y="187" class="block-role">控制器</text>
+
+  <path d="M40 245 H2010" stroke="#e4e7ec" stroke-width="2"/>
+
+  <text x="40" y="332" class="row-title">直接读 1 字节</text>
+  <rect x="220" y="285" width="120" height="82" rx="12" fill="#d97706"/>
+  <text x="280" y="320" class="block-main">START</text>
+  <text x="280" y="347" class="block-role">控制器</text>
+  <text x="355" y="334" class="arrow">→</text>
+  <rect x="380" y="285" width="210" height="82" rx="12" fill="#2563eb"/>
+  <text x="485" y="320" class="block-main">7 位地址 + R</text>
+  <text x="485" y="347" class="block-role">控制器发送</text>
+  <text x="605" y="334" class="arrow">→</text>
+  <rect x="630" y="285" width="180" height="82" rx="12" fill="#7c3aed"/>
+  <text x="720" y="320" class="block-main">地址 ACK</text>
+  <text x="720" y="347" class="block-role">目标设备发送</text>
+  <text x="825" y="334" class="arrow">→</text>
+  <rect x="850" y="285" width="200" height="82" rx="12" fill="#7c3aed"/>
+  <text x="950" y="320" class="block-main">数据字节</text>
+  <text x="950" y="347" class="block-role">目标设备发送</text>
+  <text x="1065" y="334" class="arrow">→</text>
+  <rect x="1090" y="285" width="180" height="82" rx="12" fill="#2563eb"/>
+  <text x="1180" y="320" class="block-main">NACK</text>
+  <text x="1180" y="347" class="block-role">控制器发送</text>
+  <text x="1285" y="334" class="arrow">→</text>
+  <rect x="1310" y="285" width="120" height="82" rx="12" fill="#d97706"/>
+  <text x="1370" y="320" class="block-main">STOP</text>
+  <text x="1370" y="347" class="block-role">控制器</text>
+
+  <path d="M40 405 H2010" stroke="#e4e7ec" stroke-width="2"/>
+
+  <text x="40" y="492" class="row-title">寄存器读取</text>
+  <rect x="220" y="445" width="90" height="82" rx="10" fill="#d97706"/>
+  <text x="265" y="480" class="block-main" style="font-size:18px">START</text>
+  <text x="265" y="507" class="block-role">控制器</text>
+  <text x="322" y="494" class="arrow">→</text>
+  <rect x="340" y="445" width="150" height="82" rx="10" fill="#2563eb"/>
+  <text x="415" y="480" class="block-main" style="font-size:18px">地址 + W</text>
+  <text x="415" y="507" class="block-role">控制器</text>
+  <text x="502" y="494" class="arrow">→</text>
+  <rect x="520" y="445" width="120" height="82" rx="10" fill="#7c3aed"/>
+  <text x="580" y="480" class="block-main">ACK</text>
+  <text x="580" y="507" class="block-role">目标设备</text>
+  <text x="652" y="494" class="arrow">→</text>
+  <rect x="670" y="445" width="165" height="82" rx="10" fill="#2563eb"/>
+  <text x="752" y="480" class="block-main" style="font-size:18px">寄存器地址</text>
+  <text x="752" y="507" class="block-role">控制器</text>
+  <text x="847" y="494" class="arrow">→</text>
+  <rect x="865" y="445" width="120" height="82" rx="10" fill="#7c3aed"/>
+  <text x="925" y="480" class="block-main">ACK</text>
+  <text x="925" y="507" class="block-role">目标设备</text>
+  <text x="997" y="494" class="arrow">→</text>
+  <rect x="1015" y="445" width="175" height="82" rx="10" fill="#d97706"/>
+  <text x="1102" y="480" class="block-main" style="font-size:18px">REPEATED START</text>
+  <text x="1102" y="507" class="block-role">控制器</text>
+  <text x="1202" y="494" class="arrow">→</text>
+  <rect x="1220" y="445" width="150" height="82" rx="10" fill="#2563eb"/>
+  <text x="1295" y="480" class="block-main" style="font-size:18px">地址 + R</text>
+  <text x="1295" y="507" class="block-role">控制器</text>
+  <text x="1382" y="494" class="arrow">→</text>
+  <rect x="1400" y="445" width="110" height="82" rx="10" fill="#7c3aed"/>
+  <text x="1455" y="480" class="block-main">ACK</text>
+  <text x="1455" y="507" class="block-role">目标设备</text>
+  <text x="1522" y="494" class="arrow">→</text>
+  <rect x="1540" y="445" width="140" height="82" rx="10" fill="#7c3aed"/>
+  <text x="1610" y="480" class="block-main" style="font-size:18px">寄存器数据</text>
+  <text x="1610" y="507" class="block-role">目标设备</text>
+  <text x="1692" y="494" class="arrow">→</text>
+  <rect x="1710" y="445" width="140" height="82" rx="10" fill="#2563eb"/>
+  <text x="1780" y="480" class="block-main">NACK</text>
+  <text x="1780" y="507" class="block-role">控制器</text>
+  <text x="1862" y="494" class="arrow">→</text>
+  <rect x="1880" y="445" width="120" height="82" rx="10" fill="#d97706"/>
+  <text x="1940" y="480" class="block-main">STOP</text>
+  <text x="1940" y="507" class="block-role">控制器</text>
+
+  <text x="220" y="585" class="note">图中采用常见 REPEATED START 组合两段事务；部分器件允许或要求 STOP + START，应以数据手册为准。</text>
+  <text x="40" y="640" class="note">箭头表示时间顺序；每个色块下方标出的设备，就是该阶段实际驱动 SDA 的一方。</text>
+</svg>

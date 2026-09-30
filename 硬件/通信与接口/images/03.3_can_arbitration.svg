@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="610" viewBox="0 0 1500 610" role="img" aria-labelledby="title desc">
+  <title id="title">三个 CAN 节点使用标识符逐位仲裁</title>
+  <desc id="desc">节点 C 在 ID9 位发送隐性一却读到显性零而失去仲裁，节点 B 在 ID8 位失去仲裁，标识符零乘零八零的节点 A 继续发送。</desc>
+  <rect width="1500" height="610" fill="#ffffff"/>
+  <style>
+    .title { font: 700 34px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #172033; }
+    .heading { font: 700 19px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #344054; text-anchor: middle; }
+    .label { font: 700 22px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #172033; }
+    .bit { font: 700 25px Consolas, monospace; fill: #172033; text-anchor: middle; dominant-baseline: middle; }
+    .bit-white { font: 700 25px Consolas, monospace; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+    .result { font: 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #344054; }
+    .note { font: 21px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #344054; }
+  </style>
+
+  <text x="40" y="50" class="title">三个节点同时发送时，较小标识符怎样赢得总线</text>
+  <text x="240" y="92" class="heading">待发送的 11 位标识符（从最高位开始比较）</text>
+
+  <g class="heading">
+    <text x="290" y="122">ID10</text>
+    <text x="370" y="122">ID9</text>
+    <text x="450" y="122">ID8</text>
+    <text x="530" y="122">ID7</text>
+    <text x="610" y="122">ID6</text>
+    <text x="690" y="122">ID5</text>
+    <text x="770" y="122">ID4</text>
+    <text x="850" y="122">ID3</text>
+    <text x="930" y="122">ID2</text>
+    <text x="1010" y="122">ID1</text>
+    <text x="1090" y="122">ID0</text>
+  </g>
+
+  <g stroke="#98a2b3" stroke-width="1.5">
+    <rect x="250" y="140" width="880" height="70" fill="#eff8ff"/>
+    <rect x="250" y="230" width="880" height="70" fill="#f9fafb"/>
+    <rect x="250" y="320" width="880" height="70" fill="#f9fafb"/>
+    <rect x="250" y="430" width="880" height="70" fill="#eff8ff"/>
+    <path d="M330 140 V500 M410 140 V500 M490 140 V500 M570 140 V500 M650 140 V500 M730 140 V500 M810 140 V500 M890 140 V500 M970 140 V500 M1050 140 V500"/>
+  </g>
+
+  <text x="40" y="183" class="label">节点 A：0x080</text>
+  <text x="40" y="273" class="label">节点 B：0x180</text>
+  <text x="40" y="363" class="label">节点 C：0x280</text>
+  <text x="40" y="473" class="label">总线实际状态</text>
+
+  <rect x="410" y="230" width="80" height="70" fill="#dc2626"/>
+  <rect x="330" y="320" width="80" height="70" fill="#dc2626"/>
+
+  <g class="bit">
+    <text x="290" y="175">0</text><text x="370" y="175">0</text><text x="450" y="175">0</text><text x="530" y="175">1</text><text x="610" y="175">0</text><text x="690" y="175">0</text><text x="770" y="175">0</text><text x="850" y="175">0</text><text x="930" y="175">0</text><text x="1010" y="175">0</text><text x="1090" y="175">0</text>
+    <text x="290" y="265">0</text><text x="370" y="265">0</text><text x="530" y="265">1</text><text x="610" y="265">0</text><text x="690" y="265">0</text><text x="770" y="265">0</text><text x="850" y="265">0</text><text x="930" y="265">0</text><text x="1010" y="265">0</text><text x="1090" y="265">0</text>
+    <text x="290" y="355">0</text><text x="450" y="355">0</text><text x="530" y="355">1</text><text x="610" y="355">0</text><text x="690" y="355">0</text><text x="770" y="355">0</text><text x="850" y="355">0</text><text x="930" y="355">0</text><text x="1010" y="355">0</text><text x="1090" y="355">0</text>
+  </g>
+  <text x="450" y="265" class="bit-white">1</text>
+  <text x="370" y="355" class="bit-white">1</text>
+
+  <g fill="#2563eb">
+    <rect x="250" y="430" width="80" height="70"/>
+    <rect x="330" y="430" width="80" height="70"/>
+    <rect x="410" y="430" width="80" height="70"/>
+    <rect x="490" y="430" width="80" height="70"/>
+    <rect x="570" y="430" width="80" height="70"/>
+    <rect x="650" y="430" width="80" height="70"/>
+    <rect x="730" y="430" width="80" height="70"/>
+    <rect x="810" y="430" width="80" height="70"/>
+    <rect x="890" y="430" width="80" height="70"/>
+    <rect x="970" y="430" width="80" height="70"/>
+    <rect x="1050" y="430" width="80" height="70"/>
+  </g>
+  <g class="bit-white">
+    <text x="290" y="465">0</text><text x="370" y="465">0</text><text x="450" y="465">0</text><text x="530" y="465">1</text><text x="610" y="465">0</text><text x="690" y="465">0</text><text x="770" y="465">0</text><text x="850" y="465">0</text><text x="930" y="465">0</text><text x="1010" y="465">0</text><text x="1090" y="465">0</text>
+  </g>
+
+  <text x="1160" y="181" class="result">继续发送，赢得仲裁</text>
+  <text x="1160" y="264" class="result">ID8：发送 1，读到 0</text>
+  <text x="1160" y="289" class="result">停止驱动，转为监听</text>
+  <text x="1160" y="354" class="result">ID9：发送 1，读到 0</text>
+  <text x="1160" y="379" class="result">停止驱动，转为监听</text>
+  <text x="1160" y="471" class="result">与节点 A 的帧保持一致</text>
+
+  <circle cx="70" cy="552" r="14" fill="#2563eb"/>
+  <text x="95" y="559" class="note">显性 0 可以覆盖隐性 1；发送 1 却读到 0 的节点立即退出本轮仲裁。</text>
+  <rect x="1010" y="535" width="28" height="28" rx="4" fill="#dc2626"/>
+  <text x="1050" y="559" class="note">红色格表示失去仲裁的位置。</text>
+</svg>

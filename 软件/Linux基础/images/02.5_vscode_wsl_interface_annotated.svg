@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1900" viewBox="0 0 2560 1900" role="img" aria-labelledby="title desc">
+  <title id="title">VS Code 连接 WSL 后的界面判断</title>
+  <desc id="desc">在连接 Ubuntu 24.04 的 VS Code 截图上，用一到五标出 WSL 远程标记、工作区标题、Linux 文件树、编辑区和 Python 解释器状态。</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="screenshot-clip">
+      <rect x="0" y="96" width="2560" height="1558"/>
+    </clipPath>
+    <style>
+      .title { font: 700 42px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #0f172a; }
+      .number { font: 700 38px "Segoe UI", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+      .legend-title { font: 700 26px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #0f172a; }
+      .legend-body { font: 400 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="2560" height="1900" fill="#f8fafc"/>
+  <text x="1280" y="62" class="title" text-anchor="middle">已连接 WSL 的 VS Code：重点检查这 5 处</text>
+
+  <g clip-path="url(#screenshot-clip)">
+    <image href="02.5_vscode_wsl_interface.png" x="0" y="96" width="2560" height="1600" preserveAspectRatio="xMidYMin meet"/>
+  </g>
+  <rect x="1.5" y="97.5" width="2557" height="1555" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+
+  <g filter="url(#shadow)">
+    <line x1="250" y1="1515" x2="105" y2="1618" stroke="#dcfce7" stroke-width="7"/>
+    <circle cx="250" cy="1515" r="30" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <text x="250" y="1517" class="number">1</text>
+
+    <line x1="500" y1="160" x2="275" y2="205" stroke="#dcfce7" stroke-width="7"/>
+    <circle cx="500" cy="160" r="30" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <text x="500" y="162" class="number">2</text>
+
+    <line x1="500" y1="620" x2="300" y2="560" stroke="#dcfce7" stroke-width="7"/>
+    <circle cx="500" cy="620" r="30" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <text x="500" y="622" class="number">3</text>
+
+    <circle cx="1320" cy="440" r="34" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <text x="1320" y="442" class="number">4</text>
+
+    <line x1="2180" y1="1515" x2="2320" y2="1618" stroke="#dcfce7" stroke-width="7"/>
+    <circle cx="2180" cy="1515" r="30" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <text x="2180" y="1517" class="number">5</text>
+  </g>
+
+  <g transform="translate(0 1654)">
+    <rect width="2560" height="246" fill="#f8fafc"/>
+    <line x1="0" y1="0" x2="2560" y2="0" stroke="#cbd5e1" stroke-width="3"/>
+
+    <g transform="translate(45 80)">
+      <circle cx="0" cy="0" r="22" fill="#16a34a"/><text x="0" y="2" class="number" font-size="25">1</text>
+      <text x="38" y="-2" class="legend-title">WSL 远程标记</text><text x="38" y="29" class="legend-body">必须显示 WSL 和发行版名称</text>
+    </g>
+    <g transform="translate(555 80)">
+      <circle cx="0" cy="0" r="22" fill="#16a34a"/><text x="0" y="2" class="number" font-size="25">2</text>
+      <text x="38" y="-2" class="legend-title">工作区标题</text><text x="38" y="29" class="legend-body">名称后带 [WSL: Ubuntu...]</text>
+    </g>
+    <g transform="translate(1065 80)">
+      <circle cx="0" cy="0" r="22" fill="#16a34a"/><text x="0" y="2" class="number" font-size="25">3</text>
+      <text x="38" y="-2" class="legend-title">Linux 文件树</text><text x="38" y="29" class="legend-body">当前打开的是 WSL 中的工程</text>
+    </g>
+    <g transform="translate(1575 80)">
+      <circle cx="0" cy="0" r="22" fill="#16a34a"/><text x="0" y="2" class="number" font-size="25">4</text>
+      <text x="38" y="-2" class="legend-title">编辑区</text><text x="38" y="29" class="legend-body">窗口仍由 Windows 显示</text>
+    </g>
+    <g transform="translate(2085 80)">
+      <circle cx="0" cy="0" r="22" fill="#16a34a"/><text x="0" y="2" class="number" font-size="25">5</text>
+      <text x="38" y="-2" class="legend-title">解释器状态</text><text x="38" y="29" class="legend-body">装 Python 插件后选择 WSL 解释器</text>
+    </g>
+  </g>
+</svg>

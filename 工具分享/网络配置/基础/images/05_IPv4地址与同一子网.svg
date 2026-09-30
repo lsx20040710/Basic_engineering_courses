@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="590" viewBox="0 0 1440 590" role="img" aria-labelledby="title desc">
+  <title id="title">IPv4 地址必须和前缀一起判断</title>
+  <desc id="desc">电脑 A 和电脑 B 分别通过网线连接交换机，两端使用相同二十四位网络前缀和不同完整地址。</desc>
+  <style>
+    text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172033}
+    .title{font-size:32px;font-weight:700}.head{font-size:22px;font-weight:700}.body{font-size:19px}.small{font-size:17px;fill:#475569}
+    .box{stroke:#334155;stroke-width:2}.cable{stroke:#2563eb;stroke-width:7;fill:none;stroke-linecap:round}
+  </style>
+  <rect width="1440" height="590" fill="#f8fafc"/>
+  <text x="720" y="52" text-anchor="middle" class="title">同一子网判断：地址和前缀必须一起看</text>
+
+  <rect x="95" y="125" width="330" height="225" rx="18" fill="#dbeafe" class="box"/>
+  <text x="260" y="170" text-anchor="middle" class="head">电脑 A 的有线接口</text>
+  <text x="260" y="215" text-anchor="middle" class="head">192.168.10.10/24</text>
+  <rect x="130" y="246" width="260" height="42" rx="10" fill="#eff6ff" stroke="#60a5fa"/>
+  <text x="260" y="274" text-anchor="middle" class="body">网络部分：192.168.10</text>
+  <text x="260" y="318" text-anchor="middle" class="body">接口区分部分：10</text>
+
+  <path d="M425 238H565" class="cable"/>
+  <text x="495" y="216" text-anchor="middle" class="body">网线</text>
+  <rect x="565" y="178" width="310" height="120" rx="18" fill="#fef3c7" class="box"/>
+  <text x="720" y="228" text-anchor="middle" class="head">交换机</text>
+  <text x="720" y="263" text-anchor="middle" class="body">连接两段网线</text>
+  <path d="M875 238H1015" class="cable"/>
+  <text x="945" y="216" text-anchor="middle" class="body">网线</text>
+
+  <rect x="1015" y="125" width="330" height="225" rx="18" fill="#dcfce7" class="box"/>
+  <text x="1180" y="170" text-anchor="middle" class="head">电脑 B 的有线接口</text>
+  <text x="1180" y="215" text-anchor="middle" class="head">192.168.10.20/24</text>
+  <rect x="1050" y="246" width="260" height="42" rx="10" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="1180" y="274" text-anchor="middle" class="body">网络部分：192.168.10</text>
+  <text x="1180" y="318" text-anchor="middle" class="body">接口区分部分：20</text>
+
+  <rect x="185" y="395" width="1070" height="115" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="720" y="438" text-anchor="middle" class="body">本例使用 /24：前面三段是相同的网络部分，最后一段用来区分两个接口。</text>
+  <text x="720" y="476" text-anchor="middle" class="small">“比较前三段”只适用于这个 /24 示例；其他前缀不能照搬这一方法。</text>
+  <text x="720" y="552" text-anchor="middle" class="small">教学地址只解释关系，真实配置应来自网络规划或设备说明。</text>
+</svg>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">VS Code 运行 C/C++ 的两条路线</title>
+  <desc id="desc">Windows 单文件由 C/C++ 插件调用 MSVC；CMake 工程由 CMake Tools 读取 CMakeLists.txt，配置后生成 target，再构建和运行。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 30px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .lane { font: 700 22px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .heading { font: 700 18px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .body { font: 400 15px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #334155; }
+      .code { font: 600 14px Consolas,'Microsoft YaHei',monospace; fill: #0f172a; }
+      .note { font: 700 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #9f1239; }
+      .arrow { stroke: #475569; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <text x="640" y="48" text-anchor="middle" class="title">VS Code 没有唯一的“编译键”</text>
+  <text x="640" y="80" text-anchor="middle" class="subtitle">先判断当前是单个练习文件，还是由 CMakeLists.txt 描述的工程</text>
+
+  <rect x="45" y="115" width="565" height="455" rx="22" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+  <text x="327" y="155" text-anchor="middle" class="lane">路线一：单个 .c / .cpp 文件</text>
+  <text x="327" y="184" text-anchor="middle" class="body">使用 Microsoft C/C++ 插件，不经过 CMake</text>
+
+  <rect x="85" y="225" width="145" height="105" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="157" y="266" text-anchor="middle" class="heading">当前文件</text>
+  <text x="157" y="300" text-anchor="middle" class="code">hello.cpp</text>
+  <path d="M230 278 H278" class="arrow"/>
+  <rect x="292" y="225" width="165" height="105" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="374" y="260" text-anchor="middle" class="heading">右上角三角形</text>
+  <text x="374" y="291" text-anchor="middle" class="body">选择 cl.exe</text>
+  <text x="374" y="315" text-anchor="middle" class="body">build active file</text>
+  <path d="M457 278 H496" class="arrow"/>
+  <rect x="510" y="225" width="70" height="105" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="545" y="266" text-anchor="middle" class="heading">MSVC</text>
+  <text x="545" y="299" text-anchor="middle" class="body">编译</text>
+
+  <rect x="112" y="390" width="430" height="105" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="327" y="426" text-anchor="middle" class="heading">适合四篇语法课</text>
+  <text x="327" y="458" text-anchor="middle" class="body">只有一个 main()，一次只编译当前文件</text>
+  <text x="327" y="483" text-anchor="middle" class="body">CMake 没有识别到项目是正常现象</text>
+
+  <rect x="670" y="115" width="565" height="455" rx="22" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="3"/>
+  <text x="952" y="155" text-anchor="middle" class="lane">路线二：CMake 工程</text>
+  <text x="952" y="184" text-anchor="middle" class="body">使用 CMake Tools，只处理 CMakeLists.txt 中声明的 target</text>
+
+  <rect x="704" y="225" width="145" height="105" rx="14" fill="#ffffff" stroke="#a78bfa" stroke-width="2"/>
+  <text x="776" y="260" text-anchor="middle" class="heading">打开文件夹</text>
+  <text x="776" y="291" text-anchor="middle" class="code">CMakeLists.txt</text>
+  <text x="776" y="315" text-anchor="middle" class="body">必须在根目录</text>
+  <path d="M849 278 H885" class="arrow"/>
+  <rect x="899" y="225" width="145" height="105" rx="14" fill="#ffffff" stroke="#a78bfa" stroke-width="2"/>
+  <text x="971" y="260" text-anchor="middle" class="heading">Configure</text>
+  <text x="971" y="291" text-anchor="middle" class="body">选择 MSVC Kit</text>
+  <text x="971" y="315" text-anchor="middle" class="body">生成 target</text>
+  <path d="M1044 278 H1080" class="arrow"/>
+  <rect x="1094" y="225" width="110" height="105" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1149" y="260" text-anchor="middle" class="heading">Build</text>
+  <text x="1149" y="291" text-anchor="middle" class="body">编译 target</text>
+  <text x="1149" y="315" text-anchor="middle" class="body">再 Launch</text>
+
+  <rect x="737" y="390" width="430" height="105" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="952" y="426" text-anchor="middle" class="heading">适合多文件工程</text>
+  <text x="952" y="458" text-anchor="middle" class="code">add_executable(hello main.cpp)</text>
+  <text x="952" y="483" text-anchor="middle" class="body">没有 add_executable，就没有可运行 target</text>
+
+  <rect x="180" y="615" width="920" height="68" rx="17" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="640" y="644" text-anchor="middle" class="note">先检查：Profile → 插件 → 活动文件 → 工程根目录 → CMakeLists.txt → target</text>
+  <text x="640" y="670" text-anchor="middle" class="body">单文件只看当前活动文件；CMake 只看工程规则，不会自动收集文件夹里的所有源码。</text>
+</svg>

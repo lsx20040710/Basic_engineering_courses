@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" role="img" aria-labelledby="title desc">
+  <title id="title">BlueROV 从接线到 QGC 画面的验证流程</title>
+  <desc id="desc">按安全、物理链路、网卡、IP路由、Companion、MAVLink 和视频逐步验证，每一步失败都停在对应层。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+    <marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .step-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #4b5563; }
+    </style>
+  </defs>
+  <rect width="1500" height="980" fill="#f8fafc"/>
+  <text x="750" y="48" text-anchor="middle" class="title">每一步都先看到预期证据，再进入下一层</text>
+  <text x="750" y="80" text-anchor="middle" class="subtitle">失败时停在当前层收集证据，不用重装软件或批量改参数跳过检查</text>
+
+  <g>
+    <rect x="395" y="115" width="710" height="72" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+    <text x="430" y="145" class="step-title">0　安全与记录</text><text x="640" y="145" class="body">车辆未解锁；记录接线、QGC/Companion/ArduSub 版本</text>
+    <text x="640" y="172" class="small">预期：推进器不会转动，当前条件可复现</text>
+    <path d="M750 187 V218" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="225" width="710" height="72" rx="16" fill="#ffffff" stroke="#ca8a04" stroke-width="3"/>
+    <text x="430" y="255" class="step-title">1　供电、接线、Link</text><text x="690" y="255" class="body">检查两端接口、系留和网卡连接状态</text>
+    <text x="690" y="282" class="small">预期：Power/Link 正常，Windows 显示网线已连接</text>
+    <path d="M750 297 V328" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="335" width="710" height="72" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="430" y="365" class="step-title">2　认出 ROV 网卡</text><text x="665" y="365" class="body">用连接状态和硬件描述确认接口</text>
+    <text x="665" y="392" class="small">预期：不依赖“以太网 2/4”临时编号</text>
+    <path d="M750 407 V438" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="445" width="710" height="72" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="430" y="475" class="step-title">3　地址与路由</text><text x="635" y="475" class="body">ROV 网卡 .1/24；到 .2 从该接口直连</text>
+    <text x="635" y="502" class="small">预期：无 169.254、无重复 .1、源地址和出口正确</text>
+    <path d="M750 517 V548" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="555" width="710" height="72" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="430" y="585" class="step-title">4　ARP 与 ping .2</text><text x="650" y="585" class="body">确认同网段邻居和 ICMP 往返</text>
+    <text x="650" y="612" class="small">预期：证据出现在真正的 ROV 接口，不走 TUN</text>
+    <path d="M750 627 V658" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="665" width="710" height="72" rx="16" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+    <text x="430" y="695" class="step-title">5　Companion 服务</text><text x="670" y="695" class="body">访问当前系统已知入口；传统常用 .2:2770</text>
+    <text x="670" y="722" class="small">预期：页面或 TCP 服务回应；确认艇载计算机可用</text>
+    <path d="M750 737 V768" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="775" width="710" height="72" rx="16" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+    <text x="430" y="805" class="step-title">6　MAVLink / 14550</text><text x="675" y="805" class="body">QGC 收到 HEARTBEAT，遥测持续更新</text>
+    <text x="675" y="832" class="small">预期：MAVLink Inspector 有消息与频率</text>
+    <path d="M750 847 V878" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="395" y="885" width="710" height="72" rx="16" fill="#ecfdf5" stroke="#ea580c" stroke-width="3"/>
+    <text x="430" y="915" class="step-title">7　视频 / 5600</text><text x="635" y="915" class="body">QGC UDP H.264 监听，画面连续出现</text>
+    <text x="635" y="942" class="small">成功：遥测与视频各自通过，再恢复日常 Wi-Fi/TUN 复测</text>
+  </g>
+
+  <g>
+    <path d="M395 260 H285" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#red)"/>
+    <rect x="30" y="220" width="240" height="80" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <text x="150" y="251" text-anchor="middle" class="body" fill="#b91c1c">停在物理层</text><text x="150" y="279" text-anchor="middle" class="small">供电、接头、系留、接口</text>
+    <path d="M395 480 H285" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#red)"/>
+    <rect x="30" y="440" width="240" height="80" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <text x="150" y="471" text-anchor="middle" class="body" fill="#b91c1c">停在本机网络层</text><text x="150" y="499" text-anchor="middle" class="small">正确接口、IP、路由、TUN</text>
+    <path d="M1105 700 H1215" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#red)"/>
+    <rect x="1230" y="660" width="240" height="80" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <text x="1350" y="691" text-anchor="middle" class="body" fill="#b91c1c">停在艇载服务层</text><text x="1350" y="719" text-anchor="middle" class="small">系统入口和服务状态</text>
+    <path d="M1105 810 H1215" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#red)"/>
+    <rect x="1230" y="770" width="240" height="80" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <text x="1350" y="801" text-anchor="middle" class="body" fill="#b91c1c">停在 MAVLink 层</text><text x="1350" y="829" text-anchor="middle" class="small">飞控、MAVProxy、14550、QGC</text>
+    <path d="M1105 920 H1215" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#red)"/>
+    <rect x="1230" y="880" width="240" height="80" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <text x="1350" y="911" text-anchor="middle" class="body" fill="#b91c1c">停在视频层</text><text x="1350" y="939" text-anchor="middle" class="small">相机、编码、目标、监听、解码</text>
+  </g>
+</svg>

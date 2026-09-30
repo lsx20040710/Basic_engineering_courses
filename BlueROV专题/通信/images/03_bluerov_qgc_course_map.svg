@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="850" viewBox="0 0 1550 850" role="img" aria-labelledby="title desc">
+  <title id="title">QGroundControl 模式下 BlueROV 的控制、遥测与视频链路</title>
+  <desc id="desc">展示 Windows 水面电脑、ROV 专用网卡、系留链路、艇载计算机、ArduSub 飞控和摄像头之间的三条数据通道。</desc>
+  <defs>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#15803d"/></marker>
+    <marker id="orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .box-title { font-size: 24px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; fill: #4b5563; }
+      .label { font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1550" height="850" fill="#f8fafc"/>
+  <text x="775" y="52" text-anchor="middle" class="title">同一条系留链路，承载三条职责不同的数据通道</text>
+  <text x="775" y="86" text-anchor="middle" class="subtitle">控制与遥测使用 MAVLink；视频有独立的采集、编码、端口和解码过程</text>
+
+  <rect x="65" y="135" width="460" height="500" rx="24" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="295" y="179" text-anchor="middle" class="box-title">Windows 水面电脑</text>
+  <rect x="115" y="215" width="360" height="150" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="295" y="255" text-anchor="middle" class="box-title">QGroundControl 5.1.4</text>
+  <text x="295" y="295" text-anchor="middle" class="body">产生控制消息　显示遥测</text>
+  <text x="295" y="328" text-anchor="middle" class="body">监听并解码视频</text>
+  <rect x="115" y="410" width="360" height="150" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+  <text x="295" y="452" text-anchor="middle" class="box-title">ROV 专用网络接口</text>
+  <text x="295" y="493" text-anchor="middle" class="body">常见默认：192.168.2.1/24</text>
+  <text x="295" y="527" text-anchor="middle" class="small">地址属于这块网卡，不属于 QGC</text>
+  <text x="295" y="605" text-anchor="middle" class="small">Wi-Fi 可另外负责互联网；无需让 ROV 接口抢默认网关</text>
+
+  <rect x="625" y="300" width="300" height="180" rx="24" fill="#fefce8" stroke="#ca8a04" stroke-width="3"/>
+  <text x="775" y="345" text-anchor="middle" class="box-title">水面接口 + 系留线</text>
+  <text x="775" y="385" text-anchor="middle" class="body">+ 艇载接口</text>
+  <text x="775" y="424" text-anchor="middle" class="small">负责搬运以太网数据</text>
+  <text x="775" y="451" text-anchor="middle" class="small">Link 只证明物理/链路建立</text>
+
+  <rect x="1025" y="120" width="460" height="580" rx="24" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="1255" y="166" text-anchor="middle" class="box-title">ROV 内部</text>
+  <rect x="1075" y="205" width="360" height="165" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+  <text x="1255" y="246" text-anchor="middle" class="box-title">艇载计算机</text>
+  <text x="1255" y="286" text-anchor="middle" class="body">常见默认：192.168.2.2/24</text>
+  <text x="1255" y="320" text-anchor="middle" class="small">转发 MAVLink，处理视频流</text>
+  <rect x="1075" y="410" width="170" height="165" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1160" y="452" text-anchor="middle" class="box-title">飞控</text>
+  <text x="1160" y="491" text-anchor="middle" class="body">ArduSub</text>
+  <text x="1160" y="525" text-anchor="middle" class="small">传感器与推进器</text>
+  <rect x="1265" y="410" width="170" height="165" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1350" y="452" text-anchor="middle" class="box-title">摄像头</text>
+  <text x="1350" y="491" text-anchor="middle" class="body">连续图像</text>
+  <text x="1350" y="525" text-anchor="middle" class="small">经编码后推流</text>
+  <path d="M1160 410 V385 H1215 V375" stroke="#15803d" stroke-width="4" fill="none" marker-end="url(#green)"/>
+  <path d="M1350 410 V385 H1305 V375" stroke="#ea580c" stroke-width="4" fill="none" marker-end="url(#orange)"/>
+
+  <path d="M525 255 C690 150 865 150 1025 255" stroke="#2563eb" stroke-width="5" fill="none" marker-end="url(#blue)"/>
+  <text x="775" y="154" text-anchor="middle" class="label" fill="#2563eb">控制：QGC → MAVLink → ArduSub</text>
+  <path d="M1025 305 C860 235 690 235 525 305" stroke="#15803d" stroke-width="5" fill="none" marker-end="url(#green)"/>
+  <text x="775" y="249" text-anchor="middle" class="label" fill="#15803d">遥测：ArduSub → MAVLink → QGC</text>
+  <path d="M1025 520 C865 680 685 680 525 520" stroke="#ea580c" stroke-width="5" fill="none" marker-end="url(#orange)"/>
+  <text x="775" y="686" text-anchor="middle" class="label" fill="#ea580c">视频：摄像头 → 编码 → UDP → QGC 解码显示</text>
+
+  <rect x="130" y="745" width="1290" height="65" rx="15" fill="#e2e8f0"/>
+  <text x="775" y="773" text-anchor="middle" class="body">一条通道正常，只能证明它经过的阶段；有遥测不代表视频端口与解码正常，有视频也不代表 MAVLink 正常。</text>
+  <text x="775" y="800" text-anchor="middle" class="small">地址和端口均为常见配置示例，真实设备以当前发送端、接收端和路由证据为准。</text>
+</svg>

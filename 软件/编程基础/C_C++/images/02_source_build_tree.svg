@@ -1,0 +1,43 @@
+<!-- 本图用于说明源码目录和构建目录分离的原因。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="390" viewBox="0 0 980 390" role="img" aria-labelledby="title desc">
+  <title id="title">源码目录和构建目录分离</title>
+  <desc id="desc">源码目录保存人工维护的文件，构建目录保存 CMake 生成文件、缓存和编译产物。</desc>
+  <defs>
+    <style>
+      .bg { fill: #fffaf2; }
+      .panel { fill: #ffffff; stroke-width: 2; rx: 16; }
+      .source { stroke: #26734d; }
+      .build { stroke: #b7791f; }
+      .title { font: 700 28px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #2d3748; }
+      .head { font: 700 24px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .text { font: 19px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #344054; }
+      .path { font: 17px Consolas, "Microsoft YaHei", monospace; fill: #2d3748; }
+      .good { fill: #e8f5ee; stroke: #8fd0ad; rx: 8; }
+      .warn { fill: #fff1d6; stroke: #e4b366; rx: 8; }
+      .line { stroke: #516170; stroke-width: 2.5; stroke-dasharray: 8 8; }
+    </style>
+  </defs>
+  <rect class="bg" width="980" height="390"/>
+  <text class="title" x="40" y="48">推荐做法：源码目录只放人写的内容，构建目录放机器生成的内容</text>
+
+  <rect class="panel source" x="55" y="85" width="395" height="250"/>
+  <text class="head" x="90" y="125">源码目录 source tree</text>
+  <text class="path" x="90" y="162">project/</text>
+  <text class="path" x="122" y="194">CMakeLists.txt</text>
+  <text class="path" x="122" y="226">src/main.cpp</text>
+  <text class="path" x="122" y="258">include/robot.hpp</text>
+  <rect class="good" x="90" y="285" width="315" height="34"/>
+  <text class="text" x="112" y="309">适合提交到 Git，人工维护</text>
+
+  <line class="line" x1="490" y1="90" x2="490" y2="335"/>
+  <text class="text" x="462" y="205">分开</text>
+
+  <rect class="panel build" x="530" y="85" width="395" height="250"/>
+  <text class="head" x="565" y="125">构建目录 build tree</text>
+  <text class="path" x="565" y="162">build/</text>
+  <text class="path" x="597" y="194">CMakeCache.txt</text>
+  <text class="path" x="597" y="226">build.ninja / *.vcxproj</text>
+  <text class="path" x="597" y="258">hello.exe / librobot.a</text>
+  <rect class="warn" x="565" y="285" width="315" height="34"/>
+  <text class="text" x="591" y="309">可删除重建，不手工修改</text>
+</svg>

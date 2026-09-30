@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="590" viewBox="0 0 1440 590" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 11 中编辑 IPv4 配置的图形路径</title>
+  <desc id="desc">从开始菜单进入设置、网络和 Internet、以太网，在 IP 分配处选择自动或手动，并在需要时单独编辑 DNS 服务器分配。</desc>
+  <style>
+    text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172033}
+    .title{font-size:30px;font-weight:700}.head{font-size:21px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#475569}
+    .box{stroke:#334155;stroke-width:2}.line{stroke:#2563eb;stroke-width:5;fill:none;stroke-linecap:round}
+  </style>
+  <rect width="1440" height="590" fill="#f8fafc"/>
+  <text x="720" y="50" text-anchor="middle" class="title">Windows 11：从以太网入口编辑 IPv4 配置</text>
+
+  <rect x="45" y="125" width="230" height="150" rx="17" fill="#dbeafe" class="box"/>
+  <text x="160" y="170" text-anchor="middle" class="head">1. 开始 → 设置</text>
+  <text x="160" y="210" text-anchor="middle" class="body">单击开始按钮</text>
+  <text x="160" y="240" text-anchor="middle" class="small">再单击齿轮形设置</text>
+
+  <rect x="330" y="125" width="230" height="150" rx="17" fill="#e0f2fe" class="box"/>
+  <text x="445" y="170" text-anchor="middle" class="head">2. 网络和 Internet</text>
+  <text x="445" y="210" text-anchor="middle" class="body">选择“以太网”</text>
+  <text x="445" y="240" text-anchor="middle" class="small">进入有线连接页面</text>
+
+  <rect x="615" y="125" width="230" height="150" rx="17" fill="#dcfce7" class="box"/>
+  <text x="730" y="170" text-anchor="middle" class="head">3. 选择当前连接</text>
+  <text x="730" y="210" text-anchor="middle" class="body">认准已连接的以太网</text>
+  <text x="730" y="240" text-anchor="middle" class="small">不要修改无关接口</text>
+
+  <rect x="900" y="125" width="230" height="150" rx="17" fill="#fef3c7" class="box"/>
+  <text x="1015" y="170" text-anchor="middle" class="head">4. IP 分配 → 编辑</text>
+  <text x="1015" y="210" text-anchor="middle" class="body">选择自动或手动</text>
+  <text x="1015" y="240" text-anchor="middle" class="small">手动时打开 IPv4</text>
+
+  <rect x="1185" y="125" width="210" height="150" rx="17" fill="#f3e8ff" class="box"/>
+  <text x="1290" y="170" text-anchor="middle" class="head">5. 核对并保存</text>
+  <text x="1290" y="210" text-anchor="middle" class="body">按网络方案填写</text>
+  <text x="1290" y="240" text-anchor="middle" class="small">不猜测任何数值</text>
+
+  <path d="M275 200H330M560 200H615M845 200H900M1130 200H1185" class="line"/>
+
+  <rect x="155" y="345" width="520" height="135" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+  <text x="415" y="390" text-anchor="middle" class="head">网络提供 DHCP</text>
+  <text x="415" y="428" text-anchor="middle" class="body">在“IP 分配”中选择自动</text>
+  <text x="415" y="457" text-anchor="middle" class="small">所需参数由网络提供</text>
+
+  <rect x="765" y="345" width="520" height="135" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="1025" y="390" text-anchor="middle" class="head">已有明确手动方案</text>
+  <text x="1025" y="428" text-anchor="middle" class="body">填写本接口的地址、掩码和按需使用的网关</text>
+  <text x="1025" y="457" text-anchor="middle" class="small">DNS 如需手动指定，在“DNS 服务器分配”中另行编辑</text>
+
+  <text x="720" y="550" text-anchor="middle" class="small">界面文字可能随 Windows 版本和显示语言略有差异；入口名称以当前系统为准。</text>
+</svg>

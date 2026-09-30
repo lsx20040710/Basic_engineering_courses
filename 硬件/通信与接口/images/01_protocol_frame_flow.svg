@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">同一套通信协议让字节恢复成原来的含义</title>
+  <desc id="desc">发送者表达深度三百毫米，按共同规则组成包含帧头、类型、数据和帧尾的数据帧，接口按顺序传输字节，接收者再按同一规则还原深度含义。</desc>
+  <defs>
+    <style>
+      .title { font: 700 30px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .card-title { font: 700 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .body { font: 18px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #334e68; }
+      .value { font: 700 24px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .field { font: 700 17px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+      .field-note { font: 14px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #486581; }
+      .arrow-label { font: 16px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #334e68; }
+      .summary { font: 20px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #102a43; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2878b5"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="520" fill="#f7fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">同一套规则，怎样让字节恢复成原来的含义</text>
+
+  <rect x="35" y="100" width="210" height="235" rx="14" fill="#dbeafe" stroke="#2878b5" stroke-width="2"/>
+  <text x="140" y="142" text-anchor="middle" class="card-title">发送者想表达</text>
+  <text x="140" y="205" text-anchor="middle" class="body">当前深度是</text>
+  <text x="140" y="250" text-anchor="middle" class="value">300 mm</text>
+
+  <rect x="305" y="100" width="315" height="235" rx="14" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+  <text x="462.5" y="142" text-anchor="middle" class="card-title">按共同规则组成消息</text>
+  <rect x="323" y="192" width="65" height="64" rx="8" fill="#dcebff" stroke="#2878b5" stroke-width="2"/>
+  <rect x="393" y="192" width="65" height="64" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>
+  <rect x="463" y="192" width="65" height="64" rx="8" fill="#dcfce7" stroke="#49a078" stroke-width="2"/>
+  <rect x="533" y="192" width="65" height="64" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="355.5" y="216" text-anchor="middle" class="field">帧头</text>
+  <text x="355.5" y="241" text-anchor="middle" class="field-note">开始</text>
+  <text x="425.5" y="216" text-anchor="middle" class="field">类型</text>
+  <text x="425.5" y="241" text-anchor="middle" class="field-note">深度</text>
+  <text x="495.5" y="216" text-anchor="middle" class="field">数据</text>
+  <text x="495.5" y="241" text-anchor="middle" class="field-note">300</text>
+  <text x="565.5" y="216" text-anchor="middle" class="field">帧尾</text>
+  <text x="565.5" y="241" text-anchor="middle" class="field-note">结束</text>
+  <text x="462.5" y="300" text-anchor="middle" class="field-note">这一整条叫数据帧</text>
+
+  <rect x="680" y="100" width="195" height="235" rx="14" fill="#eff6ff" stroke="#627d98" stroke-width="2"/>
+  <text x="777.5" y="142" text-anchor="middle" class="card-title">接口传输字节</text>
+  <text x="777.5" y="205" text-anchor="middle" class="body">按原来的顺序</text>
+  <text x="777.5" y="238" text-anchor="middle" class="body">把这些字节送过去</text>
+  <rect x="716" y="270" width="24" height="24" rx="4" fill="#dcebff" stroke="#2878b5"/>
+  <rect x="747" y="270" width="24" height="24" rx="4" fill="#ffedd5" stroke="#d97706"/>
+  <rect x="778" y="270" width="24" height="24" rx="4" fill="#dcfce7" stroke="#49a078"/>
+  <rect x="809" y="270" width="24" height="24" rx="4" fill="#f3e8ff" stroke="#7c3aed"/>
+
+  <rect x="935" y="100" width="230" height="235" rx="14" fill="#dcfce7" stroke="#49a078" stroke-width="2"/>
+  <text x="1050" y="142" text-anchor="middle" class="card-title">接收者按同一规则理解</text>
+  <text x="1050" y="202" text-anchor="middle" class="body">类型 = 深度</text>
+  <text x="1050" y="250" text-anchor="middle" class="value">数据 = 300 mm</text>
+
+  <line x1="245" y1="218" x2="295" y2="218" stroke="#2878b5" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="270" y="198" text-anchor="middle" class="arrow-label">组成</text>
+  <line x1="620" y1="218" x2="670" y2="218" stroke="#2878b5" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="645" y="198" text-anchor="middle" class="arrow-label">发送</text>
+  <line x1="875" y1="218" x2="925" y2="218" stroke="#2878b5" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="900" y="198" text-anchor="middle" class="arrow-label">解释</text>
+
+  <rect x="90" y="390" width="1020" height="75" rx="12" fill="#ffffff" stroke="#9fb3c8" stroke-width="2"/>
+  <text x="600" y="438" text-anchor="middle" class="summary">
+    <tspan font-weight="700">接口</tspan>
+    <tspan>负责把字节送到另一端；</tspan>
+    <tspan font-weight="700">通信协议</tspan>
+    <tspan>负责规定一条消息的边界和含义。</tspan>
+  </text>
+</svg>

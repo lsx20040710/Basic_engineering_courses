@@ -1,0 +1,56 @@
+<!-- 本图用于说明 C/C++ 工程从源码文件到运行文件的基本流向。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
+  <title id="title">C 和 C++ 工程文件流向</title>
+  <desc id="desc">源码文件和头文件先参与编译，再生成目标文件，最后链接成可执行文件或固件文件。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2f5d50"/>
+    </marker>
+    <style>
+      .bg { fill: #f7fbf8; }
+      .box { fill: #ffffff; stroke: #2f5d50; stroke-width: 2; rx: 14; }
+      .soft { fill: #edf7f1; stroke: #9ccfaf; stroke-width: 1.5; rx: 10; }
+      .warn { fill: #fff4df; stroke: #ddb36a; stroke-width: 1.5; rx: 10; }
+      .title { font: 700 28px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .head { font: 700 22px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .text { font: 18px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #344054; }
+      .code { font: 17px Consolas, "Microsoft YaHei", monospace; fill: #243b53; }
+      .arrow { stroke: #2f5d50; stroke-width: 3; marker-end: url(#arrow); fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="980" height="430"/>
+  <text class="title" x="40" y="48">先分清：人写的是源码，机器跑的是构建产物</text>
+
+  <rect class="box" x="50" y="95" width="250" height="210"/>
+  <text class="head" x="84" y="132">人维护的文件</text>
+  <rect class="soft" x="82" y="158" width="185" height="34"/>
+  <text class="code" x="116" y="181">main.c / main.cpp</text>
+  <rect class="soft" x="82" y="202" width="185" height="34"/>
+  <text class="code" x="126" y="225">motor.h / motor.hpp</text>
+  <rect class="soft" x="82" y="246" width="185" height="34"/>
+  <text class="code" x="116" y="269">CMakeLists.txt</text>
+
+  <path class="arrow" d="M310 200 H405"/>
+  <text class="text" x="330" y="178">编译</text>
+
+  <rect class="box" x="415" y="120" width="180" height="160"/>
+  <text class="head" x="465" y="158">中间文件</text>
+  <rect class="warn" x="455" y="185" width="100" height="36"/>
+  <text class="code" x="486" y="209">.o</text>
+  <text class="text" x="452" y="250">通常不手工打开</text>
+
+  <path class="arrow" d="M605 200 H700"/>
+  <text class="text" x="630" y="178">链接</text>
+
+  <rect class="box" x="710" y="85" width="225" height="245"/>
+  <text class="head" x="760" y="122">机器使用的文件</text>
+  <rect class="soft" x="750" y="150" width="145" height="34"/>
+  <text class="code" x="799" y="173">.exe</text>
+  <rect class="soft" x="750" y="194" width="145" height="34"/>
+  <text class="code" x="795" y="217">无后缀 ELF</text>
+  <rect class="soft" x="750" y="238" width="145" height="34"/>
+  <text class="code" x="790" y="261">.elf .bin .hex</text>
+  <text class="text" x="747" y="304">看平台和烧录工具</text>
+
+  <text class="text" x="58" y="375">判断顺序：先问运行平台，再看构建输出；不要只按文件名后缀猜。</text>
+</svg>

@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" modified="2026-07-27T13:50:00.000Z" agent="Codex" version="28.0.6" type="device" compressed="false">
+  <diagram id="protocol-frame-flow" name="第 1 页">
+    <mxGraphModel dx="1200" dy="520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="同一套规则，怎样让字节恢复成原来的含义" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=30;fontStyle=1;fontColor=#102A43;" vertex="1" parent="1">
+          <mxGeometry x="160" y="20" width="880" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="sender" value="&lt;b&gt;发送者想表达&lt;/b&gt;&lt;br&gt;&lt;br&gt;当前深度是&lt;br&gt;&lt;font style=&quot;font-size:24px&quot;&gt;&lt;b&gt;300 mm&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2878B5;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#102A43;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="35" y="100" width="210" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="frame" value="&lt;b&gt;按共同规则组成消息&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px;color:#486581&quot;&gt;这一整条叫数据帧&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D97706;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#102A43;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="305" y="100" width="315" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="field-head" value="帧头&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;开始&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBFF;strokeColor=#2878B5;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#102A43;align=center;verticalAlign=middle;" vertex="1" parent="frame">
+          <mxGeometry x="18" y="92" width="65" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="field-type" value="类型&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;深度&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#D97706;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#102A43;align=center;verticalAlign=middle;" vertex="1" parent="frame">
+          <mxGeometry x="88" y="92" width="65" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="field-data" value="数据&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;300&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#49A078;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#102A43;align=center;verticalAlign=middle;" vertex="1" parent="frame">
+          <mxGeometry x="158" y="92" width="65" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="field-tail" value="帧尾&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;结束&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#102A43;align=center;verticalAlign=middle;" vertex="1" parent="frame">
+          <mxGeometry x="228" y="92" width="65" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="transport" value="&lt;b&gt;接口传输字节&lt;/b&gt;&lt;br&gt;&lt;br&gt;按原来的顺序&lt;br&gt;把这些字节送过去" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#627D98;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#102A43;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="100" width="195" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="receiver" value="&lt;b&gt;接收者按同一规则理解&lt;/b&gt;&lt;br&gt;&lt;br&gt;类型 = 深度&lt;br&gt;&lt;font style=&quot;font-size:24px&quot;&gt;&lt;b&gt;数据 = 300 mm&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#49A078;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=18;fontColor=#102A43;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="935" y="100" width="230" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-1" value="组成" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=3;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#334E68;" edge="1" parent="1" source="sender" target="frame">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-2" value="发送" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=3;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#334E68;" edge="1" parent="1" source="frame" target="transport">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-3" value="解释" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2878B5;strokeWidth=3;endArrow=block;endFill=1;fontFamily=Microsoft YaHei;fontSize=16;fontColor=#334E68;" edge="1" parent="1" source="transport" target="receiver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="summary" value="&lt;b&gt;接口&lt;/b&gt;负责把字节送到另一端；&lt;b&gt;通信协议&lt;/b&gt;负责规定一条消息的边界和含义。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9FB3C8;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#102A43;align=center;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="90" y="390" width="1020" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

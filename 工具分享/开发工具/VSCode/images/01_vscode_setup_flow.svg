@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">根据 Windows、WSL 或原生 Ubuntu 选择 VS Code 安装方式</title>
+  <desc id="desc">Windows 本地、Windows 加 WSL、原生 Ubuntu 是三条独立路线。Windows 本地的 VS Code、插件和编程工具都在 Windows；WSL 路线的界面在 Windows，WSL 扩展装在本地，开发插件和工具在 Ubuntu；原生 Ubuntu 的 VS Code、插件和工具都在 Ubuntu。三条路线最后完成语言包、常用插件、设置和运行位置验证。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.13"/>
+    </filter>
+    <style>
+      .title { font: 700 30px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+      .heading { font: 700 19px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #0f172a; }
+      .body { font: 400 16px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #334155; }
+      .code { font: 600 15px Consolas,'Microsoft YaHei',monospace; fill: #0f172a; }
+      .label { font: 700 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #ffffff; }
+      .small { font: 400 14px 'Segoe UI','Microsoft YaHei',sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1200" height="900" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">VS Code 安装与插件配置路线</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">先确认程序运行在哪个系统，再决定 VS Code 和开发插件装在哪里</text>
+
+  <g filter="url(#shadow)">
+    <rect x="350" y="105" width="500" height="90" rx="18" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+    <text x="600" y="141" text-anchor="middle" class="heading">你的代码最终在哪个系统运行？</text>
+    <text x="600" y="171" text-anchor="middle" class="body">Windows 本地　/　Windows + WSL　/　原生 Ubuntu 桌面</text>
+  </g>
+
+  <path d="M470 195 C470 230 200 220 200 255" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M600 195 L600 255" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M730 195 C730 230 1000 220 1000 255" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="138" y="211" width="125" height="30" rx="15" fill="#2563eb"/>
+  <text x="200" y="231" text-anchor="middle" class="label">Windows 本地</text>
+  <rect x="533" y="211" width="135" height="30" rx="15" fill="#7c3aed"/>
+  <text x="600" y="231" text-anchor="middle" class="label">Windows + WSL</text>
+  <rect x="938" y="211" width="125" height="30" rx="15" fill="#059669"/>
+  <text x="1000" y="231" text-anchor="middle" class="label">原生 Ubuntu</text>
+
+  <g filter="url(#shadow)">
+    <rect x="30" y="270" width="340" height="130" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+    <text x="200" y="307" text-anchor="middle" class="heading">1A　Windows User Setup</text>
+    <text x="65" y="345" class="body">界面和代码都在 Windows</text>
+    <text x="65" y="376" class="body">帮助 → 关于：查看版本</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="430" y="270" width="340" height="130" rx="16" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+    <text x="600" y="307" text-anchor="middle" class="heading">1B　Windows User Setup</text>
+    <text x="465" y="345" class="body">VS Code 界面运行在 Windows</text>
+    <text x="465" y="376" class="body">帮助 → 关于：查看版本</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="830" y="270" width="340" height="130" rx="16" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <text x="1000" y="307" text-anchor="middle" class="heading">1C　安装 Ubuntu .deb</text>
+    <text x="865" y="345" class="body">界面和代码都在 Ubuntu</text>
+    <text x="865" y="376" class="code">sudo apt install ./code_*.deb</text>
+  </g>
+
+  <line x1="200" y1="400" x2="200" y2="450" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="600" y1="400" x2="600" y2="450" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1000" y1="400" x2="1000" y2="450" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="30" y="465" width="340" height="155" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="200" y="502" text-anchor="middle" class="heading">2A　插件和工具都在 Windows</text>
+    <text x="65" y="540" class="code">ms-python.python</text>
+    <text x="65" y="569" class="code">ms-vscode.cpptools</text>
+    <text x="65" y="598" class="body">另装 Windows Python / 编译器</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="430" y="465" width="340" height="155" rx="16" fill="#fdf4ff" stroke="#c084fc" stroke-width="2"/>
+    <text x="600" y="502" text-anchor="middle" class="heading">2B　本地装 WSL 扩展</text>
+    <text x="465" y="540" class="code">ms-vscode-remote.remote-wsl</text>
+    <text x="465" y="569" class="body">Python / C++ 插件装到 WSL</text>
+    <text x="465" y="598" class="body">Python / G++ 等工具也装到 WSL</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="830" y="465" width="340" height="155" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="1000" y="502" text-anchor="middle" class="heading">2C　插件和工具都在 Ubuntu</text>
+    <text x="865" y="540" class="code">ms-python.python</text>
+    <text x="865" y="569" class="code">ms-vscode.cpptools</text>
+    <text x="865" y="598" class="body">Python / G++ / GDB 装到 Ubuntu</text>
+  </g>
+
+  <path d="M200 620 C200 680 430 660 430 710" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M600 620 L600 710" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1000 620 C1000 680 770 660 770 710" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="210" y="720" width="780" height="105" rx="16" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <text x="600" y="757" text-anchor="middle" class="heading">3　中文语言包与常用插件 → 少量用户设置 → 验证运行位置</text>
+    <text x="600" y="791" text-anchor="middle" class="body">帮助 → 关于　左侧扩展页检查安装状态　集成终端检查实际系统</text>
+  </g>
+
+  <text x="600" y="868" text-anchor="middle" class="small">看代码最终在哪个系统运行：开发插件、解释器、编译器和调试器都放在同一侧</text>
+</svg>

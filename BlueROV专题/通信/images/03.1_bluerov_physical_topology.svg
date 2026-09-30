@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="780" viewBox="0 0 1650 780" role="img" aria-labelledby="title desc">
+  <title id="title">传统 BlueROV 的物理连接拓扑</title>
+  <desc id="desc">展示 Windows 水面电脑、FXTI 水面接口、系留线、Fathom-X 艇载接口、Raspberry Pi Companion、Pixhawk ArduSub 和摄像头的连接关系。</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#15803d"/></marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #4b5563; }
+      .box-title { font-size: 22px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #4b5563; }
+      .label { font-size: 16px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1650" height="780" fill="#f8fafc"/>
+  <text x="825" y="50" text-anchor="middle" class="title">先看怎样连接，再讨论 IP、端口和软件</text>
+  <text x="825" y="82" text-anchor="middle" class="subtitle">Fathom-X/FXTI 改变以太网经过的物理介质，不分配 IP，也不理解 MAVLink 或视频</text>
+
+  <rect x="45" y="155" width="260" height="235" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+  <text x="175" y="200" text-anchor="middle" class="box-title">Windows 水面电脑</text>
+  <rect x="82" y="230" width="186" height="65" rx="12" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="175" y="270" text-anchor="middle" class="body">QGroundControl</text>
+  <rect x="82" y="315" width="186" height="50" rx="12" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="175" y="346" text-anchor="middle" class="body">ROV 专用网卡</text>
+
+  <rect x="370" y="190" width="225" height="165" rx="20" fill="#fefce8" stroke="#ca8a04" stroke-width="3"/>
+  <text x="482" y="232" text-anchor="middle" class="box-title">水面系留接口</text>
+  <text x="482" y="267" text-anchor="middle" class="body">FXTI / Fathom-X</text>
+  <text x="482" y="301" text-anchor="middle" class="small">需满足供电要求</text>
+  <text x="482" y="329" text-anchor="middle" class="small">观察 Power / Link</text>
+
+  <rect x="660" y="190" width="300" height="165" rx="20" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="810" y="232" text-anchor="middle" class="box-title">系留线</text>
+  <text x="810" y="267" text-anchor="middle" class="body">一对双绞线承载以太网</text>
+  <text x="810" y="301" text-anchor="middle" class="small">透明传输网络数据</text>
+  <text x="810" y="329" text-anchor="middle" class="small">长度与接头影响链路质量</text>
+
+  <rect x="1025" y="190" width="225" height="165" rx="20" fill="#fefce8" stroke="#ca8a04" stroke-width="3"/>
+  <text x="1138" y="232" text-anchor="middle" class="box-title">艇载系留接口</text>
+  <text x="1138" y="267" text-anchor="middle" class="body">Fathom-X</text>
+  <text x="1138" y="301" text-anchor="middle" class="small">还原为以太网</text>
+  <text x="1138" y="329" text-anchor="middle" class="small">观察 Power / Link</text>
+
+  <rect x="1315" y="130" width="290" height="260" rx="22" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+  <text x="1460" y="175" text-anchor="middle" class="box-title">Raspberry Pi Companion</text>
+  <text x="1460" y="215" text-anchor="middle" class="body">以太网接口</text>
+  <text x="1460" y="249" text-anchor="middle" class="body">MAVProxy 转发</text>
+  <text x="1460" y="283" text-anchor="middle" class="body">GStreamer 视频发送</text>
+  <text x="1460" y="327" text-anchor="middle" class="small">连接飞控与摄像头</text>
+  <text x="1460" y="357" text-anchor="middle" class="small">传统 Companion 功能模型</text>
+
+  <path d="M305 273 H355" stroke="#334155" stroke-width="6"/>
+  <text x="330" y="252" text-anchor="middle" class="small">USB/以太网</text>
+  <path d="M595 273 H645" stroke="#334155" stroke-width="6"/>
+  <path d="M960 273 H1010" stroke="#334155" stroke-width="6"/>
+  <path d="M1250 273 H1300" stroke="#334155" stroke-width="6"/>
+
+  <rect x="1155" y="500" width="230" height="145" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1270" y="541" text-anchor="middle" class="box-title">Pixhawk 飞控</text>
+  <text x="1270" y="578" text-anchor="middle" class="body">ArduSub</text>
+  <text x="1270" y="612" text-anchor="middle" class="small">传感器与推进器控制</text>
+
+  <rect x="1435" y="500" width="170" height="145" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/>
+  <text x="1520" y="541" text-anchor="middle" class="box-title">摄像头</text>
+  <text x="1520" y="578" text-anchor="middle" class="body">连续图像</text>
+  <text x="1520" y="612" text-anchor="middle" class="small">USB 或内部接口</text>
+
+  <path d="M1410 390 C1380 440 1325 465 1270 485" stroke="#15803d" stroke-width="5" fill="none" marker-end="url(#arrow-green)"/>
+  <path d="M1510 500 C1505 455 1495 430 1480 400" stroke="#ea580c" stroke-width="5" fill="none" marker-end="url(#arrow-orange)"/>
+  <text x="1305" y="446" text-anchor="middle" class="label" fill="#15803d">USB/串行，MAVLink 双向</text>
+  <text x="1550" y="450" text-anchor="middle" class="label" fill="#ea580c">图像送入</text>
+
+  <path d="M175 420 C450 730 1110 730 1450 410" stroke="#2563eb" stroke-width="5" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="810" y="708" text-anchor="middle" class="label" fill="#2563eb">以太网逻辑路径：控制、遥测和视频都经过同一系留链路</text>
+  <rect x="175" y="730" width="1275" height="38" rx="12" fill="#e2e8f0"/>
+  <text x="812" y="755" text-anchor="middle" class="small">Link 亮只证明物理/链路建立；IP、MAVLink 和视频仍需分别验证。</text>
+</svg>

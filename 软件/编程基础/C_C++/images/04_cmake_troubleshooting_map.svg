@@ -1,0 +1,49 @@
+<!-- 本图用于把 CMake 常见错误映射到检查位置。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" role="img" aria-labelledby="title desc">
+  <title id="title">CMake 常见问题定位图</title>
+  <desc id="desc">把找不到 CMakeLists、找不到编译器、找不到头文件、链接失败和缓存错误映射到对应检查位置。</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbfbf7; }
+      .title { font: 700 28px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .card { fill: #ffffff; stroke: #64748b; stroke-width: 1.8; rx: 12; }
+      .phase { font: 700 21px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #243b53; }
+      .text { font: 17px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #344054; }
+      .cmd { font: 15px Consolas, "Microsoft YaHei", monospace; fill: #253858; }
+      .bar1 { fill: #dceeff; }
+      .bar2 { fill: #e8f5e9; }
+      .bar3 { fill: #fff3d8; }
+      .bar4 { fill: #fce4e4; }
+      .bar5 { fill: #efe7ff; }
+    </style>
+  </defs>
+  <rect class="bg" width="980" height="500"/>
+  <text class="title" x="40" y="48">排查时先判断错误发生在哪一段</text>
+
+  <rect class="card" x="45" y="90" width="420" height="72"/>
+  <rect class="bar1" x="45" y="90" width="12" height="72"/>
+  <text class="phase" x="75" y="122">配置阶段：找不到 CMakeLists.txt</text>
+  <text class="cmd" x="75" y="148">检查 cmake -S 后面的源码目录</text>
+
+  <rect class="card" x="515" y="90" width="420" height="72"/>
+  <rect class="bar2" x="515" y="90" width="12" height="72"/>
+  <text class="phase" x="545" y="122">配置阶段：找不到编译器</text>
+  <text class="cmd" x="545" y="148">检查编译器安装；MSVC 使用 Developer Prompt</text>
+
+  <rect class="card" x="45" y="205" width="420" height="82"/>
+  <rect class="bar3" x="45" y="205" width="12" height="82"/>
+  <text class="phase" x="75" y="237">编译阶段：找不到头文件</text>
+  <text class="cmd" x="75" y="263">检查 target_include_directories</text>
+
+  <rect class="card" x="515" y="205" width="420" height="82"/>
+  <rect class="bar4" x="515" y="205" width="12" height="82"/>
+  <text class="phase" x="545" y="237">链接阶段：undefined reference</text>
+  <text class="cmd" x="545" y="263">检查 target_link_libraries</text>
+
+  <rect class="card" x="45" y="330" width="890" height="96"/>
+  <rect class="bar5" x="45" y="330" width="12" height="96"/>
+  <text class="phase" x="75" y="364">缓存或生成器问题：换编译器、换生成器、路径搬家后异常</text>
+  <text class="cmd" x="75" y="392">删除 build/ 后重新 cmake -S . -B build；不要手工改 CMakeCache.txt</text>
+
+  <text class="text" x="75" y="462">定位顺序：配置能不能过 -> 编译能不能过 -> 链接能不能过 -> 运行文件在哪里。</text>
+</svg>

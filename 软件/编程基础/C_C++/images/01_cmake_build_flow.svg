@@ -1,0 +1,53 @@
+<!-- 本图用于说明 CMake 在源码、构建系统和编译器之间的位置。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="360" viewBox="0 0 980 360" role="img" aria-labelledby="title desc">
+  <title id="title">CMake 构建流程</title>
+  <desc id="desc">CMake 读取 CMakeLists.txt，生成本机可用的构建系统，再由 Ninja、Make 或 Visual Studio 调用编译器生成程序。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2f5d8c"/>
+    </marker>
+    <style>
+      .bg { fill: #f7fafc; }
+      .box { fill: #ffffff; stroke: #2f5d8c; stroke-width: 2; rx: 14; }
+      .sub { fill: #eef6ff; stroke: #8ab8e6; stroke-width: 1.5; rx: 10; }
+      .title { font: 700 28px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17324d; }
+      .text { font: 20px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #1f2933; }
+      .small { font: 16px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #405466; }
+      .cmd { font: 17px Consolas, "Microsoft YaHei", monospace; fill: #24415f; }
+      .arrow { stroke: #2f5d8c; stroke-width: 3; marker-end: url(#arrow); fill: none; }
+    </style>
+  </defs>
+  <rect class="bg" width="980" height="360"/>
+  <text class="title" x="40" y="48">CMake 不是直接替你写程序，它负责生成“怎么编译”的规则</text>
+
+  <rect class="box" x="40" y="105" width="210" height="140"/>
+  <text class="text" x="74" y="145">源码目录</text>
+  <rect class="sub" x="70" y="165" width="150" height="34"/>
+  <text class="cmd" x="88" y="188">main.cpp</text>
+  <rect class="sub" x="70" y="205" width="150" height="34"/>
+  <text class="cmd" x="83" y="228">CMakeLists.txt</text>
+
+  <path class="arrow" d="M260 175 H350"/>
+  <text class="small" x="282" y="154">读取规则</text>
+
+  <rect class="box" x="360" y="105" width="240" height="140"/>
+  <text class="text" x="422" y="145">CMake</text>
+  <rect class="sub" x="390" y="165" width="180" height="34"/>
+  <text class="cmd" x="402" y="188">cmake -S . -B build</text>
+  <text class="small" x="392" y="224">选择生成器，写入构建目录</text>
+
+  <path class="arrow" d="M610 175 H700"/>
+  <text class="small" x="626" y="154">生成本机规则</text>
+
+  <rect class="box" x="710" y="75" width="230" height="200"/>
+  <text class="text" x="760" y="115">构建工具</text>
+  <rect class="sub" x="740" y="135" width="170" height="32"/>
+  <text class="cmd" x="795" y="157">Ninja</text>
+  <rect class="sub" x="740" y="175" width="170" height="32"/>
+  <text class="cmd" x="800" y="197">Make</text>
+  <rect class="sub" x="740" y="215" width="170" height="32"/>
+  <text class="cmd" x="772" y="237">Visual Studio</text>
+
+  <path class="arrow" d="M825 282 V318"/>
+  <text class="small" x="654" y="318">cmake --build build 调用编译器，得到 exe / lib / dll / so</text>
+</svg>

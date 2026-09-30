@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="700" viewBox="0 0 1260 700" role="img" aria-labelledby="title desc">
+  <title id="title">Linux C 和 C++ 工具链与 ROS 2 构建工具的关系</title>
+  <desc id="desc">普通项目工具链和 ROS 2 额外构建工具分层示意图。</desc>
+  <style>
+    .title { font: 700 33px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .subtitle { font: 20px "Microsoft YaHei", sans-serif; fill: #486581; }
+    .group-title { font: 700 25px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .box-title { font: 700 22px "Microsoft YaHei", sans-serif; fill: #102a43; }
+    .box-text { font: 17px "Microsoft YaHei", sans-serif; fill: #334e68; }
+    .note { font: 19px "Microsoft YaHei", sans-serif; fill: #7c2d12; }
+  </style>
+  <rect width="1260" height="700" rx="28" fill="#f8fbff"/>
+  <text x="630" y="56" text-anchor="middle" class="title">Linux C/C++ 环境分为“普通编译”与“ROS 2 构建”</text>
+  <text x="630" y="92" text-anchor="middle" class="subtitle">FishROS 安装后先验证；缺少哪个工具，再选修补齐哪个</text>
+
+  <rect x="55" y="145" width="1150" height="260" rx="26" fill="#eef8ff" stroke="#0284c7" stroke-width="3"/>
+  <text x="630" y="188" text-anchor="middle" class="group-title">普通 C/C++ 项目也需要的底层工具</text>
+
+  <rect x="85" y="225" width="190" height="125" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="270" text-anchor="middle" class="box-title">GCC / G++</text>
+  <text x="180" y="310" text-anchor="middle" class="box-text">编译与链接源码</text>
+
+  <rect x="310" y="225" width="190" height="125" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="405" y="270" text-anchor="middle" class="box-title">GDB</text>
+  <text x="405" y="310" text-anchor="middle" class="box-text">断点与变量调试</text>
+
+  <rect x="535" y="225" width="190" height="125" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="630" y="270" text-anchor="middle" class="box-title">CMake</text>
+  <text x="630" y="310" text-anchor="middle" class="box-text">描述和生成工程</text>
+
+  <rect x="760" y="225" width="190" height="125" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="855" y="270" text-anchor="middle" class="box-title">Ninja / Make</text>
+  <text x="855" y="310" text-anchor="middle" class="box-text">执行构建规则</text>
+
+  <rect x="985" y="225" width="190" height="125" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1080" y="270" text-anchor="middle" class="box-title">VS Code 插件</text>
+  <text x="1080" y="310" text-anchor="middle" class="box-text">把入口接入界面</text>
+
+  <path d="M630 405 V465" stroke="#7c3aed" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="650" y="445" class="box-text">被上层调用</text>
+
+  <rect x="205" y="465" width="850" height="150" rx="24" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/>
+  <text x="630" y="515" text-anchor="middle" class="group-title">ROS 2 开发层：colcon + rosdep + ros-dev-tools</text>
+  <text x="630" y="558" text-anchor="middle" class="box-text">colcon 组织多个软件包；rosdep 安装依赖；最终仍由 CMake 和编译器完成 C/C++ 构建。</text>
+  <text x="630" y="592" text-anchor="middle" class="note">FishROS 通常已准备 ROS 2 入门所需的主要开发环境，仍以实际版本检查为准。</text>
+
+  <text x="630" y="662" text-anchor="middle" class="note">本页是选修兜底：仅在 GCC/G++、GDB、CMake 或 Ninja 缺失时安装。</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+</svg>

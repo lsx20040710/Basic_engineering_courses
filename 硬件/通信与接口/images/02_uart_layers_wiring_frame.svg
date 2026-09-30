@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">UART 分层、交叉接线与字符位结构</title>
+  <desc id="desc">左侧按上层协议、UART 字符格式、电气标准的顺序展示通信分层；右侧展示两个 TTL 或 CMOS UART 设备的 TX RX 交叉接线、共地关系，以及一个 UART 字符的起始位、数据位、可选校验位和停止位。</desc>
+  <defs>
+    <style>
+      .title { font: 700 34px "Microsoft YaHei", sans-serif; fill: #102a43; }
+      .panel-title { font: 700 25px "Microsoft YaHei", sans-serif; fill: #123b66; }
+      .box-title { font: 700 24px "Microsoft YaHei", sans-serif; }
+      .body { font: 17px "Microsoft YaHei", sans-serif; fill: #334e68; }
+      .small { font: 15px "Microsoft YaHei", sans-serif; fill: #486581; }
+      .device-text { font: 700 21px "Microsoft YaHei", sans-serif; fill: #102a43; }
+      .signal { font: 700 18px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #102a43; }
+      .panel { fill: #ffffff; stroke: #9fb3c8; stroke-width: 2; }
+      .device { fill: #f0f4f8; stroke: #2878b5; stroke-width: 2; }
+      .wire { fill: none; stroke: #2878b5; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2878b5"/>
+    </marker>
+    <marker id="arrow-layer" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#627d98"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f7fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">UART 通信需要同时对齐三类规则</text>
+
+  <rect x="30" y="82" width="400" height="585" rx="16" class="panel"/>
+  <text x="230" y="125" text-anchor="middle" class="panel-title">从消息含义到线路电平</text>
+
+  <rect x="72" y="158" width="316" height="112" rx="12" fill="#e6f0ff" stroke="#2878b5" stroke-width="2"/>
+  <text x="230" y="198" text-anchor="middle" class="box-title" fill="#18599a">上层协议</text>
+  <text x="230" y="228" text-anchor="middle" class="body">规定帧头、命令、数据单位和校验</text>
+  <text x="230" y="251" text-anchor="middle" class="small">回答“这一串字节表示什么”</text>
+
+  <line x1="230" y1="274" x2="230" y2="310" stroke="#627d98" stroke-width="4" marker-end="url(#arrow-layer)"/>
+
+  <rect x="72" y="320" width="316" height="112" rx="12" fill="#fff1df" stroke="#d97706" stroke-width="2"/>
+  <text x="230" y="360" text-anchor="middle" class="box-title" fill="#b45309">UART 字符格式</text>
+  <text x="230" y="390" text-anchor="middle" class="body">规定波特率、数据位、校验位和停止位</text>
+  <text x="230" y="413" text-anchor="middle" class="small">回答“一个字符怎样按位发送”</text>
+
+  <line x1="230" y1="436" x2="230" y2="472" stroke="#627d98" stroke-width="4" marker-end="url(#arrow-layer)"/>
+
+  <rect x="72" y="482" width="316" height="112" rx="12" fill="#e5f6ed" stroke="#49a078" stroke-width="2"/>
+  <text x="230" y="522" text-anchor="middle" class="box-title" fill="#287c51">电气标准</text>
+  <text x="230" y="552" text-anchor="middle" class="body">TTL/CMOS、RS-232、RS-485</text>
+  <text x="230" y="575" text-anchor="middle" class="small">回答“线路用什么电平和收发器”</text>
+
+  <text x="230" y="632" text-anchor="middle" class="small">发送方向：消息编码 → UART 按位发送 → 线路传输</text>
+
+  <rect x="455" y="82" width="715" height="585" rx="16" class="panel"/>
+  <text x="812" y="125" text-anchor="middle" class="panel-title">TTL/CMOS UART 交叉接线</text>
+
+  <rect x="515" y="162" width="160" height="150" rx="12" class="device"/>
+  <rect x="950" y="162" width="160" height="150" rx="12" class="device"/>
+  <text x="595" y="192" text-anchor="middle" class="device-text">设备 A</text>
+  <text x="1030" y="192" text-anchor="middle" class="device-text">设备 B</text>
+  <text x="635" y="225" text-anchor="middle" class="signal">TX</text>
+  <text x="635" y="270" text-anchor="middle" class="signal">RX</text>
+  <text x="635" y="302" text-anchor="middle" class="signal">GND</text>
+  <text x="990" y="225" text-anchor="middle" class="signal">TX</text>
+  <text x="990" y="270" text-anchor="middle" class="signal">RX</text>
+  <text x="990" y="302" text-anchor="middle" class="signal">GND</text>
+
+  <polyline points="675,220 760,220 865,265 950,265" class="wire" marker-end="url(#arrow-blue)"/>
+  <polyline points="950,220 865,220 760,265 675,265" class="wire" marker-end="url(#arrow-blue)"/>
+  <line x1="675" y1="297" x2="950" y2="297" stroke="#334e68" stroke-width="4" stroke-linecap="round"/>
+  <text x="812" y="326" text-anchor="middle" class="small">TX 接对方 RX；GND 提供共同电压参考</text>
+
+  <line x1="485" y1="352" x2="1140" y2="352" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="812" y="390" text-anchor="middle" class="panel-title">一个 UART 字符的位结构</text>
+
+  <rect x="490" y="425" width="78" height="92" fill="#f0f4f8" stroke="#829ab1" stroke-width="2"/>
+  <rect x="568" y="425" width="82" height="92" fill="#fde2e2" stroke="#c44536" stroke-width="2"/>
+  <rect x="650" y="425" width="238" height="92" fill="#fff3bf" stroke="#c58b00" stroke-width="2"/>
+  <rect x="888" y="425" width="132" height="92" fill="#eee8ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="1020" y="425" width="82" height="92" fill="#dceeff" stroke="#2878b5" stroke-width="2"/>
+  <rect x="1102" y="425" width="48" height="92" fill="#f0f4f8" stroke="#829ab1" stroke-width="2"/>
+
+  <text x="529" y="463" text-anchor="middle" class="body">空闲</text>
+  <text x="529" y="492" text-anchor="middle" class="signal">1</text>
+  <text x="609" y="463" text-anchor="middle" class="body">起始位</text>
+  <text x="609" y="492" text-anchor="middle" class="signal">0</text>
+  <text x="769" y="463" text-anchor="middle" class="body">数据位</text>
+  <text x="769" y="492" text-anchor="middle" class="signal">d0–d7</text>
+  <text x="954" y="458" text-anchor="middle" class="body">可选校验位</text>
+  <text x="954" y="492" text-anchor="middle" class="signal">N / E / O</text>
+  <text x="1061" y="463" text-anchor="middle" class="body">停止位</text>
+  <text x="1061" y="492" text-anchor="middle" class="signal">1</text>
+  <text x="1126" y="463" text-anchor="middle" class="small">空闲</text>
+  <text x="1126" y="492" text-anchor="middle" class="signal">1</text>
+
+  <text x="812" y="555" text-anchor="middle" class="body">常见 8N1：1 个起始位 + 8 个数据位 + 无校验位 + 1 个停止位</text>
+  <text x="812" y="588" text-anchor="middle" class="small">UART 字符格式只负责传一个字符；一条上层协议消息通常包含多个字符</text>
+  <text x="812" y="632" text-anchor="middle" class="body">接线正确 + 共地 + 参数一致 + 上层协议一致，通信条件才完整</text>
+</svg>

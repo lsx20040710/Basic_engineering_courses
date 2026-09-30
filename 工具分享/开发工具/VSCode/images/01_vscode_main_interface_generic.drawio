@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" modified="2026-07-27T00:00:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="vscode-main-ui" name="Page-1">
+    <mxGraphModel dx="1200" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="VS Code 主界面：先认清 7 个常用区域" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="600" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="window" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#181818;strokeColor=#5B6573;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="75" width="1040" height="525" as="geometry"/>
+        </mxCell>
+        <mxCell id="titlebar" value="学习示例 — Visual Studio Code" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#2D2D30;strokeColor=none;fontColor=#D7DEE7;fontFamily=Microsoft YaHei;fontSize=14;align=center;" vertex="1" parent="1">
+          <mxGeometry x="80" y="75" width="1040" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="activity" value="文件&#xa;&#xa;搜索&#xa;&#xa;源码&#xa;&#xa;扩展" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#242424;strokeColor=none;fontColor=#BFC7D1;fontFamily=Microsoft YaHei;fontSize=15;align=center;verticalAlign=top;spacingTop=20;" vertex="1" parent="1">
+          <mxGeometry x="80" y="117" width="58" height="453" as="geometry"/>
+        </mxCell>
+        <mxCell id="explorer" value="&lt;b&gt;资源管理器&lt;/b&gt;&lt;br&gt;&lt;br&gt;▾ robot_learning&lt;br&gt;&amp;nbsp;&amp;nbsp;▾ src&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;hello.py&lt;br&gt;&amp;nbsp;&amp;nbsp;README.md" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#202020;strokeColor=none;fontColor=#D7DEE7;fontFamily=Microsoft YaHei;fontSize=15;align=left;verticalAlign=top;spacing=18;" vertex="1" parent="1">
+          <mxGeometry x="138" y="117" width="250" height="453" as="geometry"/>
+        </mxCell>
+        <mxCell id="editor" value="hello.py&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#C586C0&quot;&gt;message&lt;/font&gt; = &lt;font color=&quot;#CE9178&quot;&gt;&amp;quot;Hello, robot&amp;quot;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#DCDCAA&quot;&gt;print&lt;/font&gt;(message)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E1E1E;strokeColor=none;fontColor=#D7DEE7;fontFamily=Consolas;fontSize=16;align=left;verticalAlign=top;spacing=20;" vertex="1" parent="1">
+          <mxGeometry x="388" y="117" width="732" height="323" as="geometry"/>
+        </mxCell>
+        <mxCell id="run" value="▷" style="text;html=1;align=center;verticalAlign=middle;fontColor=#D7DEE7;fontSize=22;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="120" width="45" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="panel" value="问题　输出　终端　调试控制台&lt;br&gt;&lt;br&gt;PS C:\Users\user\Code\robot_learning&amp;gt; python .\src\hello.py&lt;br&gt;Hello, robot" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#171717;strokeColor=none;fontColor=#D7DEE7;fontFamily=Consolas;fontSize=14;align=left;verticalAlign=top;spacing=18;" vertex="1" parent="1">
+          <mxGeometry x="388" y="440" width="732" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="status" value="本地窗口　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　Python　UTF-8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#007ACC;strokeColor=none;fontColor=#FFFFFF;fontFamily=Microsoft YaHei;fontSize=14;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="80" y="570" width="1040" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="labels" value="1　活动栏　　　2　资源管理器　　　3　编辑区　　　4　底部面板　　　5　状态栏　　　6　标题栏　　　7　运行按钮" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="110" y="620" width="980" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

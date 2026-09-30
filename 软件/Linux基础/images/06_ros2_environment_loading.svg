@@ -1,0 +1,59 @@
+<!-- 文件作用：说明新 Bash 终端如何通过 setup.bash 或 .bashrc 获得 ROS 2 环境。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">新终端加载 ROS 2 环境的流程</title>
+  <desc id="desc">新 Bash 初始找不到 ROS 2，source setup.bash 更新环境变量后即可找到；把 source 命令写入 bashrc 可以让新终端自动加载。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#315f8c"/>
+    </marker>
+    <style>
+      .title{font:700 32px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#17324d}
+      .label{font:600 23px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#17324d}
+      .text{font:400 19px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#29445e}
+      .code{font:500 18px Consolas,'Microsoft YaHei',monospace;fill:#17324d}
+      .box{fill:#f7fbff;stroke:#5d87ad;stroke-width:2}
+      .accent{fill:#e8f3fc;stroke:#315f8c;stroke-width:2}
+      .auto{fill:#eef8ef;stroke:#4f8a58;stroke-width:2}
+      .line{fill:none;stroke:#315f8c;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="600" y="54" text-anchor="middle" class="title">新 Bash 为什么需要加载 ROS 2 环境</text>
+
+  <rect x="55" y="105" width="270" height="180" rx="16" class="box"/>
+  <text x="190" y="145" text-anchor="middle" class="label">新打开的终端</text>
+  <text x="82" y="185" class="text">Bash 使用默认环境</text>
+  <text x="82" y="222" class="code">PATH=/usr/bin:...</text>
+  <text x="82" y="259" class="code">ros2: command not found</text>
+
+  <path d="M325 195 H445" class="line"/>
+  <rect x="445" y="105" width="310" height="180" rx="16" class="accent"/>
+  <text x="600" y="145" text-anchor="middle" class="label">当前终端执行</text>
+  <text x="477" y="190" class="code">source /opt/ros/</text>
+  <text x="477" y="226" class="code">jazzy/setup.bash</text>
+  <text x="477" y="260" class="text">脚本修改当前 Bash 环境</text>
+
+  <path d="M755 195 H875" class="line"/>
+  <rect x="875" y="105" width="270" height="180" rx="16" class="auto"/>
+  <text x="1010" y="145" text-anchor="middle" class="label">当前终端可用</text>
+  <text x="902" y="185" class="text">PATH 含 ROS 2 目录</text>
+  <text x="902" y="222" class="code">ROS_VERSION=2</text>
+  <text x="902" y="259" class="code">ROS_DISTRO=jazzy</text>
+
+  <text x="600" y="360" text-anchor="middle" class="label">希望以后新终端自动完成</text>
+  <rect x="155" y="405" width="360" height="180" rx="16" class="box"/>
+  <text x="335" y="445" text-anchor="middle" class="label">把命令写入 ~/.bashrc</text>
+  <text x="187" y="493" class="code">source /opt/ros/jazzy/</text>
+  <text x="187" y="529" class="code">setup.bash</text>
+  <text x="187" y="561" class="text">只需配置一次</text>
+
+  <path d="M515 495 H685" class="line"/>
+  <rect x="685" y="405" width="360" height="180" rx="16" class="auto"/>
+  <text x="865" y="445" text-anchor="middle" class="label">以后每次打开 Bash</text>
+  <text x="717" y="493" class="text">Bash 自动读取 ~/.bashrc</text>
+  <text x="717" y="529" class="text">自动执行 source 命令</text>
+  <text x="717" y="561" class="text">新终端直接找到 ros2</text>
+
+  <rect x="55" y="635" width="1090" height="50" rx="10" fill="#f4f6f8" stroke="#a8b6c4"/>
+  <text x="600" y="668" text-anchor="middle" class="text">环境变量属于进程：source 影响当前 Bash；.bashrc 让后续新 Bash 重复执行同一条加载命令。</text>
+</svg>
