@@ -90,6 +90,14 @@ command -v code
 
 ## 第 3 步：认识最常用的界面入口
 
+先看真实窗口，找到左侧竖排图标，以及紧邻它的文件列表。下面是 VS Code 官方截图：
+
+![VS Code 官方真实窗口中的活动栏和资源管理器](images/01_official_primary_side_bar.png)
+
+最左侧被选中的双页纸图标是资源管理器入口，红框中的 `EXPLORER` 区域显示当前文件夹和文件。顶部是窗口标题区，底部是状态栏。图中的 `VSCODE101` 和文件属于官方示例，你无需创建相同项目；还没有打开文件时，中间显示 VS Code 标志也正常。
+
+再把这些可见位置与下面的区域示意对照：
+
 ![VS Code 中文主界面区域标注](images/01_vscode_main_interface_generic.svg)
 
 上图使用不绑定具体项目的界面示意。初学时先记住：①活动栏负责切换工具，②资源管理器负责找文件，③编辑区负责写代码，④底部面板包含终端，⑤状态栏显示当前环境，⑥顶部用于识别和搜索工程，⑦三角形按钮用于运行。
@@ -155,6 +163,12 @@ command -v code
 
 上图左侧活动栏中被选中的四方块就是扩展入口。搜索结果中会出现多个名称相近的插件，应认准名称 `Python`、发布者 Microsoft 和标识 `ms-python.python`。
 
+代码补全具体会出现在什么地方？看下面官方截图中正在输入的 `pr`：
+
+![VS Code Python 插件在输入处给出 print 补全建议](images/01_official_python_completion.png)
+
+候选列表紧跟在输入处，第一项是 `print`。这是插件提供的编辑提示，画面上没有显示程序运行结果，因此不能凭补全出现就判断 Python 已经能运行。图中的代码和 `.venv` 文件夹来自官方示例，本篇只辨认补全界面；后续基础课使用本机解释器，无需照图建立虚拟环境。
+
 ### 5.2 C/C++：提供补全、跳转和调试入口
 
 `C/C++` 插件让 VS Code 能识别 C 和 C++ 源码，并提供代码补全、定义跳转和调试界面。它不会安装 `g++`、Clang、MSVC 或 GDB。
@@ -178,6 +192,16 @@ C/C++ 插件同样以 Microsoft 和 `ms-vscode.cpptools` 为准。Windows 主线
 如果只想让某一个工程使用特殊设置，就放在**工作区设置**里。单文件夹工作区通常把它保存在 `.vscode/settings.json` 中，同一项工作区设置通常会覆盖用户设置。本篇先使用默认 Profile 的用户设置，不急着编辑工程配置文件。
 
 点击左下角齿轮，再点击“设置（Settings）”打开图形设置页；先选择 `User` 标签，再配置：
+
+![VS Code 官方设置页中的 User 标签与自动保存选项](images/01_official_settings_user_tab.png)
+
+红框中的 `User` 表示正在修改用户设置，旁边的 `Workspace` 是工作区设置。下方 `Files: Auto Save` 的下拉框显示 `afterDelay`，表示修改后等待一小段时间自动保存。先认准作用范围，再改选项。
+
+搜索时不要只看第一个结果；同一个关键词可能对应多个不同设置：
+
+![VS Code 官方设置页中搜索 wordwrap 的多个结果](images/01_official_settings_search.png)
+
+图中 `Diff Editor: Word Wrap` 面向文件差异比较，正文表格要找的是 `Editor: Word Wrap`。后者在截图中还是 `off`，本课需要时把它改为 `on`；图片展示入口和辨认方法，并不是已经完成的推荐配置。
 
 | 搜索关键词 | 设置项 | 初学阶段建议 |
 | --- | --- | --- |
@@ -271,6 +295,7 @@ Profile 管理当前窗口的编辑器配置；工程中的 `.vscode/settings.js
 | VS Code 官方扩展市场文档 | https://code.visualstudio.com/docs/configure/extensions/extension-marketplace | 2026-07-16 | 核对扩展搜索、安装、标识、禁用和卸载；正文 Python 扩展图来自该页 |
 | VS Code 官方 Profiles 文档 | https://code.visualstudio.com/docs/configure/profiles | 2026-10-01 | 核对空 Profile、扩展隔离、当前 Profile、工作区关联和切换入口 |
 | VS Code 官方设置文档 | https://code.visualstudio.com/docs/configure/settings | 2026-10-01 | 核对用户设置、工作区设置、图形设置页和 `settings.json` |
+| Microsoft / VS Code 真实配图原图 | [窗口](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/docs/configure/images/custom-layout/primary-side-bar.png)、[Python 补全](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/docs/python/images/tutorial/intellisense01.png)、[User 标签](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/docs/configure/images/settings/settings-editor-user-tab.png)、[设置搜索](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/docs/configure/images/settings/settings-search.png)；来源页：[界面布局](https://code.visualstudio.com/docs/configure/custom-layout)、[Python 教程](https://code.visualstudio.com/docs/python/python-tutorial)及上方设置文档 | 固定提交 `b8a4313`，2026-10-01 获取；原图未改动 | 辨认真实窗口、补全、设置范围与相近选项；署名 Microsoft，文档许可见 [CC BY 3.0 US 声明](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/LICENSE.md) |
 | VS Code 官方 C++ Linux 教程 | https://code.visualstudio.com/docs/cpp/config-linux | 2026-07-16 | 核对 C/C++ 插件、GCC 与 GDB 分工；正文 C/C++ 扩展图来自该页 |
 | VS Code 官方 WSL 入门教程 | https://code.visualstudio.com/docs/remote/wsl-tutorial | 2026-07-16 | 核对 Windows—WSL 分工、Server 和扩展安装位置；正文 WSL 结构图来自该页 |
 

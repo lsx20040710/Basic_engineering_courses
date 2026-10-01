@@ -105,6 +105,12 @@ python -m pip --version
 
 ![VS Code 资源管理器中的新建文件按钮](./images/02_official_python_new_file.png)
 
+新建后先对照文件列表和编辑器标签，确认两处都出现了刚输入的文件名：
+
+![VS Code 官方截图中已创建的 hello.py 与打开的标签页](./images/01_official_python_file_created.png)
+
+左侧红框中的 `hello.py` 是文件，右侧红框是它的编辑区。标签上的白点表示还有未保存的修改，输入代码后记得保存。图中的 `.venv` 属于官方示例；本篇继续使用本机解释器，不创建这个文件夹。
+
 这个存放相关源码和资料的目录，就是本次的项目文件夹。这里的用户名和目录由你自己创建，不需要和示例完全相同；从文件夹开始，后面新增课程文件时仍可使用相同操作。
 
 ## 第 4 步：让 VS Code 选择本机 Python
@@ -150,6 +156,12 @@ print(f"当前解释器：{sys.executable}")
 
 ![VS Code 编辑器右上角的 Run Python File 按钮](./images/02_official_python_run_button.png)
 
+运行后，先辨认终端里哪些文字是输出。下面官方截图使用了另一段问候程序：
+
+![VS Code 官方真实终端中的启动命令、程序输出和返回的提示符](./images/01_official_python_terminal_output.png)
+
+中间单独的 `Roll a dice!` 才是程序输出。上面的长路径是启动命令，下面再次出现 `PS C:\hello>` 表示这次执行结束。本篇应看到的是自己的问候语和解释器路径；图中的 `.venv` 和 `C:\hello` 不需要照抄，也不能据它们替你判断选对了环境。
+
 熟悉图形入口后，也可以在已经打开 `python_hello` 文件夹的 VS Code 终端执行：
 
 ```powershell
@@ -190,6 +202,7 @@ python .\hello.py
 | VS Code 官方 Python 教程 | https://code.visualstudio.com/docs/python/python-tutorial | 2026-07-28 | 核对解释器选择和运行按钮 |
 | VS Code 官方 Python 教程源文件与原图 | https://github.com/microsoft/vscode-docs/blob/main/docs/python/python-tutorial.md | 2026-07-17 | 获取新建文件与运行按钮的官方界面原图 |
 | VS Code 官方 Python 环境文档 | https://code.visualstudio.com/docs/python/environments | 2026-10-01 | 核对解释器列表和状态栏入口 |
+| Microsoft / VS Code Python 教程真实配图 | 来源页：[Python 教程](https://code.visualstudio.com/docs/python/python-tutorial)；原图：[创建后的文件](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/docs/python/images/tutorial/hello-py-file-created.png)、[终端输出](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/docs/python/images/tutorial/output-in-terminal.png) | 固定提交 `b8a4313`，2026-10-01 获取；原图未改动 | 辨认文件与编辑区、启动命令与程序输出；署名 Microsoft，文档许可见 [CC BY 3.0 US 声明](https://github.com/microsoft/vscode-docs/blob/b8a4313cf7a13ae864d0a064cb8a24c1ee50dfd7/LICENSE.md) |
 
 ## 下一篇
 
