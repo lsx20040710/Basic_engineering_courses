@@ -4,28 +4,20 @@
 > 顺序编号：01
 > 上一篇：[为什么要学习多种编程语言](../../../软件/编程基础/01_为什么要学习多种编程语言.md)
 > 下一篇：[VS Code 插件与编程环境的区别](./02_VSCode插件与编程环境的区别.md)
-> 更新时间：2026-07-28
+> 更新时间：2026-10-01
 > 适用范围：Windows 本地开发、Windows 配合 WSL 2 使用，或原生 Ubuntu 桌面；面向第一次配置代码编辑器的读者。
 
-## 学习目标
+上一篇里，我们看到同一套机器人软件可能使用多种语言。现在要开始写代码，先解决一个实际问题：文件放在哪里编辑，扩展从哪里安装，使用 Windows 或 WSL 时又该打开哪一种窗口？
 
-读完本篇后，应能按自己的系统选择正确的 VS Code 安装位置，通过图形界面安装当前学习任务需要的语言或远程扩展，理解用户设置、工作区设置和 Profile 的范围，并能验证 VS Code 和扩展是否安装成功。
+VS Code 把文件列表、编辑区、终端和调试入口放在同一个窗口里。它是一款代码编辑器；安装到编辑器里的扩展，也叫插件，能够增加语言提示和操作入口。真正执行 Python 或编译 C++ 的工具，仍要在后面的语言环境课中安装。
 
-## 前置知识
+本篇先带你安装编辑器、找到常用按钮，只启用当前任务需要的扩展。完成后，你应能打开一个练习文件夹、核对已安装扩展，并说清当前窗口使用 Windows 还是 Ubuntu 中的工具。
 
-先读 [为什么要学习多种编程语言](../../../软件/编程基础/01_为什么要学习多种编程语言.md)，知道机器人项目经常同时使用 Python 和 C++。使用 WSL 时，只需先完成 [安装 Linux](../../../软件/Linux基础/02_安装Linux.md)；本篇安装好 Windows 版 VS Code 和 WSL 扩展后，再进入连接 WSL 的选修教程。
+## 开始前需要会什么
 
-## 为什么先统一代码编辑入口
+先读 [为什么要学习多种编程语言](../../../软件/编程基础/01_为什么要学习多种编程语言.md)。默认从 Windows 本地学习开始，不需要先装 Linux。只有已经选择 WSL 路线时，才先完成 [安装 Linux](../../../软件/Linux基础/02_安装Linux.md)，再跟随本篇准备 Windows 版 VS Code 与 WSL 扩展。
 
-只用记事本也能写代码，但文件一多，就难以同时确认目录、语法提示、运行终端和当前使用的编程环境。机器人学习还会在 Windows 与 WSL 之间切换，同一个文件如果在错误的系统或解释器中运行，报错往往与代码本身无关。
-
-VS Code 的用途是把文件、终端、插件和调试入口组织在一个窗口中。本篇先安装这个共同入口，并明确它应该装在哪个系统；Python 解释器、C++ 编译器和 ROS 2 本体仍由后续环境课负责。
-
-## VS Code 是什么
-
-VS Code = 微软提供的代码编辑器，负责打开工程、编辑文件、显示终端、运行插件和组织调试界面。
-
-插件 = 安装到 VS Code 中、给编辑器增加语言支持或工具入口的软件组件。插件可以提供补全、跳转和调试按钮，但不等于 Python 解释器或 C++ 编译器。
+下面沿着“准备一个练习文件夹”的任务往前走。先选择安装位置，再找到文件、扩展和设置入口；原生 Ubuntu 用户走对应安装分支，其余界面操作基本相同。
 
 ![根据 Windows、WSL 或原生 Ubuntu 选择 VS Code 安装方式](images/01_vscode_setup_flow.svg)
 
@@ -46,7 +38,7 @@ WSL 中不要再安装一套 Linux 图形版 VS Code。Windows 负责显示 VS C
 
 Windows 本地用户和 Windows + WSL 用户都执行这一组步骤。
 
-1. 打开 [VS Code 官方下载页](https://code.visualstudio.com/download)，下载 Windows 的 `User Installer`。
+1. 打开 [VS Code 官方下载页](https://code.visualstudio.com/download)，找到 Windows 区域，按电脑的处理器架构选择 `User Installer`。一般 Intel/AMD 电脑选 x64，Windows ARM 设备选 Arm64；不确定时在“开始 → 设置 → 系统 → 关于”中查看系统类型。
 2. 运行 `VSCodeUserSetup-<版本>.exe`，按安装向导完成安装。官方推荐多数个人用户使用 User Setup，它无需管理员权限并支持平滑更新。
 3. 从 Windows 开始菜单打开 VS Code，点击顶部菜单“帮助（Help）→ 关于（About）”。弹窗能显示版本号、提交标识和处理器架构，说明图形程序安装成功。
 
@@ -58,36 +50,43 @@ Windows 本地开发用户安装插件后可以直接使用当前窗口。使用
 
 原生 Ubuntu 桌面用户执行这一组步骤，WSL 用户跳过。
 
-1. 先确认处理器架构：
+先点击 Ubuntu 桌面的应用菜单，搜索并打开“终端（Terminal）”，输入下面的命令后按回车。它会告诉我们应该下载哪种架构的安装包：
 
 ```bash
 dpkg --print-architecture
 ```
 
-常见电脑输出 `amd64`，ARM 设备可能输出 `arm64`。在 [VS Code 官方下载页](https://code.visualstudio.com/download) 下载与架构一致的 Ubuntu `.deb`。
+常见电脑的预期结果是 `amd64`，ARM 设备可能是 `arm64`。在 [VS Code 官方下载页](https://code.visualstudio.com/download) 选择匹配架构的 `.deb`，等待浏览器下载完成。`.deb` 是 Debian/Ubuntu 使用的一种软件安装包。
 
-2. 浏览器下载完成后，在终端执行：
+如果桌面提供“软件安装”这类本地包安装器，可以在文件管理器的下载目录右键点击该 `.deb` →“打开方式”→ 选择软件安装器 → 点击“安装”，按提示输入账号密码。不同桌面和 Ubuntu 版本提供的入口不同；没有这个入口，或双击只打开归档管理器时，使用下面的终端方式。
+
+### 可选补充：通过 APT 安装下载的包
+
+回到刚才的 Ubuntu 终端，逐条执行：
 
 ```bash
 cd ~/Downloads
-
-# 确认目录中只有一个准备安装的 VS Code deb。
 ls code_*.deb
+```
 
-# 使用 APT 安装本地 deb，并自动处理依赖。
+`cd` 把终端切换到下载目录，`ls` 列出名称匹配的文件。下载目录被改名或改位置时，应把第一行替换为自己的实际目录。如果第二行只显示一个准备安装的 VS Code 包，再执行：
+
+```bash
 sudo apt install ./code_*.deb
 ```
 
-官方 `.deb` 会询问是否加入微软的软件源和签名密钥；同意后，后续可以随 Ubuntu 软件包一起更新。
+`sudo` 表示用管理员权限执行安装，输入密码时终端通常不显示字符，输完后按回车。`./` 表示当前目录；`*` 会匹配文件名中的版本部分。若目录里有多个匹配包，先确定要用的文件，把上面的 `code_*.deb` 换成那个完整文件名，不要一起安装多个版本。
 
-3. 验证安装：
+官方 `.deb` 会询问是否加入微软的软件源和签名密钥；同意后，后续可以随 Ubuntu 软件包一起更新。安装结束后，从应用菜单搜索并打开 VS Code，再点“帮助（Help）→ 关于（About）”查看版本。
+
+需要确认终端是否也能找到它时，输入：
 
 ```bash
 code --version
 command -v code
 ```
 
-Ubuntu 也可执行 `sudo snap install --classic code` 使用官方 Snap 包。学习阶段选 `.deb` 或 Snap 其中一种，不要重复安装两份。
+前者预期显示版本等信息，后者预期显示可执行入口的路径。Ubuntu 也可使用官方 Snap 包，命令是 `sudo snap install --classic code`；学习阶段选 `.deb` 或 Snap 一种即可。
 
 ## 第 3 步：认识最常用的界面入口
 
@@ -105,7 +104,13 @@ Ubuntu 也可执行 `sudo snap install --classic code` 使用官方 Snap 包。�
 | 设置 | 点击左下角齿轮 →“设置（Settings）” | 修改编辑器和插件设置 |
 | 集成终端 | 点击顶部菜单“终端（Terminal）→ 新建终端（New Terminal）” | 在当前工程环境中执行命令 |
 
-打开工程时优先选择“File → Open Folder”，让 VS Code 把项目根目录作为工作区。项目根目录 = 当前要构建和运行的工程入口所在目录，它不一定是 Git 仓库最外层；只打开单个源码文件或包含多个项目的共同父目录时，部分构建配置和插件功能无法确定当前工程。
+先做一个不需要语言环境的操作：
+
+1. 在系统文件管理器中，在自己的文档目录新建 `code_practice` 文件夹。
+2. 回到 VS Code，点击“文件（File）→ 打开文件夹（Open Folder）”，选择刚创建的文件夹并确认。
+3. 点击左侧文件图标，确认文件列表顶部显示 `code_practice`。此时文件夹为空，是正常结果。
+
+以后练习代码时，就把文件保存在所打开的文件夹里。VS Code 会把它作为当前工作区，也就是这一窗口正在处理的一组文件。完整工程应打开包含构建或运行入口的根目录；这个目录不一定是 Git 仓库的最外层。只打开单个文件或多个工程的共同父目录时，插件可能无法判断该使用哪个工程配置。
 
 熟悉界面后可以再学习快捷键；本篇所有基础操作都能通过可见图标或菜单完成。
 
@@ -122,7 +127,9 @@ Ubuntu 也可执行 `sudo snap install --classic code` 使用官方 Snap 包。�
 
 ## 第 5 步：按扩展标识安装常用插件
 
-扩展标识 = `发布者.扩展名` 形式的唯一名称。只搜“Python”或“C++”会出现很多同名结果，初学阶段使用 `@id:` 精确搜索。
+现在文件夹已经能打开，接下来让编辑器认识你准备学习的语言。在扩展页只搜“Python”或“C++”，会出现很多名称相近的结果。每个扩展还有一个 `发布者.扩展名` 形式的唯一标识；用 `@id:` 加上这个标识搜索，可以直接找到目标扩展。
+
+学 Python 时先装 Python 扩展，学 C/C++ 时先装 C/C++ 扩展。WSL 扩展等你选择 WSL 路线时再装，不要求把整张表一次装齐。
 
 | 需要的功能 | 扩展名称 | 精确扩展标识 | 发布者 |
 | --- | --- | --- | --- |
@@ -166,9 +173,9 @@ C/C++ 插件同样以 Microsoft 和 `ms-vscode.cpptools` 为准。Windows 主线
 
 ## 第 6 步：完成最少且可控的基础配置
 
-用户设置 = 对当前 VS Code 用户打开的所有工程生效的设置。
+如果每次打开文件夹都要重新调整字号，就很麻烦。你可以把通用偏好写在**用户设置**里，通常会用于当前 Profile 打开的各个工程；后面切换 Profile 时，它可以有另一套用户设置。
 
-工作区设置 = 保存在当前工程 `.vscode/settings.json` 中、只对该工程生效的设置；它可以覆盖用户设置。
+如果只想让某一个工程使用特殊设置，就放在**工作区设置**里。单文件夹工作区通常把它保存在 `.vscode/settings.json` 中，同一项工作区设置通常会覆盖用户设置。本篇先使用默认 Profile 的用户设置，不急着编辑工程配置文件。
 
 点击左下角齿轮，再点击“设置（Settings）”打开图形设置页；先选择 `User` 标签，再配置：
 
@@ -192,7 +199,7 @@ C/C++ 插件同样以 Microsoft 和 `ms-vscode.cpptools` 为准。Windows 主线
 }
 ```
 
-JSON 每一项之间必须有英文逗号。图形设置页和 `settings.json` 修改的是同一组配置，初学阶段优先使用图形设置页。
+这个例子用名称和值记录四项设置，例如 `"editor.fontSize": 14` 表示把字号设为 `14`，相邻项目用英文逗号分隔。VS Code 的设置文件还允许注释等写法，但本篇无需手写它：图形设置页已经会把对应结果记录到设置文件里。
 
 ## WSL 中的插件应该装在哪里
 
@@ -225,11 +232,13 @@ JSON 每一项之间必须有英文逗号。图形设置页和 `settings.json` �
 
 ## 使用 Profile 分开不同开发场景
 
-VS Code Profile（配置文件）= 一套可以单独切换的扩展、用户设置和界面布局组合。Profile 决定当前窗口加载哪套编辑器功能；工程中的 `.vscode/settings.json` 只保存该工程自己的设置。
+如果以后学习 Python、C++ 和 ROS 2 时，发现扩展越来越多、很难判断当前启用了哪些功能，可以把每个场景的扩展、用户设置和界面布局分别存成一套配置。这种可以命名、切换的组合叫 **Profile（配置文件）**。
+
+Profile 管理当前窗口的编辑器配置；工程中的 `.vscode/settings.json` 则负责那个工程的工作区设置。两者范围不同。
 
 只有在不同场景的扩展较多、容易相互干扰时，才需要建立多个 Profile。例如，可以把 Python、普通 C/C++ 和 ROS 2 分成不同 Profile；只学习一种语言时，继续使用默认 Profile 即可。
 
-创建时点击左下角齿轮 →“配置文件（Profiles）”→“新建配置文件（New Profile）”。选择空配置后，只安装当前场景需要的扩展，再通过同一入口切换 Profile。Profile 不会安装解释器、编译器、ROS 2 或设备工具链，也不会自动识别应该打开哪个工程目录。
+创建时点击“文件（File）→ 首选项（Preferences）→ 配置文件（Profiles）”，进入 Profiles 编辑器，再点击“新建配置文件（New Profile）”。选择空配置后，只安装当前场景需要的扩展；切换时在 Profiles 编辑器找到目标名称，点击“在当前窗口中使用此配置文件（Use this Profile for Current Window）”。左下角齿轮中的“配置文件”也能打开这个编辑器。Profile 不会安装解释器、编译器、ROS 2 或设备工具链，也不会自动识别应该打开哪个工程目录。
 
 本知识库提供的模板及完整导入步骤见 [导入 VS Code 插件配置模板](./03_VSCode插件配置模板导入.md)。模板只是快速建立扩展组合的入口，不是后续课程的必需条件。
 
@@ -244,20 +253,24 @@ VS Code Profile（配置文件）= 一套可以单独切换的扩展、用户设
 | 安装插件后工程变慢或报错 | 先对当前工作区禁用该插件，确认是否为插件冲突，再决定卸载 |
 | C/C++ 的运行按钮突然消失 | 查看当前 Profile、C/C++ 扩展、文件后缀和当前文件的语言模式 |
 
-## 关键要点
+## 用一次小改动确认设置范围
 
-Windows + WSL 只在 Windows 安装 VS Code 图形程序，再把开发扩展和语言工具放到 WSL 环境。初学者先通过活动栏、菜单、设置页和状态栏完成操作，再按需要学习快捷键；安装扩展时用扩展标识核对唯一身份。Profile 是扩展较多时使用的分组工具，不是运行代码的前置条件。
+保持 `code_practice` 文件夹打开，在“设置 → User”中把 `Font Size` 改成适合自己的字号，再点击“文件 → 新建文本文件”观察编辑区。预期字号随之改变；这一步不需要 Python 或 C++ 环境。
+
+再打开另一个空窗口，使用同一个默认 Profile 查看字号。没有其他覆盖设置时，它应保持相同。这个结果说明你修改的是通用用户偏好；如果只想某个工程采用不同值，应在那个工程的 Workspace 标签下修改。
+
+本篇的终点是：能打开练习文件夹，在扩展页找到当前所需插件，并确认当前窗口的系统和设置范围。出现运行按钮，还不能证明解释器或编译器已经准备好；下一篇会解释这些工具怎样配合。
 
 ## 扩展资料
 
 | 资料 | 获取位置 | 查询日期 | 用途 |
 | --- | --- | --- | --- |
-| VS Code 官方 Windows 安装文档 | https://code.visualstudio.com/docs/setup/windows | 2026-07-28 | 核对 User Setup、安装位置、PATH 和更新方式 |
-| VS Code 官方 Linux 安装文档 | https://code.visualstudio.com/docs/setup/linux | 2026-07-16 | 核对 Ubuntu `.deb`、官方软件源与 Snap 安装方式 |
+| VS Code 官方 Windows 安装文档 | https://code.visualstudio.com/docs/setup/windows | 2026-10-01 | 核对 User Setup、安装位置、PATH 和更新方式 |
+| VS Code 官方 Linux 安装文档 | https://code.visualstudio.com/docs/setup/linux | 2026-10-01 | 核对 Ubuntu `.deb`、官方软件源与 Snap 安装方式 |
 | VS Code 官方显示语言文档 | https://code.visualstudio.com/docs/configure/locales | 2026-07-16 | 核对简体中文语言包、`Configure Display Language` 和 `zh-cn`；正文提示图来自该页 |
 | VS Code 官方扩展市场文档 | https://code.visualstudio.com/docs/configure/extensions/extension-marketplace | 2026-07-16 | 核对扩展搜索、安装、标识、禁用和卸载；正文 Python 扩展图来自该页 |
-| VS Code 官方 Profiles 文档 | https://code.visualstudio.com/docs/configure/profiles | 2026-07-28 | 核对空 Profile、扩展隔离、当前 Profile、工作区关联和切换入口 |
-| VS Code 官方设置文档 | https://code.visualstudio.com/docs/configure/settings | 2026-07-16 | 核对用户设置、工作区设置、图形设置页和 `settings.json` |
+| VS Code 官方 Profiles 文档 | https://code.visualstudio.com/docs/configure/profiles | 2026-10-01 | 核对空 Profile、扩展隔离、当前 Profile、工作区关联和切换入口 |
+| VS Code 官方设置文档 | https://code.visualstudio.com/docs/configure/settings | 2026-10-01 | 核对用户设置、工作区设置、图形设置页和 `settings.json` |
 | VS Code 官方 C++ Linux 教程 | https://code.visualstudio.com/docs/cpp/config-linux | 2026-07-16 | 核对 C/C++ 插件、GCC 与 GDB 分工；正文 C/C++ 扩展图来自该页 |
 | VS Code 官方 WSL 入门教程 | https://code.visualstudio.com/docs/remote/wsl-tutorial | 2026-07-16 | 核对 Windows—WSL 分工、Server 和扩展安装位置；正文 WSL 结构图来自该页 |
 
