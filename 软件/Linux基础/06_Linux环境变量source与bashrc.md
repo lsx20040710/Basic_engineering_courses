@@ -4,182 +4,167 @@
 > 顺序编号：06
 > 上一篇：[Linux 常用命令与安全操作](./05_Linux常用命令与安全操作.md)
 > 下一篇：[在 Ubuntu 中安装、更新与卸载软件](./07_在Ubuntu中安装更新与卸载软件.md)
-> 更新时间：2026-07-24
+> 更新时间：2026-10-02
 > 适用范围：理解环境变量、`PATH`、`export`、`source`、`setup.bash` 和 `~/.bashrc`，为进入 ROS 2 做最后一项 Linux 准备。
 
-## 学习目标
+上一课用 `command -v` 查看了命令入口。现在遇到另一个问题：软件文件明明在磁盘上，一个终端能运行，另一个却提示 `command not found`。为什么同一台电脑上的终端不一定知道同样的东西？
 
-读完本篇后，应能解释 Shell 怎样找到命令；能分清 `setup.bash` 和 `~/.bashrc`；能说明为什么执行 `source` 后只有当前终端生效。
+本篇接着 [Linux 常用命令与安全操作](./05_Linux常用命令与安全操作.md)，需要会查看文件、使用 `echo`、理解 `>` 与 `>>`。先在 Ubuntu 的 Bash 中做一个普通文字变量实验，再解释 `source` 与 `.bashrc`；ROS 2 部分留到安装完成后使用。
 
-## 前置知识
+## 先保存一个值，看它属于谁
 
-先读 [Linux 常用命令与安全操作](./05_Linux常用命令与安全操作.md)。上一篇已经能拆解命令和路径，本篇开始学习 Shell 运行命令时使用的配置数据。
-
-## 为什么同一条命令在两个终端中结果不同
-
-安装 ROS 2 后，一个终端可能能运行 `ros2`，新开的终端却提示 `command not found`；执行过 `source` 的窗口有效，关闭后又失效。程序文件没有消失，变化的是当前 Shell 保存的搜索路径和配置。
-
-环境变量、`source` 和 `~/.bashrc` 就是为管理这些“当前终端应该到哪里找程序和软件包”的信息而存在。本篇先用普通练习变量观察生效范围，最后再把同一规律对应到 ROS 2。
-
-## 环境变量是什么
-
-进程 = 操作系统中正在运行的程序实例。
-
-环境变量 = 进程保存的一组“名称—值”配置，子进程启动时会得到父进程环境的一份副本。
-
-当前 Bash 本身是一个进程。它启动 `ls`、Python 或 `ros2` 时，这些程序会得到 Bash 传递的环境变量。
+下面使用未占用的练习变量名；如果自己的配置已经使用 `ROBOT_NAME`，换一个新名字并同步替换后续命令。在 Ubuntu 终端输入：
 
 ```bash
-# 显示当前用户主目录变量。
-echo "$HOME"
-
-# 显示当前 Shell 使用的命令搜索路径。
-echo "$PATH"
-
-# 显示全部环境变量；输出较多，使用 less 分页查看。
-printenv | less
-```
-
-变量名前的 `$` 表示读取变量值，例如 `$HOME` 会被 Bash 替换为 `/home/当前用户名`。
-
-## `PATH` 决定怎样找到命令
-
-`PATH` = Shell 查找命令时依次搜索的目录列表，Linux 中各目录用冒号 `:` 分隔。
-
-输入 `ros2` 后，Bash 会在 `PATH` 的各目录中依次查找名为 `ros2` 的可执行程序。可以用下面的命令查看实际结果：
-
-```bash
-# 找到时显示程序路径，找不到时没有输出。
-command -v ros2
-```
-
-程序文件已经存在于磁盘，但它所在目录没有进入当前 `PATH` 时，Bash 仍会提示 `command not found`。
-
-## `export` 修改当前 Shell 环境
-
-`export` = 在当前 Shell 中设置环境变量，并允许之后启动的子进程继承它。
-
-```bash
-# 设置一个只用于练习的环境变量。
-export ROBOT_NAME="demo_robot"
-
-# 读取并显示变量值。
+ROBOT_NAME="demo_robot"
 echo "$ROBOT_NAME"
 ```
 
-关闭当前终端后，这次设置随当前 Bash 进程结束。要让新终端重复设置，需要把命令写入 Shell 的启动配置文件。
+第一条把文字保存到名为 `ROBOT_NAME` 的 Shell 变量中，等号两边不加空格。第二条中的 `$ROBOT_NAME` 要求 Bash 取出变量值，预期显示：
 
-## `source` 在当前 Shell 中执行脚本
+```text
+demo_robot
+```
 
-脚本 = 保存多条 Shell 命令的文本文件。
+这里的 `$` 是取值写法，与提示符末尾表示输入位置的 `$` 作用不同。双引号让取出的内容保持为一段文字，含空格时也不会被拆开。
 
-`source` = 让当前 Shell 读取并执行脚本，使脚本中的环境变量修改保留在当前 Shell 中。
-
-先用普通练习脚本观察效果，不要求当前电脑已经安装 ROS 2：
+但这时用下面的命令查询，通常还没有输出：
 
 ```bash
-# 创建一个只设置练习变量的脚本。
-echo 'export ROBOT_MODE="practice"' > ~/robot_env.sh
+printenv ROBOT_NAME
+```
 
-# 让当前 Bash 读取脚本，再检查变量。
+`printenv` 查看传给程序的**环境变量**。刚才只在当前 Bash 中保存值，还没有要求它交给随后启动的程序。现在执行：
+
+```bash
+export ROBOT_NAME
+printenv ROBOT_NAME
+```
+
+`export` 把这个变量标为可传给后续程序的环境变量，第二条这时应显示 `demo_robot`。也可把保存与导出合写为 `export ROBOT_NAME="demo_robot"`。
+
+运行中的程序实例叫**进程**。Bash 也是一个进程；它启动其他程序时，这些子进程取得当时环境的副本。之后子进程改自己的环境，不会把修改反写回父 Bash，也不会改到另一个已经打开的独立终端。
+
+## 已有的 HOME 和 PATH 也用这个机制
+
+先查看两个常见环境变量，不修改它们：
+
+```bash
+echo "$HOME"
+echo "$PATH"
+```
+
+`HOME` 通常表示当前用户主目录。`PATH` 通常是一串用冒号 `:` 分隔的目录，例如：
+
+```text
+/usr/local/bin:/usr/bin:/bin
+```
+
+输入不带路径的外部命令时，Bash 会按照搜索规则到这些目录找程序；内建命令等有自己的查找规则，因此 `command -v` 也可能返回内建命令名称。直接给 `/usr/bin/某程序` 或 `./某程序` 这样的路径，则不靠 PATH 搜索同名文件。
+
+这就区分了“程序是否安装”和“当前 Shell 是否能找到它”。出现 `command not found` 时，先核对名字，再看 `command -v` 和安装位置；不是一看到错误就重新安装。
+
+希望分页查看环境时，可以在自己的终端运行 `printenv | less`，按 `q` 退出。竖线 `|` 把前一个命令的输出交给后一个命令；这里把环境列表交给分页查看器。完整列表可能含代理或凭据等私人配置，不把整份内容分享出去。本课更适合查询具体名字，例如 `printenv ROBOT_NAME`。
+
+## 把一条设置放进文件，为什么运行方法会影响结果
+
+我们想把环境设置保存下来，不每次重新手打。先用 `ls -l ~/robot_env.sh` 检查目标：没有这个文件时才按下面创建；如果已有自己的文件，改用一个未占用的练习名并同步替换路径。
+
+```bash
+echo 'export ROBOT_MODE="practice"' > ~/robot_env.sh
+cat ~/robot_env.sh
+```
+
+这次用单引号把整条设置按文字写入文件，预期文件内容为：
+
+```bash
+export ROBOT_MODE="practice"
+```
+
+`.sh` 是常见 Shell 脚本后缀；真正决定执行动作的是文件中的命令，不是后缀本身。
+
+先清除可能留在当前 Bash 中的同名变量，再让另一个 Bash 运行文件：
+
+```bash
+unset ROBOT_MODE
+bash ~/robot_env.sh
+echo "$ROBOT_MODE"
+```
+
+`unset` 移除当前 Shell 的变量。`bash 文件路径` 启动子 Bash 读取脚本；设置发生在那个子进程中，它结束后，当前 Bash 的变量仍没有被设置。因此最后的 `echo` 只输出空行。
+
+现在我们需要改变的正是当前 Bash，改用：
+
+```bash
 source ~/robot_env.sh
 echo "$ROBOT_MODE"
 ```
 
-最后一条命令应输出：
+`source` 在当前 Shell 中读取并执行文件命令，预期显示 `practice`。它不启动一个负责这些设置的独立子 Bash，所以执行结束后，修改留在当前 Shell 中。
 
-```text
-practice
-```
+下面的真实 Ubuntu 24.04 记录先用 `bash`，再用 `source`，最后让子 Bash读取导出的值：
 
-`unset` = 删除当前 Shell 中指定的变量。下面再比较直接启动子 Bash 的结果：
+![bash 执行与 source 加载的环境变化对照](./images/06_actual_source_and_child.png)
 
-```bash
-# 清除当前 Shell 中的练习变量。
-unset ROBOT_MODE
+空行与后面的 `practice` 来自相同脚本、不同执行方法。图中最后的 `bash -c 'printenv ROBOT_MODE'` 让一个子 Bash 执行引号中的命令；它也能读到 `practice`，因为 `export` 把当前值传给随后启动的程序。这不表示已打开的其他终端一起变化。
 
-# 启动一个子 Bash 执行脚本。
-bash ~/robot_env.sh
+`source` 执行的是脚本里的全部命令，不只是读几项变量；只加载自己了解且来源可信的脚本。查看 `cat` 的内容与执行 `source` 是两个不同动作。
 
-# 子 Bash 已结束，当前 Shell 中仍没有这个变量，因此输出空行。
-echo "$ROBOT_MODE"
-```
+## 关闭后还想自动设置，需要启动配置
 
-`bash ~/robot_env.sh` 会启动一个子 Bash；子 Bash 结束后，它对环境的修改不会返回当前 Bash，所以加载当前终端环境时使用 `source`。
+刚才的 `source` 留在当前进程中。独立新开的终端会启动新的 Shell，它从自己的父进程取得环境，不会自动读取另一个终端刚做的修改；从已设置的 Bash 启动子 Shell则可能继承这些值。
 
-## `setup.bash` 和 `~/.bashrc`
+如果希望每次打开日常 Bash 终端时都执行同一条设置，可以放进用户的 `~/.bashrc`。点号开头使它默认隐藏，这是 Bash 的启动配置文件，不是 ROS 2 专用文件，也不是 ROS 2 安装目录。
 
-![新终端加载 ROS 2 环境的过程](images/06_ros2_environment_loading.svg)
+通常的交互式、非登录 Bash 会读取 `.bashrc`；登录 Shell 的启动文件顺序不同，Ubuntu 的默认登录配置通常会进一步读取它。其他 Shell、非交互脚本或特意跳过配置的启动方式不能一概而论。修改磁盘上的 `.bashrc`，也不会立刻改动所有已经运行的进程。
 
-| 文件 | 谁提供 | 作用 |
-| --- | --- | --- |
-| `/opt/ros/jazzy/setup.bash` | ROS 2 安装包 | 把 ROS 2 Jazzy 的程序、库和包路径加入当前 Shell 环境 |
-| `~/.bashrc` | 当前用户维护 | Bash 打开常见交互终端时自动执行其中的命令 |
+本课不把练习变量写进真实 `.bashrc`。完成后可执行 `unset ROBOT_NAME ROBOT_MODE`，清除两个练习变量；确认 `~/robot_env.sh` 是自己创建的文件后，可保留或用 `rm ~/robot_env.sh` 删除。
 
-`~/.bashrc` 文件名前的 `.` 表示隐藏文件，可以用 `ls -la ~` 查看。
+## ROS 2 的 setup.bash 和个人 bashrc 各负责什么
 
-`setup.bash` 由 ROS 2 安装包提供。在完成 [使用 FishROS 安装 ROS 2](../ROS与中间件/02.5_使用FishROS安装ROS2.md) 之前，`/opt/ros/jazzy/setup.bash` 通常还不存在；本篇先理解职责，不提前执行 ROS 2 命令。
+后面的课程使用 **Ubuntu 24.04 + ROS 2 Jazzy**。ROS 2 安装包会提供 `/opt/ros/jazzy/setup.bash`，其中的命令把程序搜索路径和 ROS 环境信息配置到当前 Shell。
 
-## 完成 FishROS 安装后再加载 ROS 2
+先看图中的手动加载与后续自动加载两条路线：
 
-完成 FishROS 安装后，先检查 Jazzy 的环境脚本：
+![当前 Bash 加载 ROS 2 与启动配置的关系](./images/06_ros2_environment_loading.svg)
+
+这张图的前提是 ROS 2 已安装、当前 Bash 尚未加载环境，且新终端按正常交互式 Bash 配置启动。`source` 对当前 Bash 的影响还会被随后启动的子进程继承；图中“自动读取”不适用于所有 Shell 启动方式。
+
+`setup.bash` 属于 ROS 2 的安装文件；`.bashrc` 属于用户的 Bash 设置，后者可以保存一条“加载前者”的命令。不要把两份文件混为一份。
+
+## 以下只在 FishROS 安装完成后使用
+
+现在尚未安装 ROS 2 时，读懂这节即可。完成 [使用 FishROS 安装 ROS 2](../ROS与中间件/02.5_使用FishROS安装ROS2.md) 后，再在 Ubuntu 中检查：
 
 ```bash
 ls -l /opt/ros/jazzy/setup.bash
 ```
 
-只有这条命令显示文件信息时，才继续执行下面的加载命令；出现 `No such file or directory` 时应返回 FishROS 安装课检查安装结果，不要向 `~/.bashrc` 写入无效路径。
-
-### 只让当前终端生效
-
-确认文件存在后执行：
+只有文件确实存在才继续；若是 `No such file or directory`，先回到安装课核对安装结果，不把无效路径写入 `.bashrc`。确认后可以只加载到当前 Bash：
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 ```
 
-这条命令只修改当前 Bash。关闭终端后，新终端不会继承这次修改。
-
-### 让以后新开的 Bash 自动加载
-
-FishROS 通常会自动配置 `~/.bashrc`。先同时确认环境脚本存在，并检查启动配置中是否已经有加载行：
+FishROS 可能已经配置自动加载，所以先检查再决定是否改文件：
 
 ```bash
-# 再次确认准备写入的目标脚本确实存在。
-ls -l /opt/ros/jazzy/setup.bash
-
-# 检查是否已经存在指向同一环境脚本的加载配置。
 grep -nF "/opt/ros/jazzy/setup.bash" ~/.bashrc
 ```
 
-第一条命令必须显示文件信息。第二条命令已经显示包含该路径的加载行时，不要重复追加；第二条命令没有输出时，才执行：
+`-n` 显示行号，`-F` 按原样匹配这段路径。**匹配到路径不等于加载已经生效**：如果行首是 `#`，它是注释；若在条件语句里，还要看条件。先阅读匹配行及附近内容，确认是否已有有效的 `source /opt/ros/jazzy/setup.bash`。读文件报错也不能当作“没有匹配”。
+
+已有有效加载行就不重复追加。没有有效配置、文件可正常读取、且没有另一个 ROS 发行版设置需要协调时，再备份。先用 `ls -l ~/.bashrc.before_ros2` 检查备份名未被占用；若已有这个备份，换一个未占用的名字并同步替换命令，不覆盖它。确认后执行：
 
 ```bash
+cp ~/.bashrc ~/.bashrc.before_ros2
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-
-# 让当前已打开的终端立即重新读取配置。
 source ~/.bashrc
 ```
 
-`>>` 会追加内容，不会覆盖原文件。本系列参考环境固定使用 Ubuntu 24.04 LTS + ROS 2 Jazzy，因此这里检查并写入 `jazzy` 的实际路径。
+`>>` 追加加载行，最后重新读取配置，让当前 Bash 立即使用。每条单独执行；备份失败时先处理，不继续修改。若需撤销这次新增行，用熟悉的编辑器打开 `.bashrc`，只删除本次追加的加载行并保存；若期间没有其他配置变化，也可以用 `cp ~/.bashrc.before_ros2 ~/.bashrc` 从本次备份恢复。不要为了修改一行清空整个文件。删除加载行或恢复配置，不会自动清除当前 Bash 已经导出的值；结束当前会话后，从 Ubuntu 应用入口打开独立新终端，再核对自动加载情况。
 
-## 从 Linux 过渡到 ROS 2
-
-完成 FishROS 安装并加载 Jazzy 后，环境变化过程如下：
-
-```text
-ROS 2 Jazzy 文件安装到 /opt/ros/jazzy
-             ↓
-当前 Bash 尚未获得 ROS 2 的搜索路径
-             ↓
-source setup.bash 修改当前 Bash 环境
-             ↓
-PATH 等变量包含 ROS 2 对应路径
-             ↓
-Bash 能找到 ros2，ROS 2 工具能找到包和库
-```
-
-完成安装和 `source` 后，可以使用下面 3 条只读命令检查：
+随后用三条检查核对结果：
 
 ```bash
 command -v ros2
@@ -187,25 +172,33 @@ printenv | grep -E '^ROS_(VERSION|DISTRO)='
 ros2 --help
 ```
 
-正确加载 Jazzy 后，`ROS_DISTRO` 应为 `jazzy`，`ROS_VERSION` 应为 `2`，`command -v ros2` 应输出 `/opt/ros/jazzy/bin/ros2`。如果尚未完成 FishROS 安装，本节只需读懂流程，不执行这些命令。
+第二条先列出环境，再筛选以 `ROS_VERSION=` 或 `ROS_DISTRO=` 开头的行；`-E` 启用这里的表达式，`^` 表示行首，括号中的 `|` 表示两个名字择一，外面的竖线仍是管道。
 
-## 关键要点
+本课程的常规 Jazzy 安装预期有：
 
-`source` 会让脚本对环境变量的修改保留在当前 Shell；直接使用 `bash 脚本路径` 时，修改只存在于子 Bash。ROS 2 安装完成后，`setup.bash` 设置当前终端的 ROS 2 环境，`~/.bashrc` 可以让新 Bash 自动重复加载，但写入前必须确认脚本真实存在且没有重复加载行。
+```text
+/opt/ros/jazzy/bin/ros2
+ROS_VERSION=2
+ROS_DISTRO=jazzy
+```
 
-## 常见误区
+两条变量行顺序可以不同。命令路径、环境值和帮助输出一起确认当前 Shell 能找到目标工具；若路径指向别的安装或变量不同，再核对实际加载脚本，而不是继续叠加多个发行版。
 
-误区：执行一次 `source` 后，所有终端永久生效。
+## 小练习：子进程的设置回不回来
 
-判断：环境变量属于进程，新终端会启动新的 Bash；写入 `~/.bashrc` 后才能自动重复加载。
+使用本篇自己创建的 `~/robot_env.sh`，不改真实 `.bashrc`；没有 Ubuntu 时根据脚本的 `export ROBOT_MODE="practice"` 作答。
 
-误区：`.bashrc` 是 ROS 2 专用文件。
+1. 当前 Bash 先执行 `export ROBOT_MODE="manual"`，再执行 `bash ~/robot_env.sh`，最后 `echo "$ROBOT_MODE"` 应显示什么？
+2. 在同一个 Bash 改为执行 `source ~/robot_env.sh` 后，输出怎样变化？随后启动的子 Bash 能否继承这个值？
+3. `.bashrc` 中只有 `# source /opt/ros/jazzy/setup.bash`，路径搜索能匹配到它。是否已经证明自动加载？
 
-判断：`.bashrc` 是用户的 Bash 配置文件，也可以包含别名、代理和其他环境设置。
+练习后执行 `unset ROBOT_MODE`，恢复当前 Shell 的练习变量。脚本的保留或删除按上文处理，不执行任何 ROS 2 安装或真实设备操作。
 
-误区：`ros2: command not found` 只能说明 ROS 2 没有安装。
+## 参考结果与解释
 
-判断：按“安装目录是否存在 → 当前终端是否 source → `PATH` 是否包含正确路径”的顺序检查。
+1. 显示 `manual`。子 Bash 把自己的副本改为 `practice`，没有反写当前 Bash。
+2. 显示 `practice`，因为设置在当前 Bash 执行。脚本使用 `export`，后续启动的子进程会取得该值的副本；已运行的其他终端不因此同步。
+3. 没有。`#` 开头表示注释，不会执行；匹配只证明文字存在，还要判断它是否是实际执行的加载行。
 
 ## 扩展资料
 
@@ -213,6 +206,10 @@ ros2 --help
 | --- | --- | --- | --- |
 | GNU Bash：Bash Startup Files | https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files | 2026-07-14 | 确认 Bash 何时读取 `~/.bashrc` |
 | ROS 2 Jazzy：Configuring environment | https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html | 2026-07-16 | 确认 `source setup.bash`、写入 `~/.bashrc` 和环境变量检查方式 |
+
+| GNU Bash 5.2 本机参考手册 | Ubuntu 包 `bash-doc 5.2.21-2ubuntu4` 中的 `bashref.html`，6.2 Bash Startup Files；`help source`、`help export` | 2026-10-02 核对 | source 与 export 的进程范围、交互和登录启动差别 |
+| ROS 2 Jazzy 官方固定源文 | [Configuring environment](https://github.com/ros2/ros2_documentation/blob/6e2d9851eea0517139ee31828a5e7ff9e561b2be/source/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.rst) | 2026-10-02 核对 | setup.bash、启动配置与环境检查；未在 ROS 2 安装环境实测 |
+| 本文实际终端截图 | Ubuntu 24.04.5 容器，Bash 5.2.21、APT 2.8.3；[配图来源与核验](./配图来源与核验.md) | 2026-10-02 截取 | 对照实际输入、输出和错误，不代表 Windows、WSL 或 ROS 2 实测 |
 
 ## 下一篇
 
