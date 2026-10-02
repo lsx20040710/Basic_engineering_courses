@@ -23,7 +23,7 @@
 
 视频教程：[爽！手把手教你用 VSCode 开发 STM32【大人，时代变啦！！！】](https://www.bilibili.com/video/BV1QfbpzGENy?vd_source=1258722847d668ee38ba5fdfaaa3d11b)
 
-视频中的扩展界面可能与当前版本不同；安装和工程导入步骤以本地教程引用的 ST 官方最新文档为准。
+视频中的扩展界面可能与当前版本不同；安装和工程导入步骤以本地教程引用的 本篇适用版本的 ST 官方文档为准。
 
 ### STM32CubeMX + CLion
 
