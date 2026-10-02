@@ -1,132 +1,148 @@
 # Windows C 和 C++ 环境配置
 
-> 状态：草稿  
-> 顺序编号：02  
-> 上一篇：[导入 VS Code 插件配置模板](../../../工具分享/开发工具/VSCode/03_VSCode插件配置模板导入.md)  
-> 下一篇：[C 和 C++ 零基础学习路线](../C_C++/01_C和C++零基础学习路线.md)  
-> 更新时间：2026-07-28  
+> 状态：草稿
+> 顺序编号：02
+> 上一篇：[导入 VS Code 插件配置模板](../../../工具分享/开发工具/VSCode/03_VSCode插件配置模板导入.md)
+> 下一篇：[C 和 C++ 零基础学习路线](../C_C++/01_C和C++零基础学习路线.md)
+> 更新时间：2026-10-02
 > 适用范围：在 64 位 Windows 本机使用 VS Code 学习 C 和 C++；统一使用 Visual Studio 提供的 MSVC 工具链。
 
-## 学习目标
+前面的编辑器课已经能让你打开文件、安装扩展。现在准备运行一个 `hello.cpp`，却发现“有运行按钮”并不等于“能生成程序”：按钮还要找到真正的编译工具。
 
-完成本篇后，应能通过一个 Visual Studio 安装器获得 MSVC、Windows SDK、CMake 和 Ninja，验证 `cl.exe`，并在 VS Code 中编译、运行和调试单个 `.c` 或 `.cpp` 文件。进入多文件阶段后，同一套工具可以继续供 CMake Tools 调用，不需要为了 CMake 改装 GCC。
+本篇会把这条过程接起来：用一个安装器准备工具，先编译并运行两个小程序，再让 VS Code 调用同一套工具、停在断点。现在只验证环境，不要求提前理解完整的 C/C++ 语法。
 
-## 前置知识
+## 开始前需要会什么
 
-先完成 [VS Code 安装、基础配置与常用插件](../../../工具分享/开发工具/VSCode/01_VSCode安装配置与常用插件.md) 和 [VS Code 插件与编程环境的区别](../../../工具分享/开发工具/VSCode/02_VSCode插件与编程环境的区别.md)。Profile 模板只用于按场景整理扩展，不是安装 C/C++ 工具链的前置条件。
+先完成 [VS Code 安装、基础配置与常用插件](../../../工具分享/开发工具/VSCode/01_VSCode安装配置与常用插件.md) 和 [VS Code 插件与编程环境的区别](../../../工具分享/开发工具/VSCode/02_VSCode插件与编程环境的区别.md)，会打开文件夹、保存文件和找到终端。Profile 模板是整理扩展的选修操作，不是安装编译工具的前置条件；也不要求先学 Python 或 Conda。
 
-## Windows 主线为什么改用 Visual Studio
+这里使用普通 Intel、AMD 电脑上的 64 位 Windows。下载前核对当前 Visual Studio 支持的 Windows 版本；ARM 电脑还需核对架构支持，不照抄 x64/x86 组件选择。
 
-Windows 新手只完成一次图形化安装，不再单独安装 MSYS2、GCC、G++、GDB、CMake 和 Ninja，也不需要手工修改多套工具的 PATH。VS Code 仍负责编辑和显示运行、调试入口，真正的编译器来自 Visual Studio。
+## 要运行源码，还缺一套编译工具
 
-```text
-单文件：源码 → VS Code C/C++ 扩展 → MSVC cl.exe → .exe
+我们在编辑器里保存的是人能读的源码。C/C++ 源码通常要先由编译器转换成目标文件，再由链接器把目标文件与需要的库组合成可执行程序。Windows 中，这个可执行文件通常以 `.exe` 结尾；编辑器里的文字不会因为保存了就自动变成它。
 
-多文件：源码 + CMakeLists.txt → CMake Tools → CMake
-       → Ninja 或 MSBuild → MSVC cl.exe → .exe
-```
+本课使用微软提供的 **MSVC 工具链**，也就是完成这些步骤的一组配套工具。`cl.exe` 是编译驱动程序，能编译源码并接着调用 `link.exe` 链接；配套的标准库和 Windows SDK 提供所需头文件、库等内容。
+
+分别下载、查找和配置这些组件容易漏项，所以本篇通过 **Visual Studio** 的安装器一起获得它们。Visual Studio 是微软的完整开发环境，与 VS Code 是两个软件；装好以后仍然在 VS Code 写代码，不必打开 Visual Studio 的编辑界面才能编译。
+
+后面学到多文件工程时，还会使用 CMake 组织构建规则，由 Ninja 或 MSBuild 执行规则、调用编译器。先看下面的分工图，这部分工具会一并安装，但今天的两个单文件不经过 CMake。
 
 ![Windows 中 VS Code、CMake、Ninja 和 MSVC 的分工](./images/02_windows_cpp_cmake_toolchain.svg)
 
-Linux、WSL 和 ROS 2 仍然使用 Linux 自己的 GCC/G++、GDB、CMake 和 Ninja。Windows 的 MSVC 不能直接替代 Linux 工具链。
+图展示的是包含 CMake 的工程路线。现在可以直接从源码走到 MSVC，再得到 `.exe`；等多个文件需要统一组织时，再接上 CMake 和构建工具。Linux、WSL 与 ROS 2 使用 Linux 自己的 GCC/G++ 等工具，不能直接用这套 Windows MSVC 替代。
 
-## 开始安装前先认识 5 个名称
+## 在安装器里选择真正需要的组件
 
-Visual Studio = 微软在 Windows 上提供的完整开发环境。本课程不要求改用它写代码，只使用它的安装器一次装齐 C/C++ 工具链。
+1. 打开 [Visual Studio 官方下载页](https://visualstudio.microsoft.com/downloads/)，找到当前稳定版 **Visual Studio Community**，下载 Windows 安装器。
+2. 在“下载”文件夹双击取得的安装器，名称可能是 `VisualStudioSetup.exe` 或 `vs_community.exe`，以官方实际下载文件为准。核对来源，按提示允许安装器运行、阅读条款并继续。
+3. 安装器准备完成后，在“工作负载（Workloads）”页面勾选“使用 C++ 的桌面开发（Desktop development with C++）”。
 
-MSVC = Microsoft C/C++ 编译工具链。`cl.exe` 负责编译 C/C++，`link.exe` 负责链接，Windows SDK 提供 Windows 程序需要的头文件和库。
-
-这些组件会随 Visual Studio 的“使用 C++ 的桌面开发”工作负载一起安装。本课程不要求分别下载、拼接或手工配置编译器和链接器。
-
-Developer Command Prompt = Visual Studio 提供的专用终端。它会自动设置 `PATH`、`INCLUDE`、`LIB` 等环境变量，让 `cl.exe` 能找到编译器、标准头文件和库。
-
-CMake = 读取 `CMakeLists.txt` 并生成构建规则的工具。Ninja 或 MSBuild = 执行这些构建规则并调用 `cl.exe` 的构建工具。
-
-## 第 1 步：安装 Visual Studio Community
-
-1. 打开 [Visual Studio 官方下载页](https://visualstudio.microsoft.com/downloads/)，找到 `Visual Studio Community` 并下载安装器。
-2. 双击下载的 `vs_community.exe`；安装器准备完成后进入“工作负载（Workloads）”页面。
-3. 在“桌面和移动设备”区域勾选“使用 C++ 的桌面开发（Desktop development with C++）”。
-4. 查看右侧“安装详细信息”，确认保留以下组件：
-   - 当前版本的 MSVC C++ x64/x86 生成工具；
-   - Windows 10 SDK 或 Windows 11 SDK；
-   - C++ CMake tools for Windows；
-   - MSBuild。
-5. 点击“安装”。需要重启 Windows 时，先保存其他工作再按安装器提示重启。
+一个工作负载就是面向某类开发任务的一组组件。看图中被勾选的卡片，确认是桌面 C++，不是旁边的其他应用开发选项。
 
 ![Visual Studio Installer 中勾选 Desktop development with C++ 工作负载](./images/02_official_visual_studio_cpp_workload.png)
 
-官方图使用英文界面，中文界面中的对应名称是“使用 C++ 的桌面开发”。版本号会随 Visual Studio 更新变化，教程只要求选择当前版本的 MSVC 和 Windows SDK，不要求读者寻找某个固定的小版本；右侧“安装详细信息”中按上面的组件全称逐项核对即可。
+英文图里的名称对应中文“使用 C++ 的桌面开发”。接着看右侧“安装详细信息（Installation details）”，保留以下内容：
 
-已经安装 Visual Studio 时，从 Windows 开始菜单打开“Visual Studio Installer”，在当前版本右侧点击“修改（Modify）”，确认上述工作负载与组件已勾选即可，不需要卸载重装。
+| 组件 | 本篇用它做什么 |
+| --- | --- |
+| 当前版本的 MSVC C++ x64/x86 生成工具 | 用 `cl.exe` 编译 C 和 C++ |
+| 当前支持的 Windows 10 SDK 或 Windows 11 SDK | 提供 Windows 开发所需的头文件与库 |
+| `C++ CMake tools for Windows` | 提供后续工程用的 CMake 与 Ninja |
+| MSBuild | 提供 Visual Studio 的构建工具 |
 
-## 第 2 步：准备 VS Code 的 C/C++ 扩展
+按名称与作用核对，不要求寻找截图中的固定小版本。若组件不在右侧显示，切到“单个组件（Individual components）”查看；勾选工作负载后，推荐组件也要确认没有被取消。
 
-1. 打开 VS Code，点击左侧活动栏四方块“扩展（Extensions）”图标。
-2. 搜索 `@id:ms-vscode.cpptools`，核对发布者为 Microsoft，再安装 C/C++ 扩展。
-3. 搜索 `@id:ms-vscode.cmake-tools`，核对发布者为 Microsoft，再安装 CMake Tools。
-4. 已经使用多个 Profile 时，先确认当前窗口位于用于普通 C/C++ 学习的 Profile；只使用默认 Profile 时无需额外创建。
+### 安装到哪里，先在这里决定
 
-![VS Code 官方 C/C++ 扩展安装界面](./images/02_vscode_official_cpp_extension.png)
+安装前点击顶部“安装位置（Installation locations）”。先读 [软件篇的截图与安装目录说明](../../README.md)：你可以按剩余空间和个人管理习惯，在安装器允许的位置选择 D 盘或其他目录，不必照抄网络截图的 C 盘路径。
 
-C/C++ 扩展负责代码提示、单文件运行入口和调试界面；CMake Tools 负责后续 CMake 工程的 Configure、Build 和 Launch。扩展只提供编辑器入口，真正的编译器和构建工具仍由 Visual Studio 安装。
+![Visual Studio 官方安装位置页面](./images/02_official_visual_studio_install_locations.png)
 
-## 第 3 步：在开发者命令提示符中验证工具
+图中是 Visual Studio Community 2026 的**修改**页面：左侧依次列出产品位置、下载缓存、共享组件与 SDK，右侧使用了 .NET 示例；这里借用安装位置入口，不改选 .NET 工作负载。路径为灰色也有意义——这些位置不是装好后随时都能修改。
 
-1. 点击 Windows 开始菜单，在搜索框输入 `Developer Command Prompt`。
-2. 打开名称以“Developer Command Prompt for VS”开头、并与已安装 Visual Studio 版本对应的结果。
-3. 依次执行：
+首次安装时可选择允许更改的目录；已经装过的产品位置、缓存位置和共享组件路径可能不能更改。有些工具与 SDK 仍会装到系统盘，所以选择 D 盘后也要给 C 盘留空间。不要把安装后的程序目录直接搬走，也不要求为了配合本篇卸载一套已有可用环境。
+
+核对工作负载、组件和空间后点击“安装（Install）”，等待完成。如果要求重启，先保存其他工作再按提示处理。
+
+已经装过 Visual Studio 的读者，在 Windows“开始”搜索并打开 **Visual Studio Installer**，找到自己的版本，点击“修改（Modify）”，补齐上述组件即可。
+
+## 先让专用终端找到工具
+
+工具已经装在磁盘上，但普通终端未必知道它们在哪；编译器还要知道到哪里找头文件和库。安装器提供的 **Developer Command Prompt** 会一起设置这些位置，我们先从这个入口验证。
+
+点击 Windows“开始”，搜索 `Developer Command Prompt`，打开与已安装 Visual Studio 版本对应的结果。
+
+![Windows 开始菜单中的开发者命令提示符入口](./images/02_official_developer_prompt_entry.png)
+
+官方旧图显示 VS 2017，只用于辨认入口名称；你应打开自己安装版本对应的入口，不去安装图中的旧版本。普通 Developer Command Prompt 通常设置为生成 x86 程序，这不妨碍在 64 位 Windows 上运行本课示例。需要生成 x64 程序时，使用对应版本的 `x64 Native Tools Command Prompt`；当前先沿用一条路线。
+
+在打开的命令提示符窗口中逐条输入：
 
 ```bat
 cl
-where cl
+where.exe cl
 cmake --version
 ninja --version
-where cmake
-where ninja
+where.exe cmake
+where.exe ninja
 ```
 
-达标结果：
-
-- `cl` 显示 Microsoft C/C++ 编译器版本和用法，不出现“不是内部或外部命令”；
-- `where cl` 指向 Visual Studio 安装目录中的 `VC\Tools\MSVC\...\cl.exe`；
-- CMake 和 Ninja 都能显示版本；
-- CMake 或 Ninja 的路径可以位于 Visual Studio 的 `CommonExtensions\Microsoft\CMake` 目录。
-
-`where cmake` 或 `where ninja` 显示多行，说明电脑以前还安装过其他副本，不代表失败；命令默认使用第一行路径。已经存在且能正常工作的副本不必立刻卸载，后续只要确认 VS Code 和终端使用的是同一套版本即可。
+`cl` 没有附带源码，所以预期显示编译器版本和用法，不会生成程序。`where.exe` 查找当前终端中的命令位置，帮助我们核对实际使用了哪一份工具。
 
 ![在 Developer Command Prompt 中执行 cl 的官方示例](./images/02_official_msvc_cl_verified.png)
 
-官方图中的 Visual Studio 年份和编译器版本较早，只用于说明 `cl` 成功时会显示编译器信息与用法；本机应以实际安装版本以及上面的 CMake、Ninja 检查为准。
+图中先输入 `cl`，下面显示 Microsoft 编译器信息和 `usage`，这说明命令能启动；图中的 VS 2019、x86 和 C 盘位置是旧示例，不是本课必须复制的配置。
 
-这里不要求把 `cl.exe` 手工加入 Windows PATH。MSVC 还依赖 `INCLUDE` 和 `LIB`，只复制编译器路径会造成“能找到 cl，但找不到标准头文件或库”。版本和路径检查以终端实际输出为准，不需要另外保存截图。
+你的 `cl` 路径应指向 Visual Studio 安装目录中的 `VC\Tools\MSVC\...`；CMake 与 Ninja 应能显示版本，路径可以位于 `CommonExtensions\Microsoft\CMake`。若 `where.exe` 列出多个副本，先看第一项，记录实际调用的是哪一份，不凭“有多行”就卸载其他工具。
 
-若 `cl` 成功而 CMake 或 Ninja 找不到，打开 Visual Studio Installer →“修改”→“单个组件（Individual components）”，补选 `C++ CMake tools for Windows`。
+如果专用终端里也找不到 `cl`，先核对入口版本和 MSVC 组件；如果只有 CMake 或 Ninja 找不到，回到安装器“修改 → 单个组件”，检查 `C++ CMake tools for Windows`，完成后重新打开专用终端再查。
 
-## 第 4 步：从开发者命令提示符打开 VS Code
+这里不手工把 `cl.exe` 的目录加入全局 PATH。MSVC 还需要 `INCLUDE`、`LIB` 等设置来找到头文件和库，只补一个命令路径并没有准备好整条编译过程。
 
-MSVC 的环境变量必须传给 VS Code。第一次学习时使用最稳定的方法：从 Developer Command Prompt 打开工程文件夹。
+## 把已经可用的环境交给 VS Code
 
-1. 在自己的 Windows 用户文件夹中创建 `Code\cpp_hello`，完整路径类似 `C:\Users\<Windows用户名>\Code\cpp_hello`。
-2. 回到 Developer Command Prompt，执行：
+专用终端验证通过后，我们希望编辑器里的编译也使用这些设置。新启动的程序可以继承启动它的进程环境，因此从开发者命令提示符启动 VS Code。
+
+1. 在文件资源管理器中，进入自己的用户文件夹，新建 `Code\cpp_hello`。也可把练习目录放在其他盘，但后面的命令要换成自己的实际目录。
+2. 保存所有 VS Code 窗口中的文件，通过顶部“文件 → 退出”关闭已有 VS Code 窗口，再从开发者命令提示符启动。已有进程会影响后续窗口继承的环境，不能只新开一个窗口就认为已经换好。
+3. 回到刚才验证通过的 Developer Command Prompt，执行：
 
 ```bat
 cd /d "%USERPROFILE%\Code\cpp_hello"
 code .
 ```
 
-`cd /d` 会同时切换盘符和目录；`code .` 表示让 VS Code 打开当前文件夹。这个 VS Code 窗口会继承 Visual Studio 已准备好的 MSVC 环境。
+`%USERPROFILE%` 在这个命令提示符中表示你的 Windows 用户目录；`cd /d` 切换盘符和文件夹。若用 D 盘目录，把引号中的路径整体换成自己创建的目录，例如 `D:\Code\cpp_hello`。`code .` 要求 VS Code 打开当前文件夹。
 
-3. 在 VS Code 顶部点击“终端（Terminal）→ 新建终端（New Terminal）”，再次执行 `cl`。仍能看到编译器版本，才说明 VS Code 已经继承环境。
+若提示找不到 `code`，先核对前面的 VS Code 安装是否启用了 PATH 入口，再关闭、重开 Developer Command Prompt。这个失败还没有涉及 C/C++ 源码，不用修改程序。
 
-以后做 Windows C/C++ 单文件练习时，先打开 Developer Command Prompt，再进入练习文件夹执行 `code .`。普通 PowerShell 中 `cl` 找不到是正常现象，不要为此把 Visual Studio 内部目录逐条加入 PATH。
+### 给编辑器装上调用入口
 
-## 第 5 步：验证 C 单文件编译
+在刚打开的 VS Code 中点击左侧四方块“扩展（Extensions）”图标：
 
-在 VS Code 左侧资源管理器新建 `hello.c`，输入：
+1. 搜索 `@id:ms-vscode.cpptools`，核对发布者 Microsoft，安装或启用 **C/C++**。
+2. 搜索 `@id:ms-vscode.cmake-tools`，核对发布者 Microsoft，安装或启用 **CMake Tools**。它留给后续工程课使用。
+3. 使用多个 Profile 时，确认扩展在当前学习用的 Profile 中启用；只用默认配置时不必创建新 Profile。
+
+![VS Code 官方 C/C++ 扩展安装界面](./images/02_vscode_official_cpp_extension.png)
+
+图中红框里的 C/C++ 和 Microsoft 是识别重点。图里的搜索词较宽，本篇使用精确扩展 ID，避免选到名称相似的扩展。安装扩展提供编辑、运行和调试入口，编译器仍来自刚才的 Visual Studio 安装。
+
+点击顶部“终端（Terminal）→ 新建终端（New Terminal）”。下面的编译示例按 VS Code 中的 PowerShell 写；如果当前终端不是 PowerShell，点击终端面板 `+` 旁的下拉箭头，选择 PowerShell 新建。执行：
+
+```powershell
+cl
+where.exe cl
+```
+
+这里也应找到刚才那套工具。若开发者命令提示符能启动 `cl`，而这里找不到，先重新检查是否保存并关闭了旧 VS Code、是否确实从专用终端启动，再关闭旧集成终端并新建。普通 PowerShell 单独打开时没有这些设置，并不等于 MSVC 没装好。
+
+## 保存一个 C 文件，把它变成程序
+
+在 VS Code 左侧资源管理器点击“新建文件”，创建 `hello.c`，输入并保存：
 
 ```c
-// 验证 Windows C 源码能够通过 MSVC 完成编译和运行。
+// 验证 Windows C 的编译和运行。
 #include <stdio.h>
 
 int main(void) {
@@ -135,29 +151,34 @@ int main(void) {
 }
 ```
 
-在 VS Code 终端执行：
+现在先把它当作环境测试文件：它的任务是输出一行文字，具体语法在语言课继续讲。确认终端位于 `cpp_hello` 文件夹，再输入第一条命令：
 
 ```powershell
 cl /nologo /W4 /utf-8 /std:c17 .\hello.c /Fe:.\hello_c.exe
+```
+
+`.\hello.c` 是当前目录的源码。`/Fe:` 后面指定生成的程序名；其余选项分别关闭版本横幅、开启较完整警告、使用 UTF-8 编码和选择 C17 标准。`/utf-8` 设置源码与执行字符集，不保证终端一定正确显示中文，所以这次用英文输出验证。
+
+没有编译或链接错误时，再输入：
+
+```powershell
 .\hello_c.exe
 ```
 
-- `/W4` 打开较完整的编译警告；
-- `/utf-8` 让 MSVC 按 UTF-8 读取源码并生成文字，后续中文注释和输出不会依赖本机代码页；
-- `/std:c17` 要求使用 C17 语言标准；
-- `/Fe:` 指定生成的可执行文件名；
-- `cl.exe` 会同时调用链接器生成 `.exe`。
+**预期输出：**
 
-终端出现 `Hello, C on Windows`，说明 C 编译链路正常。目录中同时出现 `.obj` 等中间文件是正常现象。
+```text
+Hello, C on Windows
+```
 
-自己修改：把输出改成 `My first C program`，保存后重新执行编译与运行命令。新文字出现才算完成。
+这两条命令完成不同动作：前一条让 `cl` 编译并调用链接器生成程序，后一条运行生成的程序。目录中出现 `.obj` 等中间文件是正常现象。若第一条失败，先处理它的错误，不直接运行可能遗留的旧 `.exe`。
 
-## 第 6 步：验证 C++ 单文件编译
+## 同样的过程，再试一个 C++ 文件
 
-在同一文件夹中新建 `hello.cpp`，输入：
+在同一文件夹新建 `hello.cpp`，输入并保存：
 
 ```cpp
-// 验证 Windows C++ 源码能够通过 MSVC 完成编译、链接和运行。
+// 验证 Windows C++ 的编译、链接和运行。
 #include <iostream>
 
 int main() {
@@ -166,151 +187,134 @@ int main() {
 }
 ```
 
-在 VS Code 终端执行：
+在刚才的 VS Code PowerShell 终端中，先编译，确认成功后再运行：
 
 ```powershell
 cl /nologo /EHsc /W4 /utf-8 /std:c++17 /Zi .\hello.cpp /Fe:.\hello_cpp.exe
 .\hello_cpp.exe
 ```
 
-- `/EHsc` 启用常用的 C++ 异常处理模型；
-- `/std:c++17` 使用 C++17；
-- `/Zi` 写入调试信息，供断点调试查看源码与变量。
+这次用 `/std:c++17` 选择 C++17，`/EHsc` 使用常用的 C++ 异常处理模型，`/Zi` 生成调试信息，供后面的断点操作使用。其他选项与 C 示例作用相同。
 
-终端出现 `Hello, C++ on Windows`，说明 C++ 编译和链接正常。
+**预期输出：**
 
-自己修改：再增加一行输出，保存后重新编译并运行。只修改源码而不重新执行编译时，旧的 `.exe` 不会自动变化。
+```text
+Hello, C++ on Windows
+```
 
-## 第 7 步：用 VS Code 三角形运行当前 C/C++ 文件
+两份文件都调用 `cl.exe`，但它根据 `.c`、`.cpp` 后缀选择相应语言；C 和 C++ 仍是两种语言。以后修改源码，要保存并重新编译，原来的 `.exe` 不会因为文字改了就自动更新。
 
-先分清两条路线：
+## 让运行按钮替我们重复编译
 
-| 当前内容 | 使用的 VS Code 入口 | 是否需要 `CMakeLists.txt` |
-| --- | --- | --- |
-| 只有一个 `.c` 或 `.cpp` 练习文件 | C/C++ 扩展的右上角三角形 | 不需要 |
-| 多个源码组成的 CMake 工程 | CMake Tools 的 Configure、Build、Launch | 需要 |
+命令已经把过程走通，现在可以把它交给编辑器入口。保持 `hello.cpp` 为当前打开、已保存且有焦点的文件；右下角语言模式应为 C++。若显示“纯文本（Plain Text）”，点击它并选择 C++。
 
-![VS Code 运行 C/C++ 的两条路线](./images/07_vscode_cpp_two_run_paths.svg)
-
-### 7.1 先确认运行按钮的出现条件
-
-1. 当前 VS Code 窗口由 Developer Command Prompt 中的 `code .` 打开。
-2. 扩展页中 Microsoft C/C++ 扩展已启用；使用 Profile 时还要确认当前窗口位于预期 Profile。
-3. `hello.cpp` 已保存并处于当前标签页。
-4. 右下角语言模式显示 `C++`；若显示“纯文本（Plain Text）”，点击它并选择 `C++`。
-5. VS Code 终端执行 `cl` 能显示编译器版本。
-
-这些条件满足后，编辑器右上角应出现三角形运行按钮。点击按钮右侧的小箭头可以在“运行 C/C++ 文件”和“调试 C/C++ 文件”之间选择。
+看编辑区右上角三角形旁的小箭头，点击并选择“运行 C/C++ 文件（Run C/C++ File）”。
 
 ![VS Code 编辑器右上角的 C/C++ 运行按钮](./images/02_official_vscode_cpp_run_button.png)
 
-### 7.2 第一次选择 MSVC 编译器
+图里的源码比本例复杂，只看右上角 `Run C/C++ File` 与 `Debug C/C++ File` 两个选项，不需要复制图中的程序。若入口没有出现，先查 C/C++ 扩展在当前 Profile 是否启用、当前文件后缀与语言模式是否正确。
 
-1. 保持 `hello.cpp` 为当前文件，点击编辑器右上角三角形。
-2. 选择 `C/C++: cl.exe build and debug active file`。
-3. 等待底部终端完成编译和运行；应显示 `Hello, C++ on Windows`。
-4. VS Code 会在当前文件夹生成 `.vscode\tasks.json`，记录以后怎样调用 `cl.exe`。这是单文件任务配置，不是 CMake 工程。
-5. 在左侧资源管理器展开 `.vscode`，打开 `tasks.json`；找到 `"args"` 列表，确认其中有 `"/utf-8"`。没有时把它作为单独一项加入列表并保存。
-
-这里只补充源码编码参数，不填写 Visual Studio 内部路径，也不手工配置编译器或链接器。
+第一次运行可能要求选编译器。选择 `C/C++: cl.exe build and debug active file`：
 
 ![第一次运行时选择 cl.exe 编译任务](./images/02_official_vscode_msvc_picker.png)
 
-`active file` = 当前编辑器正在显示并获得焦点的文件。运行 `.c` 和 `.cpp` 都选择 `cl.exe`；MSVC 会根据文件后缀判断按 C 还是 C++ 编译。
+图中框出的是 `cl.exe`，不是上面的 `clang-cl.exe` 或 `g++.exe`。`active file` 指当前获得焦点的文件，所以运行前切回 `hello.cpp`，不要让配置文件成为当前文件。
 
-### 7.3 验证断点调试
+编译成功后应输出本例的问候语。VS Code 会在项目的 `.vscode` 文件夹生成 `tasks.json`，记录怎样调用编译器。这个任务与刚才手动命令分别保存参数，手动用过 `/utf-8` 不会自动写入按钮任务。
 
-1. 在 `std::cout` 所在行左侧单击，出现红色断点。
-2. 点击三角形旁的下拉箭头，选择“调试 C/C++ 文件（Debug C/C++ File）”。
-3. 若再次询问编译器，仍选择 `cl.exe`。
-4. 程序应在断点处暂停，左侧“运行和调试”区域能看到局部变量和调用堆栈。
+在左侧展开 `.vscode`，打开 `tasks.json`，找到 `cl.exe` 任务的 `"args"` 数组。本例可将这一个数组替换为下面内容，保留任务其他字段：
+
+```json
+[
+  "/Zi",
+  "/EHsc",
+  "/W4",
+  "/utf-8",
+  "/std:c++17",
+  "/Fe:",
+  "${fileDirname}\\${fileBasenameNoExtension}.exe",
+  "${file}"
+]
+```
+
+数组里的每一项是交给编译器的一个参数。`${file}` 表示当前文件，两个文件名变量组合出与它同名的 `.exe`；JSON 中 `\\` 表示路径里的一个反斜杠。不要把这个数组粘贴成整个任务文件，也不要照抄 Visual Studio 内部安装路径。
+
+保存后切回 `hello.cpp`，再次点击运行。按钮任务通常生成 `hello.exe`，与手动指定的 `hello_cpp.exe` 是两个文件；验证按钮时看这次输出，别手动运行另一个旧文件。
+
+C 文件也能选 `cl.exe`，但上面的数组是本课的 C++17 任务。需要按 C17 编译时，使用前面给出的 C 命令或另设 C 专用任务，不把 `/std:c++17` 当成 C 的标准选项。
+
+### 提示开发者环境缺失时，回到证据检查
+
+如果点击后出现下面的提示，先读出它指出的条件：
+
+![VS Code 官方的 MSVC 开发者环境错误提示](./images/02_official_msvc_environment_error.png)
+
+图中说的是当前运行方式需要 Developer Command Prompt 准备的环境，不是说这份源码有语法错误。本篇没有配置自行初始化环境的高级任务，因此先回到专用终端核对 `cl`，再保存并退出全部 VS Code 窗口、重新执行 `code .`，最后在新终端检查并运行同一个文件。
+
+若能找到 `cl`，编译却说找不到 `stdio.h`、`iostream` 或某个库，还要区分完整环境设置与组件缺失：在专用终端编译同一文件。如果那里成功而 VS Code 失败，优先检查环境继承；两边都失败，再核对 MSVC、SDK 组件和完整错误，不把同一现象直接归结为唯一原因。
+
+## 让程序停在输出之前
+
+能输出后，我们再确认调试入口可用。在 `hello.cpp` 的 `std::cout` 行左侧、行号旁单击，放置一个红色断点。断点用于要求调试器在这个位置暂停。
+
+点击三角形旁的下拉箭头，选择“调试 C/C++ 文件（Debug C/C++ File）”；若再次询问编译器，仍选 `cl.exe`。预期程序暂停在输出行附近，编辑区出现当前执行位置标记，左侧“运行和调试”显示变量与调用堆栈。
 
 ![程序停在断点时的 VS Code 调试界面](./images/02_official_vscode_cpp_breakpoint.png)
 
-官方图中的示例源码和界面语言可能与本篇不同，判断重点是黄色暂停行、左侧变量区域和调用堆栈已经出现。
+这张原有官方图使用另一份示例和 GDB 调试，这里只借用共通界面：左侧变量、黄色暂停行和调用堆栈。它不是本篇 Windows MSVC 的实测结果，也不要求安装 GDB。本例没有自行定义的局部变量，变量区不一定有图里的 `word`，能停在指定输出行才是当前检查重点。
 
-## 第 8 步：确认这套工具支持 CMake 多文件工程
+点击上方调试工具栏的“继续（Continue）”三角形，应输出问候语并结束。若断点未命中，先核对当前文件、编译是否成功、生成的调试信息与实际运行程序是否对应，不只凭已经出现红点认定调试通过。
 
-可以。CMake 不绑定 GCC；它能生成 Ninja、MSBuild 或 Visual Studio 工程规则，再让这些构建工具调用 MSVC 的 `cl.exe`。Visual Studio 的 C++ 工作负载已经提供这条链需要的工具。
+## 以后文件变多，这套工具还能用吗
 
-进入 [CMake 基础](../C_C++/03_CMake基础.md) 后，VS Code 中的操作主线是：
+可以。单文件任务只需要告诉编译器当前文件；多个源码和依赖需要一起安排时，CMake 会读取 `CMakeLists.txt`，生成构建规则，再由 Ninja 或 MSBuild 执行。**CMake 不绑定 GCC，也可以调用 MSVC。**
 
-1. 用“文件 → 打开文件夹”打开根目录直接包含 `CMakeLists.txt` 的工程。
-2. 打开左侧 CMake Tools 项目状态，选择名称含 `Visual Studio`、`MSVC` 和 `amd64` 的 Kit。
-3. 依次点击 Configure → Build，在 `Launch` 节点选择要运行的 target，再点击 Launch。
+![VS Code 运行 C/C++ 的两条路线](./images/07_vscode_cpp_two_run_paths.svg)
 
-终端中的等价主线是：
+图的左侧是今天的单文件入口，右侧是后续 CMake 工程入口。扩展找不到 `CMakeLists.txt` 时，先判断自己是不是只在做今天的单文件练习；这里不需要补一个空文件来消除提示。
 
-```powershell
+进入 [CMake 基础](../C_C++/03_CMake基础.md) 后，再用“文件 → 打开文件夹”打开根目录包含 `CMakeLists.txt` 的工程，在 CMake Tools 项目状态中选择对应 Visual Studio / MSVC 的 amd64 Kit，依次 Configure、Build，并在 Launch 节点选择可执行 target 后启动。Kit 是工程选择的工具链配置，target 是工程规则中定义的构建目标。
+
+以后在相应的 x64 开发者终端、工程根目录里，使用 Ninja 的命令路线是：
+
+```bat
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
 ```
 
-这两条命令在 Developer Command Prompt 环境中会让 Ninja 调用 MSVC。此处只确认工具链兼容，不要求现在编写多文件工程。
+这里只给后续入口，不在当前没有 `CMakeLists.txt` 的练习目录执行。若工程 Configure 后没有可执行目标，要回查规则是否用 `add_executable()` 定义了它，具体写法留给工程课。
 
-## 常见问题
+## 小练习：源码改了，程序也改了吗
 
-| 现象 | 直接检查 | 正确状态 |
-| --- | --- | --- |
-| 普通 PowerShell 提示找不到 `cl` | 是否从 Developer Command Prompt 启动 VS Code | 在开发者终端执行 `code .` 后，VS Code 终端能运行 `cl` |
-| `cl` 存在但提示找不到 `iostream`、`stdio.h` 或库 | VS Code 是否只配置了 `cl.exe` 路径，却没有继承 `INCLUDE`、`LIB` | 重新从 Developer Command Prompt 打开 VS Code |
-| 编辑器右上角没有运行三角形 | C/C++ 扩展、当前 Profile、文件后缀和语言模式 | C/C++ 扩展已启用，当前文件为已保存的 `.c` 或 `.cpp` |
-| 编译器列表中没有 `cl.exe` | VS Code 终端执行 `cl` | 能显示 MSVC 版本，再重新加载窗口 |
-| CMake 或 Ninja 找不到 | Visual Studio Installer 的单个组件 | 已安装 `C++ CMake tools for Windows` |
-| CMake Tools 提示找不到 `CMakeLists.txt` | 当前是否只是单文件练习 | 单文件路线不使用 CMake Tools |
-| CMake Configure 后没有可执行 target | `CMakeLists.txt` 是否包含 `add_executable()` | 源码已写入某个 target 的规则中 |
+保留已经跑通的两个文件。第一题可以在 Windows 本机操作；没有相应环境时，也可按给定步骤推演。后两题只判断记录，不要求重装或制造故障。
 
-## 最终验收
+1. 在 `hello.c` 中，把输出文字改成 `My first C program` 并保存，先只运行原来的 `hello_c.exe`，再用本篇的 C 命令重新编译、运行。两次应分别看到什么？随后在 `hello.cpp` 的原输出行下面，增加 `std::cout << "Build updated" << std::endl;`，保存后用本篇的 C++ 命令重新编译、运行，应该看到几行？
+2. 给定记录：Developer Command Prompt 中 `cl` 能显示版本、编译原示例成功；从桌面图标打开的 VS Code 中 `cl` 无法识别。现有证据能否说明必须重装 MSVC？先改变哪一个条件，再看什么结果？
+3. 只有 `hello.cpp` 的文件夹被 CMake Tools 提示“找不到 CMakeLists.txt”。为了运行今天的程序，是否需要先创建这个文件？应使用哪个入口？
 
-在 Developer Command Prompt 中进入练习目录并打开 VS Code：
+### 参考结果与判断依据
 
-```bat
-cd /d "%USERPROFILE%\Code\cpp_hello"
-code .
-```
+1. 第一次仍是 `Hello, C on Windows`，因为运行的是上次生成的程序；重新编译成功后才输出 `My first C program`。C++ 重新编译后应有两行，先 `Hello, C++ on Windows`，再 `Build updated`。运行按钮有自己的生成文件和任务参数，不能拿另一个旧 `.exe` 判断它。练习后恢复 C 的原文字、删去新增 C++ 输出行，保存并重新编译，再用按钮重建，回到正文起点。
+2. 不能。专用终端已经能完成同一源码的编译。先保存退出全部 VS Code 窗口，从开发者终端进入目录并执行 `code .`，新建终端核对 `cl` 与实际路径，再编译同一文件，检查环境是否传递。
+3. 不需要。当前是单文件练习，使用 C/C++ 扩展的“运行 C/C++ 文件”，或本篇的 `cl` 编译命令。CMake 工程入口留到后续有工程规则的课程。
 
-在 VS Code 终端完成：
+## 本篇做到哪一步就可以继续
 
-```powershell
-cl
-cmake --version
-ninja --version
-
-cl /nologo /W4 /utf-8 /std:c17 .\hello.c /Fe:.\hello_c.exe
-.\hello_c.exe
-
-cl /nologo /EHsc /W4 /utf-8 /std:c++17 /Zi .\hello.cpp /Fe:.\hello_cpp.exe
-.\hello_cpp.exe
-```
-
-MSVC、CMake 和 Ninja 检查成功，C 与 C++ 两个单文件都能编译运行，VS Code 能用 `cl.exe` 运行并停在断点，表示 Windows C/C++ 环境完成。这里没有 `CMakeLists.txt`，因此不需要执行 CMake 构建。
-
-## 常见误区
-
-误区：VS Code 在调用完整的 Visual Studio 界面编译代码。
-
-判断：VS Code 调用的是 Visual Studio 安装的 MSVC、Windows SDK、调试器和构建工具，不需要启动 Visual Studio IDE。
-
-误区：把 `cl.exe` 的目录加入 PATH 就完成了 MSVC 配置。
-
-判断：MSVC 还需要标准头文件和库对应的 `INCLUDE`、`LIB` 等变量；使用 Developer Command Prompt 初始化最可靠。
-
-误区：CMake 只能配合 GCC/G++。
-
-判断：CMake 可以配合 MSVC、GCC 或 Clang。Windows 使用 MSVC，Linux 后续使用 GCC/G++，同一份 `CMakeLists.txt` 可以按平台生成不同构建规则。
+专用终端与 VS Code 都能找到同一套 MSVC，C 和 C++ 两个文件都能编译并输出预期文字，按钮任务能运行当前文件，调试能在输出行暂停并继续；再确认 CMake 与 Ninja 能显示版本，就可以进入语言课。此时不要求建立 CMake 工程。
 
 ## 扩展资料
 
-| 资料 | 获取位置 | 查询日期 | 用途 |
-| --- | --- | --- | --- |
-| Visual Studio 官方下载页 | https://visualstudio.microsoft.com/downloads/ | 2026-07-17 | 下载当前稳定版 Visual Studio Community |
-| Visual Studio 官方 C++ 安装教程 | https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-170 | 2026-07-18 | 工作负载步骤图来源；核对“使用 C++ 的桌面开发”的安装入口 |
-| Visual Studio Community 工作负载与组件 | https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community?view=visualstudio | 2026-07-28 | 核对“使用 C++ 的桌面开发”、MSVC、Windows SDK、MSBuild 和 CMake 组件 |
-| VS Code 官方 MSVC 教程 | https://code.visualstudio.com/docs/cpp/config-msvc | 2026-07-28 | 核对 C/C++ 扩展、Developer Command Prompt、`cl.exe` 单文件运行与调试 |
-| VS Code 官方教程源文件与原图 | https://github.com/microsoft/vscode-docs/blob/main/docs/cpp/config-msvc.md | 2026-07-17 | 获取运行按钮、`cl.exe` 选择和断点调试的官方原图 |
-| CMake Tools 官方仓库 | https://github.com/microsoft/vscode-cmake-tools | 2026-07-17 | 核对 CMake Tools 可以使用 Visual Studio 随附的 CMake |
-| CMake 官方生成器文档 | https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html | 2026-07-17 | 核对 Ninja、Makefiles 和 Visual Studio 等生成器 |
+| 资料 | 获取位置与核对范围 |
+| --- | --- |
+| Visual Studio 官方下载 | https://visualstudio.microsoft.com/downloads/，原查询 2026-07-17；下载时按官网当前稳定版选择 |
+| 微软 C++ 安装说明 | [网页](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation?view=msvc-170)；[本次核对的固定源文](https://github.com/MicrosoftDocs/cpp-docs/blob/f2355df9f7136d8a2097193fc507882a7caeb5f5/docs/build/vscpp-step-0-installation.md)，2026-10-02 |
+| Community 工作负载与组件 | [网页](https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community?view=visualstudio)；[2026 组件清单](https://github.com/MicrosoftDocs/visualstudio-docs/blob/653cd6e4ffe7e1ff69ba2c4eade3c29ed49a4336/docs/install/includes/vs-2026/workload-component-id-vs-community.md)，2026-10-02 |
+| Visual Studio 安装位置及真实配图 | Microsoft；[来源页](https://github.com/MicrosoftDocs/visualstudio-docs/blob/653cd6e4ffe7e1ff69ba2c4eade3c29ed49a4336/docs/install/change-installation-locations.md)；[原图](https://github.com/MicrosoftDocs/visualstudio-docs/blob/653cd6e4ffe7e1ff69ba2c4eade3c29ed49a4336/docs/install/media/visualstudio/vs-installer-installation-locations-tab.png)，2026-10-02 获取，未改动；文档 [CC BY 4.0 许可](https://github.com/MicrosoftDocs/visualstudio-docs/blob/653cd6e4ffe7e1ff69ba2c4eade3c29ed49a4336/LICENSE) |
+| MSVC 命令行与字符集 | [开发者终端源文](https://github.com/MicrosoftDocs/cpp-docs/blob/f2355df9f7136d8a2097193fc507882a7caeb5f5/docs/build/building-on-the-command-line.md)、[/utf-8 源文](https://github.com/MicrosoftDocs/cpp-docs/blob/f2355df9f7136d8a2097193fc507882a7caeb5f5/docs/build/reference/utf-8-set-source-and-executable-character-sets-to-utf-8.md)，2026-10-02 |
+| VS Code 官方 MSVC 教程与配图 | [网页](https://code.visualstudio.com/docs/cpp/config-msvc)；保留 [原源文入口](https://github.com/microsoft/vscode-docs/blob/main/docs/cpp/config-msvc.md)，本次核对固定提交 `c642b585b02a55cbc28508a56c927d34262fded6`；新增原图 [开始菜单入口](https://github.com/microsoft/vscode-docs/blob/c642b585b02a55cbc28508a56c927d34262fded6/docs/cpp/images/msvc/developer-cmd-prompt-menu.png)、[开发者环境错误](https://github.com/microsoft/vscode-docs/blob/c642b585b02a55cbc28508a56c927d34262fded6/docs/cpp/images/playbutton/dev-command-prompt-error.png)，2026-10-02 获取，未改动，署名 Microsoft，文档 [CC BY 3.0 US 许可](https://github.com/microsoft/vscode-docs/blob/c642b585b02a55cbc28508a56c927d34262fded6/LICENSE.md) |
+| VS Code 多实例环境继承 | [官方源文](https://github.com/microsoft/vscode-docs/blob/c642b585b02a55cbc28508a56c927d34262fded6/docs/terminal/advanced.md)，2026-10-02；核对关闭旧窗口的原因 |
+| 后续 CMake 资料 | [CMake Tools 官方仓库](https://github.com/microsoft/vscode-cmake-tools)、[CMake 生成器文档](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html)，原查询 2026-07-17；用于后续工程课 |
 
 ## 下一篇
 
-继续读 [C 和 C++ 零基础学习路线](../C_C++/01_C和C++零基础学习路线.md)。12 节语法小课直接使用 `cl.exe` 编译单文件；理解源码、头文件和目标文件后，再进入 CMake 多文件工程。
+继续读 [C 和 C++ 零基础学习路线](../C_C++/01_C和C++零基础学习路线.md)，从第一份程序里的数据开始学。12 节语法小课直接用 `cl.exe` 编译单文件；理解源码、头文件和目标文件之后，再进入工程文件与 CMake。
