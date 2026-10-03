@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">工作文件、暂存、本地历史与 GitHub 远端的关系</title>
+  <desc id="desc">本地 Git 管理工作文件、暂存内容和提交历史，推送把提交送到 GitHub，拉取从远端取回并整合变化。保存不等于提交，提交不等于推送。</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#37546b" stroke-width="1.5"/></marker></defs>
+  <rect width="1200" height="460" fill="#fff"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#21394c">
+    <text x="36" y="44" font-size="26" font-weight="bold">从当前文件，到本地版本，再到 GitHub</text>
+    <rect x="25" y="75" width="802" height="260" rx="16" fill="#f2f7fa" stroke="#b4c9d7"/>
+    <text x="45" y="111" font-size="21">你的电脑：Git 管理本地版本</text>
+    <rect x="47" y="155" width="200" height="113" rx="10" fill="#fff" stroke="#84aabf" stroke-width="2"/>
+    <text x="147" y="190" text-anchor="middle" font-size="22" font-weight="bold">工作文件</text>
+    <text x="147" y="220" text-anchor="middle" font-size="17">README.md、notes.txt</text>
+    <text x="147" y="247" text-anchor="middle" font-size="17">保存后写入当前内容</text>
+    <rect x="326" y="155" width="198" height="113" rx="10" fill="#fff" stroke="#84aabf" stroke-width="2"/>
+    <text x="425" y="191" text-anchor="middle" font-size="22" font-weight="bold">暂存内容</text>
+    <text x="425" y="221" text-anchor="middle" font-size="17">选入下一次提交</text>
+    <text x="425" y="247" text-anchor="middle" font-size="17">的那份内容</text>
+    <rect x="603" y="155" width="200" height="113" rx="10" fill="#fff" stroke="#84aabf" stroke-width="2"/>
+    <text x="703" y="191" text-anchor="middle" font-size="22" font-weight="bold">本地提交历史</text>
+    <text x="703" y="221" text-anchor="middle" font-size="17">记录内容与说明</text>
+    <text x="703" y="247" text-anchor="middle" font-size="17">本地提交无需联网</text>
+    <rect x="956" y="155" width="217" height="113" rx="10" fill="#fff5e8" stroke="#d5ad72" stroke-width="2"/>
+    <text x="1064" y="191" text-anchor="middle" font-size="22" font-weight="bold">GitHub 仓库</text>
+    <text x="1064" y="221" text-anchor="middle" font-size="17">远端保存提交</text>
+    <text x="1064" y="247" text-anchor="middle" font-size="17">提供网页与协作入口</text>
+    <g stroke="#37546b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M247 213 H315"/><path d="M524 213 H592"/>
+      <path d="M804 190 H945"/><path d="M955 249 H814"/>
+    </g>
+    <text x="286" y="191" text-anchor="middle" font-size="17">暂存</text>
+    <text x="563" y="191" text-anchor="middle" font-size="17">提交</text>
+    <text x="878" y="168" text-anchor="middle" font-size="17">推送 Push</text>
+    <text x="879" y="281" text-anchor="middle" font-size="17">拉取 Pull</text>
+    <text x="47" y="309" font-size="17">暂存后再次编辑的内容，需要重新选择，才会进入下一次提交。</text>
+    <text x="38" y="378" font-size="20">拉取：取回远端变化并整合到当前分支，可能更新当前工作文件。</text>
+    <text x="38" y="417" font-size="18" fill="#567080">保存 ≠ 提交　　提交 ≠ 推送　　示意图解释关系，具体按钮以操作课截图为准。</text>
+  </g>
+</svg>

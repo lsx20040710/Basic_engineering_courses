@@ -2,6 +2,6 @@
 
 专题把基础知识放回有明确设备、软件版本和任务条件的系统，适合已有相应前置的专业读者与爱好者。
 
-当前可读：[BlueROV](./BlueROV/README.md)，包含传统 Companion、Pixhawk/ArduSub 与 QGroundControl 通信、视频和分层排障。进入前先读 [网络基础](../通用基础/网络配置/入门篇/README.md)，具体条件以各篇为准。
+当前可读：[BlueROV](./BlueROV/README.md)，包含传统 Companion、Pixhawk/ArduSub 与 QGroundControl 通信、视频和分层排障。进入前先读 [网络基础](../通用基础/网络基础/入门篇/README.md)，具体条件以各篇为准。
 
 其他平台及水下智能方向的建模、控制、感知内容列在 [建设计划](../项目维护/建设计划.md)；当前没有对应完整课程。

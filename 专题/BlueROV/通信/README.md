@@ -1,6 +1,6 @@
 # 传统 BlueROV 通信专题
 
-本专题限定传统 Companion、Pixhawk / ArduSub 与 QGroundControl 的课程条件，各篇保留原版本和平台边界。进入前先完成 [网络入门](../../../通用基础/网络配置/入门篇/README.md)。
+本专题限定传统 Companion、Pixhawk / ArduSub 与 QGroundControl 的课程条件，各篇保留原版本和平台边界。进入前先完成 [网络入门](../../../通用基础/网络基础/入门篇/README.md)。
 
 | 分支 | 内容与终点 |
 | --- | --- |
