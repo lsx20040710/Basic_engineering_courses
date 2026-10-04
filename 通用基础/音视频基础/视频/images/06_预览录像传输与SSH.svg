@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660" role="img" aria-labelledby="title desc">
+  <title id="title">采集后的预览、录像、传输及SSH管理</title>
+  <desc id="desc">相机通过USB接树莓派，采集数据后可本地预览、保存文件或提供网络视频给Windows观看。Windows通过另一条SSH命令通道管理树莓派上的程序。图不指定协议、编码或软件。</desc>
+  <defs><marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#315d7c"/></marker><marker id="orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#966027"/></marker></defs>
+  <rect width="1240" height="660" fill="#fff"/>
+  <g font-family="sans-serif" fill="#17384c">
+    <text x="32" y="42" font-size="27" font-weight="bold">取得数据以后，显示、保存和跨设备交付分开判断</text>
+    <text x="32" y="75" font-size="18" fill="#5b6872">关系示意，不是软件截图；分支可按需求启用，也可由多个程序配合。</text>
+    <rect x="224" y="108" width="630" height="452" rx="14" fill="#f2f7fa" stroke="#6d8ca3" stroke-width="2"/>
+    <text x="246" y="141" font-size="23" font-weight="bold">树莓派：相机直接接入的主机</text>
+    <rect x="964" y="108" width="244" height="452" rx="14" fill="#f2f7fa" stroke="#6d8ca3" stroke-width="2"/>
+    <text x="984" y="141" font-size="23" font-weight="bold">Windows</text>
+    <rect x="985" y="177" width="201" height="98" rx="9" fill="#fff6e9" stroke="#bb8b50"/>
+    <text x="1001" y="210" font-size="20">SSH 远程终端</text>
+    <text x="1001" y="243" font-size="18">发送管理命令</text>
+    <path d="M985 225 H757" fill="none" stroke="#966027" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#orange)"/>
+    <rect x="557" y="177" width="191" height="98" rx="9" fill="#fff6e9" stroke="#bb8b50"/>
+    <text x="577" y="210" font-size="20">远端执行命令</text>
+    <text x="576" y="243" font-size="18">启动 / 管理程序</text>
+    <text x="865" y="207" font-size="17" fill="#815c28">管理通道</text>
+    <rect x="32" y="329" width="153" height="106" rx="10" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="49" y="371" font-size="22">USB 相机</text>
+    <text x="51" y="406" font-size="18">输出数据</text>
+    <path d="M185 382 H251" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#blue)"/>
+    <text x="190" y="365" font-size="16">USB</text>
+    <rect x="265" y="329" width="195" height="106" rx="10" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="306" y="371" font-size="22">采集程序</text>
+    <text x="288" y="406" font-size="18">持续取得新数据</text>
+    <path d="M460 382 H499 V299 H543" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#blue)"/>
+    <path d="M460 382 H543" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#blue)"/>
+    <path d="M460 382 H499 V479 H543" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#blue)"/>
+    <rect x="557" y="281" width="270" height="48" rx="8" fill="#fff" stroke="#6d8ca3"/>
+    <text x="578" y="312" font-size="20">可选：本机预览 / 显示</text>
+    <rect x="557" y="352" width="270" height="65" rx="8" fill="#fff" stroke="#6d8ca3"/>
+    <text x="578" y="379" font-size="20">可选：录像 → 文件</text>
+    <text x="578" y="404" font-size="17">保存后单独验证回放</text>
+    <rect x="557" y="448" width="270" height="67" rx="8" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="578" y="476" font-size="20">提供网络视频</text>
+    <text x="578" y="502" font-size="17">发送或响应观看请求</text>
+    <path d="M827 481 H971" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#blue)"/>
+    <text x="868" y="461" font-size="17">视频数据</text>
+    <rect x="985" y="425" width="201" height="109" rx="9" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="1001" y="459" font-size="20">VLC 接收</text>
+    <text x="1001" y="490" font-size="19">按需解码</text>
+    <text x="1001" y="519" font-size="19">→ 显示新画面</text>
+    <text x="32" y="600" font-size="20">蓝色实线追踪视频数据；棕色虚线只表示本例的远程管理。</text>
+    <text x="32" y="633" font-size="18" fill="#5b6872">SSH 可另行配置转发；图中没有假定视频经 SSH 隧道，也没有指定网络协议。</text>
+  </g>
+</svg>

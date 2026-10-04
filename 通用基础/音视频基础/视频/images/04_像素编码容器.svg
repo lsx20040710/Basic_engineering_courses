@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">同一份 H.264 编码数据写入不同容器</title>
+  <desc id="desc">本例输入为一连串 NV12 像素画面，经 H.264 编码得到压缩视频数据。相同的编码数据可以分别写入 MP4 或 Matroska 文件，换容器不必重新编码。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#42566a"/></marker>
+    <style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#243648}.label{font-size:25px;font-weight:600}.detail{font-size:21px}.note{font-size:20px}.arrow{fill:none;stroke:#42566a;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1120" height="420" fill="#ffffff"/>
+  <text x="40" y="42" class="label">概念示意：变化的是文件容器，编码数据可以相同</text>
+  <rect x="35" y="145" width="240" height="150" rx="14" fill="#e9f4fc" stroke="#417da4" stroke-width="2"/>
+  <text x="155" y="184" text-anchor="middle" class="label">一连串像素画面</text>
+  <text x="155" y="226" text-anchor="middle" class="detail">本例输入：NV12</text>
+  <text x="155" y="264" text-anchor="middle" class="detail">未压缩像素存储</text>
+  <path class="arrow" d="M275 220 H410"/>
+  <text x="342" y="192" text-anchor="middle" class="detail">H.264 编码</text>
+  <rect x="415" y="145" width="255" height="150" rx="14" fill="#eaf5ea" stroke="#508b57" stroke-width="2"/>
+  <text x="542" y="184" text-anchor="middle" class="label">H.264 视频数据</text>
+  <text x="542" y="226" text-anchor="middle" class="detail">压缩后的画面数据</text>
+  <text x="542" y="264" text-anchor="middle" class="detail">两条分支保留同一份</text>
+  <path class="arrow" d="M670 220 H730 V145 H800"/>
+  <path class="arrow" d="M730 220 V305 H800"/>
+  <rect x="805" y="87" width="280" height="120" rx="14" fill="#fff2df" stroke="#b88941" stroke-width="2"/>
+  <text x="945" y="123" text-anchor="middle" class="label">MP4 容器</text>
+  <text x="945" y="161" text-anchor="middle" class="detail">视频：H.264</text>
+  <text x="945" y="191" text-anchor="middle" class="note">文件名：clip.mp4</text>
+  <rect x="805" y="245" width="280" height="120" rx="14" fill="#fff2df" stroke="#b88941" stroke-width="2"/>
+  <text x="945" y="281" text-anchor="middle" class="label">Matroska 容器</text>
+  <text x="945" y="319" text-anchor="middle" class="detail">视频：H.264</text>
+  <text x="945" y="349" text-anchor="middle" class="note">文件名：clip.mkv</text>
+  <text x="35" y="393" class="note">本图只解释像素、编码与容器的分工；不表示某台摄像头的实际接口或软件流程。</text>
+</svg>

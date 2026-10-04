@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="740" viewBox="0 0 1120 740" role="img" aria-labelledby="title desc">
+  <title id="title">摄像头读取位置与输入入口</title>
+  <desc id="desc">三个关系示意。USB接Windows时由Windows本地采集显示。USB接树莓派时由树莓派读取本地设备，再提供网络视频给Windows。网络相机自身提供视频服务，Windows通过网络入口接收。</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#315d7c"/></marker></defs>
+  <rect width="1120" height="740" fill="#fff"/>
+  <g font-family="sans-serif" fill="#17384c">
+    <text x="36" y="43" font-size="27" font-weight="bold">先找 USB 接到谁，再找软件在哪读取</text>
+    <text x="36" y="77" font-size="18" fill="#5b6872">关系示意，不是实物接线图或软件截图；格式、协议和实际地址未指定。</text>
+    <text x="36" y="117" font-size="21" font-weight="bold">① USB 接 Windows，本机观看</text>
+    <rect x="36" y="141" width="200" height="110" rx="12" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="69" y="186" font-size="23">USB 摄像头</text>
+    <text x="75" y="222" font-size="18">提供视频数据</text>
+    <path d="M236 196 H331" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="265" y="183" font-size="18">USB</text>
+    <rect x="345" y="139" width="739" height="114" rx="12" fill="#f2f7fa" stroke="#6d8ca3" stroke-width="2"/>
+    <text x="365" y="171" font-size="22" font-weight="bold">Windows 主机</text>
+    <text x="374" y="214" font-size="22">本机视频设备 → 采集程序 → 本机显示窗口</text>
+    <text x="36" y="306" font-size="21" font-weight="bold">② USB 接树莓派，Windows 远端观看</text>
+    <rect x="36" y="334" width="200" height="133" rx="12" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="69" y="390" font-size="23">USB 摄像头</text>
+    <text x="75" y="427" font-size="18">提供视频数据</text>
+    <path d="M236 401 H331" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="265" y="387" font-size="18">USB</text>
+    <rect x="345" y="331" width="333" height="139" rx="12" fill="#f2f7fa" stroke="#6d8ca3" stroke-width="2"/>
+    <text x="366" y="363" font-size="22" font-weight="bold">树莓派：原生 Linux</text>
+    <text x="366" y="400" font-size="19">本地设备 → 采集程序</text>
+    <text x="366" y="433" font-size="19">→ 提供网络视频</text>
+    <path d="M678 401 H788" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="696" y="383" font-size="18">网络</text>
+    <rect x="801" y="331" width="283" height="139" rx="12" fill="#f2f7fa" stroke="#6d8ca3" stroke-width="2"/>
+    <text x="822" y="363" font-size="22" font-weight="bold">Windows 主机</text>
+    <text x="822" y="400" font-size="19">接收程序用网络输入</text>
+    <text x="822" y="433" font-size="19">→ 显示窗口</text>
+    <text x="345" y="499" font-size="18" fill="#815c28">/dev/video… 属于树莓派本机，不能原样当作 Windows 网络输入。</text>
+    <text x="36" y="548" font-size="21" font-weight="bold">③ 网络相机，本身提供视频服务</text>
+    <rect x="36" y="575" width="362" height="118" rx="12" fill="#eaf2f7" stroke="#6d8ca3"/>
+    <text x="58" y="611" font-size="22" font-weight="bold">网络摄像头</text>
+    <text x="58" y="652" font-size="20">采集与视频服务在相机内</text>
+    <path d="M398 635 H650" fill="none" stroke="#315d7c" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="446" y="615" font-size="19">按服务配置访问</text>
+    <rect x="663" y="575" width="421" height="118" rx="12" fill="#f2f7fa" stroke="#6d8ca3" stroke-width="2"/>
+    <text x="684" y="611" font-size="22" font-weight="bold">Windows 主机</text>
+    <text x="684" y="652" font-size="20">网络输入 → 接收与显示</text>
+  </g>
+</svg>

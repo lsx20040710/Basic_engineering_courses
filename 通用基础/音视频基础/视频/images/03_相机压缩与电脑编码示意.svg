@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+  <title id="title">相机内部压缩与电脑编码的两条路径示意</title>
+  <desc id="desc">路径 A 的相机先编码，再以给定的 8 Mbit/s 输出；路径 B 的相机先以 YUYV 输出给电脑，给定条件下约 995.328 Mbit/s，电脑编码后才约 8 Mbit/s。两条路径显示前都要解码。数字是教学条件，不是相机实测。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#45647c"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Noto Serif CJK SC", sans-serif; fill: #183047; }
+    .heading { font-size: 27px; font-weight: 700; }
+    .label { font-size: 23px; font-weight: 600; }
+    .body { font-size: 21px; }
+    .note { font-size: 19px; fill: #43576b; }
+    .box { fill: #eef4fa; stroke: #55758e; stroke-width: 1.7; rx: 12; }
+    .encoder { fill: #dff0e6; stroke: #537962; stroke-width: 1.7; rx: 12; }
+    .arrow { fill: none; stroke: #45647c; stroke-width: 2.5; marker-end: url(#arrow); }
+    .scope { fill: #fff; stroke: #8ea2b4; stroke-width: 1.4; stroke-dasharray: 8 5; rx: 15; }
+  </style>
+  <rect width="1120" height="620" fill="#fff"/>
+  <text x="32" y="43" class="heading">同样给出压缩视频，压缩发生的位置可以不同</text>
+  <text x="32" y="78" class="note">教学示意：1920 × 1080、30 帧/秒；未压缩为 8 位 YUYV；压缩后给定 8 Mbit/s。</text>
+  <text x="32" y="127" class="label">A　相机内部先编码</text>
+  <rect x="32" y="146" width="434" height="190" class="scope"/>
+  <text x="54" y="179" class="note">相机内</text>
+  <rect x="54" y="202" width="151" height="86" class="box"/>
+  <text x="74" y="239" class="body">生成像素</text>
+  <text x="74" y="268" class="note">画面数据</text>
+  <path d="M205,245 H262" class="arrow"/>
+  <rect x="275" y="202" width="169" height="86" class="encoder"/>
+  <text x="299" y="239" class="body">相机编码器</text>
+  <text x="308" y="268" class="note">压缩画面</text>
+  <path d="M445,245 H663" class="arrow"/>
+  <text x="480" y="209" class="body">相机交出的数据</text>
+  <text x="501" y="282" class="label">8 Mbit/s</text>
+  <rect x="675" y="202" width="178" height="86" class="box"/>
+  <text x="710" y="239" class="body">接收程序</text>
+  <text x="700" y="268" class="note">解码成像素</text>
+  <path d="M854,245 H925" class="arrow"/>
+  <rect x="938" y="202" width="145" height="86" class="box"/>
+  <text x="984" y="252" class="body">显示</text>
+  <text x="32" y="379" class="label">B　相机先输出像素，电脑再编码</text>
+  <rect x="32" y="412" width="173" height="86" class="box"/>
+  <text x="70" y="449" class="body">相机输出</text>
+  <text x="52" y="478" class="note">未压缩 YUYV</text>
+  <path d="M206,455 H462" class="arrow"/>
+  <text x="247" y="418" class="body">进入电脑前</text>
+  <text x="234" y="492" class="label">995.328 Mbit/s</text>
+  <rect x="475" y="412" width="178" height="86" class="encoder"/>
+  <text x="499" y="449" class="body">电脑编码器</text>
+  <text x="513" y="478" class="note">压缩画面</text>
+  <path d="M654,455 H796" class="arrow"/>
+  <text x="665" y="418" class="note">编码后</text>
+  <text x="671" y="492" class="label">8 Mbit/s</text>
+  <rect x="809" y="412" width="274" height="86" class="box"/>
+  <text x="850" y="449" class="body">后续接收程序</text>
+  <text x="850" y="478" class="note">解码成像素，再显示</text>
+  <text x="32" y="551" class="note">A：相机到接收端已经是压缩数据；接收端预览仍需解码。</text>
+  <text x="32" y="585" class="note">B：后续压缩不会减少进入电脑前的数据量；电脑还承担编码工作。数字不含额外开销。</text>
+</svg>

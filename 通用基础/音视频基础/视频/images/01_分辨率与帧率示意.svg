@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<title>分辨率描述一张画面的像素位置，帧率描述时间中的画面数量</title>
+<rect width="1120" height="760" fill="#f8fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#172554">
+<text x="38" y="48" font-size="28" font-weight="bold" fill="#172554">先分清：一张画面有多少像素，一段时间有多少帧</text>
+<text x="38" y="91" font-size="22" font-weight="bold" fill="#172554">分辨率：比较同一帧内的位置数量</text>
+<rect x="48" y="112" width="450" height="190" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+<path d="M85.5 112V302" stroke="#93c5fd"/>
+<path d="M123.0 112V302" stroke="#93c5fd"/>
+<path d="M160.5 112V302" stroke="#93c5fd"/>
+<path d="M198.0 112V302" stroke="#93c5fd"/>
+<path d="M235.5 112V302" stroke="#93c5fd"/>
+<path d="M273.0 112V302" stroke="#93c5fd"/>
+<path d="M310.5 112V302" stroke="#93c5fd"/>
+<path d="M348.0 112V302" stroke="#93c5fd"/>
+<path d="M385.5 112V302" stroke="#93c5fd"/>
+<path d="M423.0 112V302" stroke="#93c5fd"/>
+<path d="M460.5 112V302" stroke="#93c5fd"/>
+<path d="M48 135.75H498" stroke="#93c5fd"/>
+<path d="M48 159.5H498" stroke="#93c5fd"/>
+<path d="M48 183.25H498" stroke="#93c5fd"/>
+<path d="M48 207.0H498" stroke="#93c5fd"/>
+<path d="M48 230.75H498" stroke="#93c5fd"/>
+<path d="M48 254.5H498" stroke="#93c5fd"/>
+<path d="M48 278.25H498" stroke="#93c5fd"/>
+<text x="48" y="334" font-size="24" font-weight="bold" fill="#172554">1920 × 1080</text>
+<text x="48" y="363" font-size="20" font-weight="normal" fill="#172554">2,073,600 个像素 / 帧</text>
+<rect x="592" y="112" width="450" height="190" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+<path d="M648.25 112V302" stroke="#93c5fd"/>
+<path d="M704.5 112V302" stroke="#93c5fd"/>
+<path d="M760.75 112V302" stroke="#93c5fd"/>
+<path d="M817.0 112V302" stroke="#93c5fd"/>
+<path d="M873.25 112V302" stroke="#93c5fd"/>
+<path d="M929.5 112V302" stroke="#93c5fd"/>
+<path d="M985.75 112V302" stroke="#93c5fd"/>
+<path d="M592 150.0H1042" stroke="#93c5fd"/>
+<path d="M592 188.0H1042" stroke="#93c5fd"/>
+<path d="M592 226.0H1042" stroke="#93c5fd"/>
+<path d="M592 264.0H1042" stroke="#93c5fd"/>
+<text x="592" y="334" font-size="24" font-weight="bold" fill="#172554">1280 × 720</text>
+<text x="592" y="363" font-size="20" font-weight="normal" fill="#172554">921,600 个像素 / 帧</text>
+<text x="38" y="403" font-size="18" font-weight="normal" fill="#475569">网格数量仅作概念示意；真实画面尺寸以标注值为准。</text>
+<text x="38" y="451" font-size="22" font-weight="bold" fill="#172554">帧率：在相同的 100 毫秒内，按固定节奏安排画面</text>
+<text x="40" y="521" font-size="22" font-weight="bold" fill="#172554">30 fps</text>
+
+
+
+
+
+
+
+
+
+<path d="M188 569H1040" stroke="#64748b" stroke-width="2"/>
+<text x="1000" y="558" font-size="17" font-weight="normal" fill="#475569">100 ms</text>
+<rect x="188" y="483" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/><text x="215" y="516" font-size="22">帧</text><text x="188" y="558" font-size="17" fill="#475569">0.0 ms</text><rect x="472" y="483" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/><text x="499" y="516" font-size="22">帧</text><text x="472" y="558" font-size="17" fill="#475569">33.3 ms</text><rect x="756" y="483" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/><text x="783" y="516" font-size="22">帧</text><text x="756" y="558" font-size="17" fill="#475569">66.7 ms</text><text x="40" y="639" font-size="22" font-weight="bold" fill="#172554">60 fps</text>
+<rect x="188" y="601" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="215" y="634" font-size="22" font-weight="normal" fill="#172554">帧</text>
+<text x="188" y="676" font-size="17" font-weight="normal" fill="#475569">0.0 ms</text>
+<rect x="330" y="601" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="357" y="634" font-size="22" font-weight="normal" fill="#172554">帧</text>
+<text x="330" y="676" font-size="17" font-weight="normal" fill="#475569">16.7 ms</text>
+<rect x="472" y="601" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="499" y="634" font-size="22" font-weight="normal" fill="#172554">帧</text>
+<text x="472" y="676" font-size="17" font-weight="normal" fill="#475569">33.3 ms</text>
+<rect x="614" y="601" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="641" y="634" font-size="22" font-weight="normal" fill="#172554">帧</text>
+<text x="614" y="676" font-size="17" font-weight="normal" fill="#475569">50.0 ms</text>
+<rect x="756" y="601" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="783" y="634" font-size="22" font-weight="normal" fill="#172554">帧</text>
+<text x="756" y="676" font-size="17" font-weight="normal" fill="#475569">66.7 ms</text>
+<rect x="898" y="601" width="92" height="48" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+<text x="925" y="634" font-size="22" font-weight="normal" fill="#172554">帧</text>
+<text x="898" y="676" font-size="17" font-weight="normal" fill="#475569">83.3 ms</text>
+<path d="M188 687H1040" stroke="#64748b" stroke-width="2"/>
+<text x="1000" y="676" font-size="17" font-weight="normal" fill="#475569">100 ms</text>
+<text x="38" y="738" font-size="18" font-weight="normal" fill="#475569">这里只说明帧的时间安排；不是摄像头实测，也不保证每帧含有新采集的内容。</text>
+</g></svg>

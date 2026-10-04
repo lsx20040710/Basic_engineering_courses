@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680" role="img" aria-labelledby="title desc">
+  <title id="title">8 位像素分量的计数与共享示意</title>
+  <desc id="desc">RGB24 的两个像素各有 R、G、B，共 6 字节；YUYV 的两个像素各有 Y，共享 Cb 和 Cr，共 4 字节；NV12 的 2×2 像素组有 4 份 Y 和共享的 Cb、Cr，共 6 字节。仅表示样本关系，不是相机截图。</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Noto Serif CJK SC", sans-serif; fill: #183047; }
+    .heading { font-size: 27px; font-weight: 700; }
+    .label { font-size: 23px; font-weight: 600; }
+    .body { font-size: 21px; }
+    .note { font-size: 19px; fill: #43576b; }
+    .cell { stroke: #60788d; stroke-width: 1.5; rx: 8; }
+    .red { fill: #f7d8d4; }
+    .green { fill: #d7efdc; }
+    .blue { fill: #d6e6fa; }
+    .y { fill: #fff0bb; }
+    .cb { fill: #dceaff; }
+    .cr { fill: #efdcfa; }
+  </style>
+  <rect width="1040" height="680" fill="#fff"/>
+  <text x="32" y="43" class="heading">同样的像素数量，可以保存不同数量的分量</text>
+  <text x="32" y="75" class="note">教学示意：每个小格是一份 8 位分量，占 1 byte；不表示实际颜色。</text>
+  <line x1="32" y1="95" x2="1008" y2="95" stroke="#d4dde7"/>
+  <text x="32" y="135" class="label">RGB24</text>
+  <text x="32" y="169" class="body">两个像素</text>
+  <rect x="214" y="111" width="74" height="63" class="cell red"/>
+  <rect x="290" y="111" width="74" height="63" class="cell green"/>
+  <rect x="366" y="111" width="74" height="63" class="cell blue"/>
+  <rect x="464" y="111" width="74" height="63" class="cell red"/>
+  <rect x="540" y="111" width="74" height="63" class="cell green"/>
+  <rect x="616" y="111" width="74" height="63" class="cell blue"/>
+  <text x="235" y="152" class="label">R0</text>
+  <text x="310" y="152" class="label">G0</text>
+  <text x="388" y="152" class="label">B0</text>
+  <text x="485" y="152" class="label">R1</text>
+  <text x="560" y="152" class="label">G1</text>
+  <text x="638" y="152" class="label">B1</text>
+  <text x="266" y="205" class="note">像素 0</text>
+  <text x="516" y="205" class="note">像素 1</text>
+  <text x="742" y="143" class="label">6 byte / 2 像素</text>
+  <text x="742" y="177" class="body">平均 3 byte / 像素</text>
+  <line x1="32" y1="231" x2="1008" y2="231" stroke="#d4dde7"/>
+  <text x="32" y="272" class="label">YUYV 4:2:2</text>
+  <text x="32" y="306" class="body">两个相邻像素</text>
+  <rect x="214" y="250" width="105" height="63" class="cell y"/>
+  <rect x="321" y="250" width="105" height="63" class="cell cb"/>
+  <rect x="428" y="250" width="105" height="63" class="cell y"/>
+  <rect x="535" y="250" width="105" height="63" class="cell cr"/>
+  <text x="250" y="291" class="label">Y0</text>
+  <text x="347" y="291" class="label">Cb0</text>
+  <text x="464" y="291" class="label">Y1</text>
+  <text x="561" y="291" class="label">Cr0</text>
+  <text x="214" y="351" class="note">每像素保留 Y；两个像素共享 Cb0、Cr0</text>
+  <text x="742" y="282" class="label">4 byte / 2 像素</text>
+  <text x="742" y="316" class="body">平均 2 byte / 像素</text>
+  <line x1="32" y1="377" x2="1008" y2="377" stroke="#d4dde7"/>
+  <text x="32" y="424" class="label">NV12 4:2:0</text>
+  <text x="32" y="458" class="body">2 × 2 像素组</text>
+  <text x="214" y="419" class="note">Y 部分的 4 份样本</text>
+  <rect x="214" y="437" width="80" height="59" class="cell y"/>
+  <rect x="296" y="437" width="80" height="59" class="cell y"/>
+  <rect x="214" y="498" width="80" height="59" class="cell y"/>
+  <rect x="296" y="498" width="80" height="59" class="cell y"/>
+  <text x="237" y="477" class="label">Y0</text>
+  <text x="319" y="477" class="label">Y1</text>
+  <text x="237" y="538" class="label">Y2</text>
+  <text x="319" y="538" class="label">Y3</text>
+  <text x="426" y="419" class="note">色度部分的一对样本</text>
+  <rect x="426" y="468" width="105" height="63" class="cell cb"/>
+  <rect x="533" y="468" width="105" height="63" class="cell cr"/>
+  <text x="452" y="509" class="label">Cb0</text>
+  <text x="559" y="509" class="label">Cr0</text>
+  <text x="742" y="477" class="label">6 byte / 4 像素</text>
+  <text x="742" y="511" class="body">平均 1.5 byte / 像素</text>
+  <text x="214" y="596" class="note">图中只摘出一组样本；实际 NV12 先存整幅 Y，再存交错的 Cb、Cr。</text>
+  <text x="32" y="649" class="note">条件：8 位分量、偶数宽高、紧密排列；不计行填充和接口开销。</text>
+</svg>
