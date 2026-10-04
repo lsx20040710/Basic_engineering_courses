@@ -2,7 +2,7 @@
 
 写了一份笔记或程序，想知道以前改过什么、找回某段内容，或者换一台电脑继续工作，可以从这里开始。Git 管理文件版本，GitHub 提供远端仓库与协作入口；本系列通过 VS Code 自带的源代码管理界面完成日常操作。
 
-目前已写入六篇 [入门课](./入门篇/README.md) 和第一篇 [进阶课](./进阶篇/README.md)，使用一个只有文本笔记的 `git-practice` 仓库贯穿练习。会创建文件夹、编辑和保存文件即可开始，不要求先学编程。默认 Windows 10 / Windows 11 的本地 VS Code；已有编辑器使用前置见 [VS Code 入门](../VSCode/入门篇/01_VSCode安装配置与常用插件.md)。
+目前已写入六篇 [入门课](./入门篇/README.md) 和五篇 [进阶课](./进阶篇/README.md)。本地与同仓库协作课沿用文本笔记仓库 `git-practice`，Fork / PR 和 Issue 课再用给定场景练习来源、目标与问题描述。会创建文件夹、编辑和保存文件即可开始，不要求先学编程。默认 Windows 10 / Windows 11 的本地 VS Code；已有编辑器使用前置见 [VS Code 入门](../VSCode/入门篇/01_VSCode安装配置与常用插件.md)。
 
 ## 按眼前任务选择入口
 
@@ -15,23 +15,27 @@
 | 把自己的本地仓库放到 GitHub | [05：发布与检查](./入门篇/05_把本地仓库发布到GitHub.md) |
 | 在另一份本地目录继续工作 | [06：克隆、拉取与推送](./入门篇/06_克隆拉取与推送.md) |
 | 保留原计划，另开一条修改路线 | [07：创建和切换分支](./进阶篇/07_创建和切换分支.md) |
+| 将修改接回主分支，处理同一处文字的冲突 | [08：合并分支与解决冲突](./进阶篇/08_合并分支与解决冲突.md) |
+| 发布工作分支，让另一份仓库继续修改 | [09：发布分支与同仓库协作](./进阶篇/09_发布分支与同仓库协作.md) |
+| 没有原仓库写权限时，提出可审阅的修改 | [10：通过 Fork 与 Pull Request 贡献修改](./进阶篇/10_通过Fork与PullRequest贡献修改.md) |
+| 先查已有记录，再写清问题和复现条件 | [11：用 Issue 描述问题与有效提问](./进阶篇/11_用Issue描述问题与有效提问.md) |
 
 前四篇可以只在电脑本地练习；第五、六篇需要 GitHub 账号和可用网络。入门终点是能独立检查本地提交和远端文件，分开使用 Pull 与 Push，说明两份本地目录怎样取得更新。
 
-进阶目前可以学习创建与切换本地分支，只要求已有本地提交，无需先完成 GitHub 操作。合并冲突、同仓库协作、Fork / PR 和 Issue 提问仍待建设，安排见 [建设计划](../../../项目维护/建设计划.md)。本系列使用内置 Git 功能，GitHub 网页配合完成平台操作；GitHub 的 PR 扩展不作为入门前置。
+进阶前两篇只需本地提交与分支练习，无需 GitHub；发布分支与协作再接上远端操作。Fork / PR 课说明从自己的副本向原项目提出修改，Issue 课说明怎样留下可调查的问题。各篇写明自己的前置，可以按任务选读。日常 Git 操作使用 VS Code 内置功能，平台操作配合 GitHub 网页完成；无需先安装 GitHub 的 PR 扩展。
 
 ## 视频参考
 
 [《给傻子的Git教程》](https://www.bilibili.com/video/BV1Hkr7YYEh8?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 配合本系列入门课阅读，相关链接也保留在每篇开头。
 
-下面保留用户指定的后续协作参考，按主题选择；它们不是完成本次入门练习的必需前置。
+下面保留用户指定的进阶参考，按主题选择；相应链接也放在各篇开头，不是完成入门练习的必需前置。
 
 [《给傻子实习生的Git教程》](https://www.bilibili.com/video/BV1G5RMB7E1o?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 配合分支与后续团队版本管理课程阅读。
 
-[《和傻子一起写代码》](https://www.bilibili.com/video/BV1udEuzrEa7?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 留作多人协作参考。
+[《和傻子一起写代码》](https://www.bilibili.com/video/BV1udEuzrEa7?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 配合发布分支与同仓库协作课阅读。
 
-[《傻子也能做开源》](https://www.bilibili.com/video/BV1oZAdeHEKx?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 留作开源贡献参考。
+[《傻子也能做开源》](https://www.bilibili.com/video/BV1oZAdeHEKx?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 配合 Fork 与 PR 贡献课阅读。
 
-[《傻子如何正确提问》](https://www.bilibili.com/video/BV1hodABTEeZ?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 留作 Issue 和问题描述参考。
+[《傻子如何正确提问》](https://www.bilibili.com/video/BV1hodABTEeZ?vd_source=1258722847d668ee38ba5fdfaaa3d11b) 配合 Issue 与问题描述课阅读。
 
 截图采用有出处的真实官方界面，图中的示例文件、语言和仓库名可能与练习不同。图旁会说明要找哪个入口，操作时仍以自己打开的仓库、文件和分支为准。
