@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="870" viewBox="0 0 1120 870" role="img" aria-labelledby="title desc">
+  <title id="title">固定进流侧视角辨认 CW 与 CCW 桨</title>
+  <desc id="desc">观察者从进流侧沿轴看向桨，流体远离观察者。上排将一片桨叶置于十二点钟：右侧高的 CW 桨向右运动，左侧高的 CCW 桨向左运动。下排从该桨尖向桨根看，图上方对应靠近观察者的进流侧，图下方对应出流侧。高边先走，两种镜像桨都把流体向图下方推。</desc>
+  <defs>
+    <marker id="move" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10Z" fill="#c15c13"/></marker>
+    <marker id="flow" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10Z" fill="#087f8c"/></marker>
+    <style>text{font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#203449;font-size:23px}.title{font-size:30px;font-weight:700}.head{font-size:27px;font-weight:700}.small{font-size:20px}.blue{fill:#087f8c}.orange{fill:#a94c0c}</style>
+  </defs>
+  <rect width="1120" height="870" rx="16" fill="#fff"/>
+  <text x="36" y="44" class="title">同一个进流视角，看 12 点钟处的桨叶</text>
+  <text x="36" y="82">你在进流侧沿轴看桨：目标是让流体远离你，穿过桨盘</text>
+  <rect x="30" y="106" width="515" height="702" rx="16" fill="#f2f7fb" stroke="#d5e0ea"/>
+  <rect x="575" y="106" width="515" height="702" rx="16" fill="#fff8ee" stroke="#eadbc9"/>
+  <text x="288" y="148" text-anchor="middle" class="head">CW · 顺时针</text>
+  <text x="833" y="148" text-anchor="middle" class="head">CCW · 逆时针</text>
+  <g fill="none" stroke="#c15c13" stroke-width="5" marker-end="url(#move)">
+    <path d="M222 185 H354"/>
+    <path d="M899 185 H767"/>
+  </g>
+  <g fill="none" stroke="#a8b8c8" stroke-width="2" stroke-dasharray="7 7">
+    <circle cx="288" cy="323" r="112"/><circle cx="833" cy="323" r="112"/>
+  </g>
+  <g fill="#b6cee8" stroke="#5e83b6" stroke-width="3">
+    <rect x="266" y="214" width="44" height="107" rx="9"/>
+    <rect x="266" y="329" width="44" height="103" rx="9"/>
+    <rect x="811" y="214" width="44" height="107" rx="9"/>
+    <rect x="811" y="329" width="44" height="103" rx="9"/>
+    <circle cx="288" cy="323" r="27" fill="#7d9fc8"/>
+    <circle cx="833" cy="323" r="27" fill="#7d9fc8"/>
+  </g>
+  <g stroke="#c15c13" stroke-width="7" stroke-linecap="round">
+    <path d="M310 225 V286"/><path d="M811 225 V286"/>
+  </g>
+  <g fill="none" stroke="#8797a7" stroke-width="2">
+    <path d="M315 251 L365 235 H483"/><path d="M806 251 L755 235 H632"/>
+  </g>
+  <text x="366" y="224" class="small orange">右边更靠近你</text>
+  <text x="630" y="224" class="small orange">左边更靠近你</text>
+  <text x="288" y="471" text-anchor="middle">12 点钟处，叶尖向右走 →</text>
+  <text x="833" y="471" text-anchor="middle">← 12 点钟处，叶尖向左走</text>
+  <path d="M55 494 H520 M600 494 H1065" stroke="#d4dde6" stroke-width="2"/>
+  <text x="288" y="528" text-anchor="middle" class="small">从这个桨尖朝桨根看局部截面</text>
+  <text x="833" y="528" text-anchor="middle" class="small">从这个桨尖朝桨根看局部截面</text>
+  <text x="288" y="563" text-anchor="middle" class="small">图上方 = 进流侧，靠近刚才的你</text>
+  <text x="833" y="563" text-anchor="middle" class="small">图上方 = 进流侧，靠近刚才的你</text>
+  <path d="M170 684 L361 605 Q380 597 383 610 Q384 618 366 624 L173 690 Z" fill="#b6cee8" stroke="#5e83b6" stroke-width="3"/>
+  <path d="M948 684 L757 605 Q738 597 735 610 Q734 618 752 624 L945 690 Z" fill="#b6cee8" stroke="#5e83b6" stroke-width="3"/>
+  <circle cx="375" cy="610" r="7" fill="#c15c13"/>
+  <circle cx="743" cy="610" r="7" fill="#c15c13"/>
+  <text x="355" y="594" class="small orange">高边</text>
+  <text x="718" y="594" class="small orange">高边</text>
+  <text x="141" y="721" class="small">低边</text>
+  <text x="907" y="721" class="small">低边</text>
+  <g fill="none" stroke="#087f8c" stroke-width="4" stroke-dasharray="6 5" marker-end="url(#flow)">
+    <path d="M464 608 V693"/><path d="M1009 608 V693"/>
+  </g>
+  <text x="432" y="727" class="small blue">推流 ↓</text>
+  <text x="977" y="727" class="small blue">推流 ↓</text>
+  <g fill="none" stroke="#c15c13" stroke-width="5" marker-end="url(#move)">
+    <path d="M229 745 H377"/><path d="M888 745 H740"/>
+  </g>
+  <text x="288" y="785" text-anchor="middle">高边先向右走，流体向下推</text>
+  <text x="833" y="785" text-anchor="middle">高边先向左走，流体向下推</text>
+  <text x="36" y="847" class="small">下排向下 = 远离你（出流侧）。适用于普通固定桨距桨；安装面与旋向须按厂商说明核对。</text>
+</svg>

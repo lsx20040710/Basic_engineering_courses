@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570" role="img" aria-labelledby="title desc">
+  <title id="title">风扇怎样把横向转动变成沿轴推流</title>
+  <desc id="desc">左侧是风扇侧视图，空气从左往右流，风扇受到向左的反作用力。右侧换成局部截面视角，倾斜桨叶向右运动，给空气的作用带有沿轴向下的分量。两侧是不同视角，不是速度或压力测量。</desc>
+  <defs>
+    <marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8Z" fill="#087f8c"/></marker>
+    <marker id="orange" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5 L0 10Z" fill="#c15c13"/></marker>
+    <marker id="navy" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8Z" fill="#334155"/></marker>
+    <style>text{font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#203449;font-size:23px}.title{font-size:30px;font-weight:700}.head{font-size:25px;font-weight:700}.small{font-size:20px}.blue{fill:#087f8c}.orange{fill:#a94c0c}</style>
+  </defs>
+  <rect width="1120" height="570" rx="16" fill="#fff"/>
+  <text x="40" y="48" class="title">叶片倾斜，推动空气穿过旋转平面</text>
+  <rect x="30" y="78" width="510" height="422" rx="16" fill="#f2f7fb" stroke="#d5e0ea"/>
+  <rect x="565" y="78" width="525" height="422" rx="16" fill="#fff8ee" stroke="#eadbc9"/>
+  <text x="58" y="119" class="head">① 从侧面看整台风扇</text>
+  <line x1="75" y1="290" x2="495" y2="290" stroke="#8797a7" stroke-width="2" stroke-dasharray="6 6"/>
+  <ellipse cx="295" cy="285" rx="29" ry="123" fill="#c6dbf5" stroke="#5e83b6" stroke-width="3"/>
+  <rect x="233" y="269" width="64" height="35" rx="12" fill="#7d91a5"/>
+  <path d="M288 309 V425 M250 437 H333" fill="none" stroke="#7d91a5" stroke-width="12" stroke-linecap="round"/>
+  <g fill="none" stroke="#087f8c" stroke-width="5" marker-end="url(#blue)">
+    <path d="M80 219 H245"/><path d="M80 351 H245"/>
+    <path d="M341 219 H492"/><path d="M341 285 H492"/><path d="M341 351 H492"/>
+  </g>
+  <text x="65" y="183" class="blue">空气进入</text>
+  <text x="359" y="183" class="blue">空气流出</text>
+  <text x="351" y="321" class="small">转轴方向 →</text>
+  <path d="M235 403 H110" stroke="#c15c13" stroke-width="5" marker-end="url(#orange)"/>
+  <text x="64" y="476" class="small orange">风扇受到反方向的力，由底座支承</text>
+  <text x="592" y="119" class="head">② 换个视角，看一小段桨叶</text>
+  <text x="592" y="155" class="small">这里把转轴画成竖直方向</text>
+  <path d="M760 202 H1002" fill="none" stroke="#334155" stroke-width="4" marker-end="url(#navy)"/>
+  <text x="770" y="190" class="small">桨叶局部运动 →</text>
+  <path d="M727 354 L947 241 Q966 231 971 245 Q975 256 953 268 L731 360 Z" fill="#a8c7e8" stroke="#4f7199" stroke-width="3"/>
+  <circle cx="960" cy="247" r="6" fill="#c15c13"/>
+  <text x="907" y="300" class="small">进流侧的边先走</text>
+  <line x1="643" y1="240" x2="643" y2="405" stroke="#8797a7" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#navy)"/>
+  <text x="596" y="440" class="small">沿轴 ↓</text>
+  <path d="M834 352 V431" stroke="#087f8c" stroke-width="6" marker-end="url(#blue)"/>
+  <text x="867" y="393" class="blue">对空气作用的</text>
+  <text x="867" y="426" class="blue">沿轴分量 ↓</text>
+  <text x="624" y="477" class="small">横向扫过空气，也能沿轴推动空气</text>
+  <text x="40" y="540" class="small">方向示意：不表示真实压力分布、力的大小或完整流线；局部把桨叶简化成斜板。</text>
+</svg>
