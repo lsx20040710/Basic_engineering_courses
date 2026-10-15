@@ -32,7 +32,9 @@ Conda 可以建立另一个目录，在里面准备独立的 Python 和软件包
 
 先看流程图中三个位置：安装器提供管理工具，项目环境存放 Python 和软件包，编辑器负责选择用哪套 Python 运行文件。
 
-![Windows 中 Conda 的作用和使用流程](../images/01.5_windows_conda_flow.svg)
+![Windows 中 Conda 的作用和使用流程](../images/01.5_windows_conda_flow_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 图中的 `robot-learning` 是本篇准备创建的环境名。箭头表示操作顺序；从 Anaconda Prompt 走到 VS Code 时，仍需要在编辑器中单独选择解释器。
 

@@ -22,7 +22,9 @@
 
 第一次练习变量、判断、循环和函数，只需要一套能稳定执行程序的解释器。这里直接使用本机 Python，不创建 `.venv`，也不要求先学 Conda；等到真实项目需要隔离版本或依赖，再读 [Conda 首次使用](../进阶篇/01_Conda首次使用.md)。
 
-![Windows Python 学习环境组成](../images/01_windows_python_setup_flow.svg)
+![Windows Python 学习环境组成](../images/01_windows_python_setup_flow_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 图中编辑器负责输入和保存文件，解释器负责执行文件。我们先安装这套工具，再让编辑器选中它，随后完成 5 个语法单元中的 10 节小课。
 

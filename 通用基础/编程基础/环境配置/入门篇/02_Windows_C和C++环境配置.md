@@ -28,7 +28,9 @@
 
 后面学到多文件工程时，还会使用 CMake 组织构建规则，由 Ninja 或 MSBuild 执行规则、调用编译器。先看下面的分工图，这部分工具会一并安装，但今天的两个单文件不经过 CMake。
 
-![Windows 中 VS Code、CMake、Ninja 和 MSVC 的分工](../images/02_windows_cpp_cmake_toolchain.svg)
+![Windows 中 VS Code、CMake、Ninja 和 MSVC 的分工](../images/02_windows_cpp_cmake_toolchain_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 图展示的是包含 CMake 的工程路线。现在可以直接从源码走到 MSVC，再得到 `.exe`；等多个文件需要统一组织时，再接上 CMake 和构建工具。Linux、WSL 与 ROS 2 使用 Linux 自己的 GCC/G++ 等工具，不能直接用这套 Windows MSVC 替代。
 
@@ -270,7 +272,9 @@ C 文件也能选 `cl.exe`，但上面的数组是本课的 C++17 任务。需�
 
 可以。单文件任务只需要告诉编译器当前文件；多个源码和依赖需要一起安排时，CMake 会读取 `CMakeLists.txt`，生成构建规则，再由 Ninja 或 MSBuild 执行。**CMake 不绑定 GCC，也可以调用 MSVC。**
 
-![VS Code 运行 C/C++ 的两条路线](../images/07_vscode_cpp_two_run_paths.svg)
+![VS Code 运行 C/C++ 的两条路线](../images/07_vscode_cpp_two_run_paths_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 图的左侧是今天的单文件入口，右侧是后续 CMake 工程入口。扩展找不到 `CMakeLists.txt` 时，先判断自己是不是只在做今天的单文件练习；这里不需要补一个空文件来消除提示。
 

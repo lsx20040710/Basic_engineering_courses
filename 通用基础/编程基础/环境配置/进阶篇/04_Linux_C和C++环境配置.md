@@ -135,7 +135,9 @@ g++ -std=c++17 -Wall -Wextra hello.cpp -o hello_cpp
 
 一个文件可以手动输入编译命令。工程变大后，还要说明哪些源码属于哪个程序、采用什么标准，以及生成文件放在哪里；这些要求在前面的 CMake 课程里已经写进 `CMakeLists.txt`。到了 Linux，仍可以使用这套写法，只是实际调用的编译器换成了 G++。
 
-![Linux C/C++ 底层工具与 ROS 2 构建层](../images/04_linux_cpp_toolchain.svg)
+![Linux C/C++ 底层工具与 ROS 2 构建层](../images/04_linux_cpp_toolchain_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 图中列出的是不同层的职责，不表示每次都要逐个运行所有工具。普通工程可以由 CMake 生成规则、Ninja 调用 G++；ROS 2 工作空间则由 `colcon` 组织包的构建、`rosdep` 帮助处理依赖，它们不替代底层编译器。
 

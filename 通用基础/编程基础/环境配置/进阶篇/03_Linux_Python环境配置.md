@@ -62,7 +62,9 @@ python3 -c "import sys; print(sys.executable)"
 
 Ubuntu 由 APT 管理的系统 Python 通常位于 `/usr/bin/python3`，不少系统工具和通过 APT 安装的 ROS 2 Python 工具都依赖它。本篇让练习程序也使用这个解释器，减少刚开始就切换环境的负担；本篇不建立虚拟环境。
 
-![Linux 系统 Python 的使用边界](../images/03_linux_python_environment_boundary.svg)
+![Linux 系统 Python 的使用边界](../images/03_linux_python_environment_boundary_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 图中解释器与软件包都交给 Ubuntu 的包管理工具 APT 管理，VS Code 负责选择它来运行代码。这个选择适合当前的 Ubuntu 与 ROS 2 入门路线，并不表示所有 Python 项目都必须使用系统环境。
 

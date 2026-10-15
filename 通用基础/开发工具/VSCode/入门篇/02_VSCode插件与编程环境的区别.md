@@ -22,7 +22,9 @@
 
 换成 `hello.cpp` 时，编辑器和 C/C++ 扩展仍负责编辑、补全和调试入口，但源码通常需要先变成可执行程序。**编译器**负责把源码翻译成目标文件；目标文件是中间结果，之后由**链接器**把它们与需要的库组合成可执行程序。Windows 上常用 MSVC，Linux 上常用 GCC 或 Clang，这些工具都需要存在于实际构建程序的系统中。
 
-![VS Code 插件与 Python、C++ 编程环境的分层](../images/02_extension_environment_layers.svg)
+![VS Code 插件与 Python、C++ 编程环境的分层](../images/02_extension_environment_layers_生成示意.png)
+
+AI 生成教学示意，非实拍。 下排的 `.exe` 与运行命令以 Windows 为例，Linux 的程序文件名和入口按对应环境课理解。
 
 图中编辑器与扩展位于上层，解释器和 C/C++ 工具位于另一层。运行按钮可以调用工具，却不能代替工具。Python 和 C/C++ 扩展都不会把所需的完整语言运行或编译环境自动装好。
 

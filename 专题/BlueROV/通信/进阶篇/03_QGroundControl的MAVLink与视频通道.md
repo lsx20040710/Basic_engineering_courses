@@ -21,7 +21,9 @@
 
 图中两条路径共享以太网，但产生和解释内容的程序不同。看它们在 Pi 与 QGC 处如何分开，不把“同一窗口”当成“同一种消息”。
 
-![QGroundControl 中 MAVLink 与视频的独立数据路径](../images/03.3_qgc_mavlink_video_paths.svg)
+![QGroundControl 中 MAVLink 与视频的独立数据路径](../images/03.3_qgc_mavlink_video_paths_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 旧默认 MAVProxy 先发 `.255:14550/UDP` 做广播发现，再锁定首个回应客户端；视频则直接单播 `.1:5600/UDP`。这些值来自旧实现配置，不由 MAVLink、UDP 或 H.264 强制。
 

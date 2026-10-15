@@ -127,7 +127,9 @@ echo "$ROBOT_MODE"
 
 先看图中的手动加载与后续自动加载两条路线：
 
-![当前 Bash 加载 ROS 2 与启动配置的关系](../images/06_ros2_environment_loading.svg)
+![当前 Bash 加载 ROS 2 与启动配置的关系](../images/06_ros2_environment_loading_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 这张图的前提是 ROS 2 已安装、当前 Bash 尚未加载环境，且新终端按正常交互式 Bash 配置启动。`source` 对当前 Bash 的影响还会被随后启动的子进程继承；图中“自动读取”不适用于所有 Shell 启动方式。
 

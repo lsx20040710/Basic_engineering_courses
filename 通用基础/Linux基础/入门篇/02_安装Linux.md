@@ -46,7 +46,9 @@ wsl --install -d Ubuntu-24.04
 
 下面的流程图把 Windows 中的安装与 Ubuntu 中的账号设置分开：
 
-![WSL 安装 Ubuntu 的步骤与窗口分工](../images/02_wsl_ubuntu_install_flow.svg)
+![WSL 安装 Ubuntu 的步骤与窗口分工](../images/02_wsl_ubuntu_install_flow_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 先完成 Windows 这一侧的 WSL 和发行版安装，才会进入 Ubuntu 的用户创建步骤；不要把 Ubuntu 的检查命令提前输入 PowerShell。
 

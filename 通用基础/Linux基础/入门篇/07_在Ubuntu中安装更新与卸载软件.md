@@ -20,7 +20,9 @@ APT 根据配置的**软件源**获取这些包；软件源是提供可用软件
 
 先看流程图中索引与程序安装的位置：
 
-![APT 从软件源、索引到安装与卸载的流程](../images/07_ubuntu_software_lifecycle.svg)
+![APT 从软件源、索引到安装与卸载的流程](../images/07_ubuntu_software_lifecycle_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 `update` 改变索引，`install` 改变实际安装状态；查询、验证和卸载各自还有独立结果，不只看最后一个提示符。
 
