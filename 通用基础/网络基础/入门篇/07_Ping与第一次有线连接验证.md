@@ -44,7 +44,7 @@ ping 192.168.10.20
 
 下面是微软文档中的真实 Windows Ping 输出。先看右下黑色 `Output` 区域，找连续四行 `Reply from` 和末尾的 `Sent`、`Received`、`Lost`。
 
-![微软文档中 Windows Ping 的四次回复与统计结果](./images/界面_Windows_Ping回复_微软官方.png)
+![微软文档中 Windows Ping 的四次回复与统计结果](../images/界面_Windows_Ping回复_微软官方.png)
 
 图中 `Reply from 10.10.2.5` 表示来自该地址的回复；`Sent = 4, Received = 4, Lost = 0` 表示这一轮发送四次、收到四次应答、没有丢失应答。图中的命令通过 Azure 网页在虚拟机上执行，并使用了名称，和我们的本地 PowerShell 入口不同。我们只借它认真实输出，不需要 Azure 账户，也不照抄它的地址和名称。本篇直接使用数字地址，先不把 DNS 查询混入测试。
 
