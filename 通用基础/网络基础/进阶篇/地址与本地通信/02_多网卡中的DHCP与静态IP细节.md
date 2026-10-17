@@ -8,7 +8,7 @@
 > 前置阅读：[自动与手动 IP 配置](../../入门篇/06_自动与手动IP配置：什么时候填写网关和DNS.md)
 > 相关阅读：[ARP 与地址解析](./03_ARP与地址解析：为什么Ping仍可能失败.md)
 > 更新时间：2026-10-17
-> 适用范围：理解 Windows 电脑同时使用 Wi-Fi 和机器人专用网卡时，IPv4 地址、DHCP、静态配置、默认网关与 DNS 各自承担的职责。
+> 适用范围：理解 Windows 电脑的各个 IPv4 接口怎样分别取得配置，辨认 DHCP 租约与 APIPA；以 Wi-Fi 自动、有线设备接口静态为例，机器人只作为给定设备，不要求特定平台。
 
 ## Wi-Fi 能自动配地址，直连网卡为何没有
 
@@ -16,7 +16,7 @@
 
 ## 前置知识
 
-先读入门的 [IPv4 地址与同一子网](../../入门篇/05_IPv4地址与同一子网：地址必须和前缀一起看.md) 和 [自动与手动 IP 配置](../../入门篇/06_自动与手动IP配置：什么时候填写网关和DNS.md)。阅读本篇前，应会根据说明书核对接口、地址和掩码，知道默认网关与 DNS 的用途。本篇只用 `/24`，不要求先完成上一课的非常见前缀计算。
+先读入门的 [网卡上的地址与子网](../../入门篇/05_IPv4地址与同一子网：地址必须和前缀一起看.md) 和 [自动与手动 IP 配置](../../入门篇/06_自动与手动IP配置：什么时候填写网关和DNS.md)。阅读本篇前，应会根据说明书核对接口、地址和掩码，知道默认网关与 DNS 的用途。本篇只用 `/24`，不要求先完成上一课的非常见前缀计算。
 
 ## 先看每块接口需要完成什么任务
 
@@ -54,7 +54,7 @@ Windows 自动获取未取得有效 DHCP 配置时，可能使用 APIPA 自动�
 
 ![Windows 经典 IPv4 属性的共同字段](../../images/官方_Windows_IPv4属性.png)
 
-原图左侧是 Hyper-V 虚拟适配器，地址为 `192.168.100.10`，还填了网关和 DNS。这里只借字段位置，实际修改自己已经确认的 机器人有线网卡，按本课填写 `.1/24` 并留空网关与 DNS；不要照图改虚拟网卡或复制数字。
+原图左侧是 Hyper-V 虚拟适配器，地址为 `192.168.100.10`，还填了网关和 DNS。这里只借字段位置，实际配置沿用 [入门第 06 篇](../../入门篇/06_自动与手动IP配置：什么时候填写网关和DNS.md#填写保存再读回配置) 的操作与读回方法。本课新增的是配置来源判断：已确认的专用有线接口按本例使用 `.1/24`，不额外指定网关与 DNS；不要照图改虚拟网卡或复制数字。
 
 手动配置前要确认地址属于目标网络、没有重复、写入了真实连接机器人的接口。换 USB 口后尤其要检查静态值是否还留在已断开的旧网卡。
 
@@ -117,7 +117,7 @@ Windows 自动获取未取得有效 DHCP 配置时，可能使用 APIPA 自动�
 | Microsoft Learn：TCP/IP 地址与子网划分 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting | 2026-09-11 查询 | 核对本地目标与远程目标的判断以及默认网关职责 |
 | Microsoft Learn：DNS 概述 | https://learn.microsoft.com/en-us/windows/win32/dns/dns-overview | 2026-09-11 查询 | 核对 DNS 将名称解析为 IP 地址的作用 |
 | IANA：IPv4 特殊用途地址登记表 | https://www.iana.org/assignments/iana-ipv4-special-registry | 2026-09-11 查询 | 核对 `169.254.0.0/16` 为链路本地地址范围 |
-| [Microsoft：经典 IPv4 属性原图与说明](https://github.com/MicrosoftDocs/azure-docs/blob/f866371628be66e7d922bfe58ee00941d91aada0/articles/dev-box/how-to-connect-dev-box-virtual-switch.md) | 固定提交 `f866371628be66e7d922bfe58ee00941d91aada0`，2026-10-02 获取；CC BY 4.0 | 原图 tcpip-config.png，仅借字段，Hyper-V、地址、网关及 DNS 与本例不同 |
+| Microsoft：经典 IPv4 属性原图与说明 | [官方固定源文](https://github.com/MicrosoftDocs/azure-docs/blob/f866371628be66e7d922bfe58ee00941d91aada0/articles/dev-box/how-to-connect-dev-box-virtual-switch.md) | 固定提交 `f866371628be66e7d922bfe58ee00941d91aada0`，2026-10-02 获取；CC BY 4.0 | 原图 tcpip-config.png，仅借字段，Hyper-V、地址、网关及 DNS 与本例不同 |
 
 ## 下一篇
 
