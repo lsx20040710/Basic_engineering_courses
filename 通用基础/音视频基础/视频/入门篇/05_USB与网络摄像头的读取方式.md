@@ -64,7 +64,7 @@ Windows 中，采集程序常把本机摄像头列成可选择的设备名称。
 
 权限同样要分位置。Windows 的相机隐私控制可能限制应用访问；Linux 设备节点也有访问权限。远程登录成功，只能说明登录账户取得了对应的远程访问，不能保证这个账户随后运行的程序一定有权读取摄像头。
 
-本篇不给出某个版本的设置按钮或故障修复命令。这里要先会读证据：如果上一项尚未成立，就围绕它取得更具体的记录；如果上一项已经成立，就进入下一段，别每次都从重装系统开始。
+沿着这些证据继续检查：如果上一项尚未成立，就围绕它取得更具体的记录；如果上一项已经成立，就进入下一段。这样可以逐步缩小问题范围。
 
 ## 网络摄像头提供的是服务入口
 
@@ -117,7 +117,7 @@ IP 地址是网络中用于寻址的一类数字地址。知道相机的 IP 地�
 | Microsoft：USB Video Class 驱动 | https://github.com/MicrosoftDocs/windows-driver-docs/blob/6de78e042e0eaba466569c7f5ed65c250c644a0b/windows-driver-docs-pr/stream/usb-video-class-driver-overview.md | 固定提交 `6de78e04`，页面日期 2024-12-18，2026-10-04 核对源文 | 核对符合 UVC 标准的设备可用系统驱动，不推广到全部 USB 设备 |
 | Microsoft：Camera privacy setting | https://github.com/MicrosoftDocs/windows-dev-docs/blob/aabd22a9113af71e56bd6f5af8fde06df68162e0/uwp/audio-video-camera/camera-privacy-setting.md | 固定提交 `aabd22a9`，2026-10-04 核对源文 | 核对设备识别与应用获准访问是不同条件 |
 | Linux 内核：V4L2 打开与设备节点命名 | https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/Documentation/userspace-api/media/v4l/open.rst | Linux v6.12，固定提交 `adc21867`，2026-10-04 核对源文 | 核对本地节点、多节点与编号变化；设备节点不等于网络入口 |
-| FFmpeg：DirectShow 与 Video4Linux2 输入 | https://github.com/FFmpeg/FFmpeg/blob/140fd653aed8cad774f991ba083e2d01e86420c7/doc/indevs.texi | FFmpeg n8.0，固定提交 `140fd653`，2026-10-04 核对源文 | 核对 Windows 的设备输入与 Linux 本地采集示例，不代表本课执行过采集命令 |
+| FFmpeg：DirectShow 与 Video4Linux2 输入 | https://github.com/FFmpeg/FFmpeg/blob/140fd653aed8cad774f991ba083e2d01e86420c7/doc/indevs.texi | FFmpeg n8.0，固定提交 `140fd653`，2026-10-04 核对源文 | 核对 Windows 的设备输入与 Linux 本地采集示例 |
 
 ## 下一篇
 

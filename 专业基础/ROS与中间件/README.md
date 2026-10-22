@@ -1,6 +1,6 @@
 # ROS 2 学习入口
 
-先完成一条编程基础分支，并会使用 Linux 终端、路径、APT 与环境加载。原课程条件保持 Ubuntu 24.04 / ROS 2 Jazzy Desktop。
+先完成一条编程基础分支，并会使用 Linux 终端、路径、APT 与环境加载。本模块使用 Ubuntu 24.04 / ROS 2 Jazzy Desktop。
 
 | 分支 | 阅读范围与终点 |
 | --- | --- |

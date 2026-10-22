@@ -190,7 +190,7 @@ cmake --build build
 
 若提示源码目录没有 CMakeLists.txt，先比较错误给出的目录与资源管理器最上层。终端的 `-S .` 指向提示符当前目录；打开了上一级或进入 build，都可能选错源码目录。回到包含四文件的 hello_cmake 再配置。
 
-若配置报找不到某个源文件，比较 add_executable 中的名字与实际文件，不用先重装编译器。若配置成功但运行找不到 hello，先查是否完成 Build、目标是否仍叫 hello、构建目录是否为 build；配置并不保证可执行文件已经存在。
+若配置报找不到某个源文件，比较 add_executable 中的名字与实际文件，修正后重新配置。若配置成功但运行找不到 hello，先查是否完成 Build、目标是否仍叫 hello、构建目录是否为 build；配置并不保证可执行文件已经存在。
 
 若错误明确说当前生成器与之前使用的不一致，说明同一 build 留有另一套配置。不要在已有缓存中强换生成器。本课新项目最好在第一次配置前就选 Ninja；若已经产生冲突，可在工作区设置把 `cmake.buildDirectory` 暂改为 `${workspaceFolder}/build_ninja`，其中 `${workspaceFolder}` 由扩展替换为当前项目根目录，然后重新配置和构建。此时终端也必须把两条命令中的 build 改为 build_ninja，运行路径改为 `.\build_ninja\hello.exe`，不混用两个目录。恢复默认 build 前，先确认旧目录使用的工具与生成器。
 
@@ -219,7 +219,7 @@ cmake --build build
 | [CMake Tools：Kit](https://github.com/microsoft/vscode-cmake-tools/blob/27ad50e2dd2737a38c14567240f85a2a36c9cabe/docs/kits.md)、[Preset](https://github.com/microsoft/vscode-cmake-tools/blob/27ad50e2dd2737a38c14567240f85a2a36c9cabe/docs/cmake-presets.md)、[设置](https://github.com/microsoft/vscode-cmake-tools/blob/27ad50e2dd2737a38c14567240f85a2a36c9cabe/docs/cmake-settings.md) | 2026-10-02 | 自动模式、生成器、默认构建目录与启动前构建 |
 | [CMake Tools：Build](https://github.com/microsoft/vscode-cmake-tools/blob/27ad50e2dd2737a38c14567240f85a2a36c9cabe/docs/build.md)、[Launch](https://github.com/microsoft/vscode-cmake-tools/blob/27ad50e2dd2737a38c14567240f85a2a36c9cabe/docs/debug-launch.md) | 2026-10-02 | 两张新增官方原图来自 docs/images/build-target.png 与 launch-target.png，同一固定提交；图中使用 bullet3 项目，只用于辨认按钮 |
 
-两张新增界面图未裁改，来源仓库采用 MIT 许可，署名与许可见 [配图来源与核验](../配图来源与核验.md)。保留的总览图及新图都不是本课 Windows hello_cmake 的实测画面。
+两张构建与运行界面图保留官方原图，来源仓库采用 MIT 许可，署名与许可见 [配图来源与核验](../配图来源与核验.md)。三张界面图用于辨认官方示例中的操作区域；本课的项目名、工具链与目标选择按各步骤说明核对。
 
 ## 上一篇和下一篇
 

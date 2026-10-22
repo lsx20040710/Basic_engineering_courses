@@ -12,7 +12,7 @@
 
 [无愚Official：【科普动画】草履虫都懂的 IP 地址与子网掩码（抖音）](https://v.douyin.com/04gKGjfYLqw/)
 
-[同作者 B 站作品](https://www.bilibili.com/video/BV1HKbe6MEw1/)主要解释 IPv4 与子网掩码。本篇借鉴“从眼前的地址出发，遇到新需要再解释机制”的讲解顺序，继续讨论 IPv6 和 MAC；这两部分的具体知识以文末协议与系统文档核对，不把它们写成视频已经逐项讲过的内容。
+[同作者 B 站作品](https://www.bilibili.com/video/BV1HKbe6MEw1/)主要解释 IPv4 与子网掩码。本篇借鉴“从眼前的地址出发，遇到新需要再解释机制”的讲解顺序，继续讨论 IPv6 和 MAC；这两部分的具体知识依据文末协议与系统文档展开。
 
 ## 一块网卡，为什么有这么多行地址
 
@@ -164,7 +164,7 @@ AI 生成教学示意，非实机抓包。上方 B 同属本地子网；下方 C
 
 这也解释了为什么 A 不需要先知道远端 C 的 MAC：A 能直接交付的范围是自己的当前链路，它需要找到的是当前下一跳的本地接口。
 
-这里没有要求用户手填 MAC。真正发送前怎样取得它，是接下来的问题。
+真正发送前，系统怎样取得下一跳的 MAC，是接下来的问题。
 
 ## IPv4 与 IPv6，都需要完成当前链路上的交付
 
@@ -220,7 +220,7 @@ IPv6 能有链路本地地址、一个接口能有多个 IPv6 地址，与以太
 | RFC 4861：IPv6 邻居发现，§2.3、§5、§7.2 | https://www.rfc-editor.org/rfc/rfc4861.html | 2026-10-17 | 核对在链路判断、下一跳及 IPv6 地址解析，避免套用 ARP |
 | RFC 9542：IEEE 802 参数与文档使用，§1.1、§2.1 | https://www.rfc-editor.org/rfc/rfc9542.html | 2026-10-17 | 核对常见 48 位 MAC 与十六进制表示；注册分配规则不作为本课内容 |
 | Linux 内核文档：Ethernet Bridging，FDB 与学习行为 | https://docs.kernel.org/networking/bridge.html | 2026-10-17 | 用软件二层交换实现的官方文档补充转发表与学习职责 |
-| Cisco：Understand Unexpected MAC Learning on Catalyst 9000 Series Switches | https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-switch/222771-understand-unexpected-mac-learning-on-ca.html | 原文原有来源；2026-10-17 本次请求返回 403 | 保留原文交换机来源，不把本次未读取记作已重新核验；本课不采用其故障配置 |
+| Cisco：Understand Unexpected MAC Learning on Catalyst 9000 Series Switches | https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-switch/222771-understand-unexpected-mac-learning-on-ca.html | 历史来源；2026-10-17 请求返回 403，未重新核验 | 交换机 MAC 学习的历史参考；本课不采用其故障配置 |
 | Microsoft Support：Connect to a Wi-Fi network in Windows，Random hardware addresses | https://support.microsoft.com/en-us/windows/experience/connectivity-networking/connect-to-a-wi-fi-network-in-windows | 2026-10-17 | 核对支持设备可以使用随机 MAC；不增加开关操作 |
 
 ## 下一篇

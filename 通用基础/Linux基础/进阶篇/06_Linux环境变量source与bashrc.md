@@ -216,4 +216,4 @@ ROS_DISTRO=jazzy
 
 ## 下一步
 
-环境变量与加载机制已经解释到这里。需要机器人软件时进入 [ROS 2 学习入口](../../../专业基础/ROS与中间件/README.md)；其他 Linux 任务回 [Linux 入口](../README.md)。ROS 2 的具体环境设置仍只在安装完成后使用。
+需要机器人软件时进入 [ROS 2 学习入口](../../../专业基础/ROS与中间件/README.md)，安装完成后再使用本篇的 ROS 2 环境设置；其他 Linux 任务回 [Linux 入口](../README.md)。

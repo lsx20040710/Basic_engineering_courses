@@ -35,7 +35,7 @@
 | 选择 Git 的默认编辑器 | 已安装 VS Code 时，选择 `Use Visual Studio Code as Git's default editor` | Git 需要打开文字编辑器时，使用已经熟悉的窗口；源代码管理中的提交说明仍可直接填在输入框里 |
 | `Adjusting your PATH environment` | `Git from the command line and also from 3rd-party software` | 让 PowerShell 和 VS Code 等程序能够找到 Git |
 
-这两项文字已经按 Git for Windows 官方安装器源文核对。PATH 是系统寻找可执行程序时使用的一组目录；这里让安装器负责添加相应入口。先采用表中的推荐选项即可，不需要手动把全部 Git 工具目录加入 PATH。
+PATH 是系统寻找可执行程序时使用的一组目录；这里让安装器负责添加相应入口。先采用表中的推荐选项即可，不需要手动把全部 Git 工具目录加入 PATH。
 
 后续关于 Git Credential Manager 的选择保留推荐配置。它可以在第五篇的 GitHub 登录过程中帮助管理凭据。其他选项先沿用推荐值，完成安装后关闭并重新打开 VS Code，让新窗口取得更新后的程序查找路径。
 
