@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="548" viewBox="0 0 1160 548" role="img" aria-labelledby="title desc">
+  <title id="title">电路基本元件与标准电路符号对照</title>
+  <desc id="desc">对照展示电池组、开关（闭合与断开）、小灯泡和导线四个基本元件的实物特征、接点数量以及对应的电路图符号。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
+      .title { font: 700 26px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .col-head { font: 700 18px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .item-name { font: 700 19px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .body-txt { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #334155; }
+      .small-note { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #64748b; }
+      .sym-plus { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #dc2626; }
+      .sym-minus { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .sym-label { font: 700 13.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .wire { stroke: #1e293b; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .divider { stroke: #e2e8f0; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="548" class="bg"/>
+  <text x="40" y="48" class="title">把桌上的零件画进电路图：四个基本元件与对应符号</text>
+  <text x="40" y="76" class="subtitle">电路图只表达“谁和谁相连”，不按实物大小或导线实际弯曲形状绘制。</text>
+
+  <!-- Main table card -->
+  <rect x="40" y="96" width="1080" height="422" rx="14" class="card"/>
+  <path d="M 54 96 L 1106 96 Q 1120 96 1120 110 L 1120 144 L 40 144 L 40 110 Q 40 96 54 96 Z" fill="#f1f5f9"/>
+  <line x1="40" y1="144" x2="1120" y2="144" stroke="#cbd5e1" stroke-width="1.8"/>
+
+  <!-- Column headers -->
+  <text x="64" y="127" class="col-head">元件</text>
+  <text x="216" y="127" class="col-head">电路图符号</text>
+  <text x="514" y="127" class="col-head">接点与对应关系</text>
+  <text x="874" y="127" class="col-head">在电路里的作用</text>
+
+  <!-- Vertical column dividers -->
+  <line x1="190" y1="96" x2="190" y2="518" class="divider"/>
+  <line x1="490" y1="96" x2="490" y2="518" class="divider"/>
+  <line x1="850" y1="96" x2="850" y2="518" class="divider"/>
+
+  <!-- Row 1: Battery pack (y: 144 to 248) -->
+  <text x="64" y="190" class="item-name">电池组</text>
+  <text x="64" y="215" class="small-note">（直流电源）</text>
+
+  <!-- Horizontal battery pack symbol -->
+  <line x1="258" y1="186" x2="312" y2="186" class="wire"/>
+  <line x1="312" y1="162" x2="312" y2="210" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="325" y1="174" x2="325" y2="198" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="338" y1="162" x2="338" y2="210" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="351" y1="174" x2="351" y2="198" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="351" y1="186" x2="406" y2="186" class="wire"/>
+  <text x="284" y="172" text-anchor="middle" class="sym-plus">+</text>
+  <text x="380" y="172" text-anchor="middle" class="sym-minus">−</text>
+  <text x="276" y="232" text-anchor="middle" class="sym-label">长细线：正极</text>
+  <text x="394" y="232" text-anchor="middle" class="sym-label">短粗线：负极</text>
+
+  <text x="514" y="185" class="body-txt">2 个接线端：正极（+）与负极（−）。</text>
+  <text x="514" y="211" class="body-txt">两对长短线表示由多节电池串联成的电池组。</text>
+
+  <text x="874" y="185" class="body-txt">提供能量，推动电荷在</text>
+  <text x="874" y="211" class="body-txt">闭合回路中持续定向移动。</text>
+
+  <line x1="40" y1="248" x2="1120" y2="248" class="divider"/>
+
+  <!-- Row 2: Switch (y: 248 to 350) -->
+  <text x="64" y="294" class="item-name">开关</text>
+  <text x="64" y="319" class="small-note">（单刀单掷）</text>
+
+  <!-- Closed switch -->
+  <line x1="214" y1="286" x2="242" y2="286" class="wire"/>
+  <line x1="302" y1="286" x2="328" y2="286" class="wire"/>
+  <line x1="242" y1="286" x2="302" y2="286" stroke="#0f766e" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="242" cy="286" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="302" cy="286" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="272" y="324" text-anchor="middle" class="sym-label" fill="#0f766e">闭合（接通）</text>
+
+  <!-- Open switch -->
+  <line x1="350" y1="296" x2="374" y2="296" class="wire"/>
+  <line x1="434" y1="296" x2="462" y2="296" class="wire"/>
+  <line x1="374" y1="296" x2="428" y2="266" stroke="#b91c1c" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="374" cy="296" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="434" cy="296" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="406" y="328" text-anchor="middle" class="sym-label" fill="#b91c1c">断开（可见缺口）</text>
+
+  <text x="514" y="289" class="body-txt">2 个金属触点与活动闸刀。</text>
+  <text x="514" y="315" class="body-txt">闭合时连成导体，断开时触点分离形成缺口。</text>
+
+  <text x="874" y="289" class="body-txt">控制所在路径的接通与</text>
+  <text x="874" y="315" class="body-txt">切断。</text>
+
+  <line x1="40" y1="350" x2="1120" y2="350" class="divider"/>
+
+  <!-- Row 3: Small bulb (y: 350 to 440) -->
+  <text x="64" y="392" class="item-name">小灯泡</text>
+  <text x="64" y="417" class="small-note">（单灯丝）</text>
+
+  <line x1="262" y1="396" x2="314" y2="396" class="wire"/>
+  <line x1="362" y1="396" x2="414" y2="396" class="wire"/>
+  <circle cx="338" cy="396" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="2.8"/>
+  <line x1="321" y1="379" x2="355" y2="413" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="355" y1="379" x2="321" y2="413" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="286" y="384" text-anchor="middle" class="sym-label">接点 1</text>
+  <text x="390" y="384" text-anchor="middle" class="sym-label">接点 2</text>
+
+  <text x="514" y="388" class="body-txt">两侧短线分别对应底部中央触点与侧面螺纹。</text>
+  <text x="514" y="414" class="body-txt">必须两处各接一根线，电流才经过灯丝。</text>
+
+  <text x="874" y="388" class="body-txt">将电能转化为热和光，</text>
+  <text x="874" y="414" class="body-txt">直观显示回路是否导通。</text>
+
+  <line x1="40" y1="440" x2="1120" y2="440" class="divider"/>
+
+  <!-- Row 4: Wire (y: 440 to 518) -->
+  <text x="64" y="485" class="item-name">导线</text>
+
+  <polyline points="256,486 314,486 314,464 418,464" class="wire"/>
+  <text x="338" y="506" text-anchor="middle" class="sym-label">实线（无箭头，折角不影响连接）</text>
+
+  <text x="514" y="473" class="body-txt">连续实线表示同一段导电通路，</text>
+  <text x="514" y="499" class="body-txt">把一个元件的接点连到另一个元件的接点。</text>
+
+  <text x="874" y="473" class="body-txt">提供低阻碍的导电路径，</text>
+  <text x="874" y="499" class="body-txt">把各元件串成完整回路。</text>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="490" viewBox="0 0 1160 490" role="img" aria-labelledby="title desc">
+  <title id="title">开关闭合与断开时的基本电路对照</title>
+  <desc id="desc">左右对比同一电路在开关闭合与开关断开时的状态。左图开关闭合，电池组、开关、小灯泡和导线形成闭合回路，灯泡发光；右图开关断开，两个金属触点分离留出缺口，回路中断，灯泡熄灭。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
+      .title { font: 700 25px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .panel-title { font: 700 20px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .badge-on { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.5; }
+      .badge-on-txt { font: 700 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #15803d; }
+      .badge-off { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; }
+      .badge-off-txt { font: 700 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #b91c1c; }
+      .wire { stroke: #1e293b; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .label { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .sub-label { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sym-plus { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #dc2626; }
+      .sym-minus { font: 700 24px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .callout { font: 700 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #b91c1c; }
+      .note-box-on { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.5; }
+      .note-box-off { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.5; }
+      .note-txt { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="490" class="bg"/>
+  <text x="40" y="46" class="title">只改变一个地方：开关闭合与断开的电路对照</text>
+
+  <!-- LEFT PANEL: CLOSED CIRCUIT -->
+  <rect x="40" y="68" width="525" height="394" rx="14" class="panel"/>
+  <text x="68" y="106" class="panel-title">开关闭合：形成闭合回路</text>
+  <rect x="412" y="83" width="128" height="32" rx="16" class="badge-on"/>
+  <text x="476" y="104" text-anchor="middle" class="badge-on-txt">灯泡发光</text>
+
+  <!-- Loop: left x=145, right x=445, top y=178, bottom y=318 -->
+  <polyline points="145,227 145,178 256,178" class="wire"/>
+  <polyline points="334,178 445,178 445,222" class="wire"/>
+  <polyline points="445,274 445,318 145,318 145,269" class="wire"/>
+
+  <!-- Battery pack on left (x=145, center y=248) -->
+  <line x1="121" y1="227" x2="169" y2="227" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="133" y1="241" x2="157" y2="241" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="121" y1="255" x2="169" y2="255" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="133" y1="269" x2="157" y2="269" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <text x="111" y="224" text-anchor="end" class="sym-plus">+</text>
+  <text x="111" y="279" text-anchor="end" class="sym-minus">−</text>
+  <text x="95" y="253" text-anchor="end" class="label">电池组</text>
+
+  <!-- Closed switch on top -->
+  <line x1="256" y1="178" x2="334" y2="178" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="256" cy="178" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="334" cy="178" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="295" y="158" text-anchor="middle" class="label">开关（闭合）</text>
+
+  <!-- Lit bulb on right -->
+  <g stroke="#d97706" stroke-width="2.6" stroke-linecap="round">
+    <line x1="412" y1="248" x2="402" y2="248"/>
+    <line x1="478" y1="248" x2="488" y2="248"/>
+    <line x1="421" y1="224" x2="413" y2="216"/>
+    <line x1="469" y1="224" x2="477" y2="216"/>
+    <line x1="421" y1="272" x2="413" y2="280"/>
+    <line x1="469" y1="272" x2="477" y2="280"/>
+  </g>
+  <circle cx="445" cy="248" r="26" fill="#fef08a" stroke="#b45309" stroke-width="2.8"/>
+  <line x1="427" y1="230" x2="463" y2="266" stroke="#92400e" stroke-width="2.6"/>
+  <line x1="463" y1="230" x2="427" y2="266" stroke="#92400e" stroke-width="2.6"/>
+  <text x="502" y="244" class="label">小灯泡</text>
+  <text x="502" y="265" class="sub-label">（亮）</text>
+
+  <text x="295" y="348" text-anchor="middle" class="sub-label">外电路导通 + 电池内部传递电荷 = 闭合回路</text>
+
+  <rect x="64" y="370" width="477" height="68" rx="10" class="note-box-on"/>
+  <text x="84" y="399" class="note-txt">从正极出发，沿导线经闭合的开关、灯丝回到负极，</text>
+  <text x="84" y="423" class="note-txt">整条路径没有断口，自由电荷能够持续定向移动。</text>
+
+  <!-- RIGHT PANEL: OPEN CIRCUIT -->
+  <rect x="595" y="68" width="525" height="394" rx="14" class="panel"/>
+  <text x="623" y="106" class="panel-title">开关断开：回路在开关处中断</text>
+  <rect x="967" y="83" width="128" height="32" rx="16" class="badge-off"/>
+  <text x="1031" y="104" text-anchor="middle" class="badge-off-txt">灯泡熄灭</text>
+
+  <!-- Loop: left x=700, right x=1000, top y=178, bottom y=318 -->
+  <polyline points="700,227 700,178 811,178" class="wire"/>
+  <polyline points="889,178 1000,178 1000,222" class="wire"/>
+  <polyline points="1000,274 1000,318 700,318 700,269" class="wire"/>
+
+  <!-- Battery pack -->
+  <line x1="676" y1="227" x2="724" y2="227" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="688" y1="241" x2="712" y2="241" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="676" y1="255" x2="724" y2="255" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="688" y1="269" x2="712" y2="269" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <text x="666" y="224" text-anchor="end" class="sym-plus">+</text>
+  <text x="666" y="279" text-anchor="end" class="sym-minus">−</text>
+  <text x="650" y="253" text-anchor="end" class="label">电池组</text>
+
+  <!-- Open switch -->
+  <ellipse cx="886" cy="166" rx="22" ry="20" fill="#fee2e2" fill-opacity="0.65" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="811" y1="178" x2="878" y2="142" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="811" cy="178" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="889" cy="178" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="906" y="148" class="callout">触点分离（空气缺口）</text>
+
+  <!-- Unlit bulb -->
+  <circle cx="1000" cy="248" r="26" fill="#ffffff" stroke="#475569" stroke-width="2.8"/>
+  <line x1="982" y1="230" x2="1018" y2="266" stroke="#475569" stroke-width="2.6"/>
+  <line x1="1018" y1="230" x2="982" y2="266" stroke="#475569" stroke-width="2.6"/>
+  <text x="1040" y="244" class="label">小灯泡</text>
+  <text x="1040" y="265" class="sub-label">（灭）</text>
+
+  <text x="850" y="348" text-anchor="middle" class="sub-label">其他元件和导线都没动，仅开关处断开了通路</text>
+
+  <rect x="619" y="370" width="477" height="68" rx="10" class="note-box-off"/>
+  <text x="639" y="399" class="note-txt">开关的两个金属触点分开，中间隔着绝缘的空气，</text>
+  <text x="639" y="423" class="note-txt">回路不再闭合，整条路径上没有持续电流。</text>
+</svg>

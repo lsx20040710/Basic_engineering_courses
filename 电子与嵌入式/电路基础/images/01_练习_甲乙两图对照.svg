@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="515" viewBox="0 0 1160 515" role="img" aria-labelledby="title desc">
+  <title id="title">第 1 章练习题电路图：甲图与乙图对照</title>
+  <desc id="desc">左右并排给出甲图和乙图。甲图开关闭合，正极经开关接到小灯泡侧面金属螺纹，但回电池负极的导线头只碰到灯泡底部的黑色绝缘圈，未碰到中央金属触点。乙图正极直接接到侧面金属螺纹，底部中央触点经闭合的开关回到电池负极。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
+      .title { font: 700 24px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .panel-title { font: 700 21px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .wire { stroke: #1e293b; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .label { font: 700 15.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .sub-label { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .part-label { font: 700 13.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #334155; }
+      .cond-label { font: 700 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .sym-plus { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #dc2626; }
+      .sym-minus { font: 700 24px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .leader { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="515" class="bg"/>
+  <text x="40" y="45" class="title">小练习读图：追踪甲图与乙图的金属通路</text>
+  <text x="40" y="72" class="subtitle">两幅图的电池组与灯泡均完好、开关都已闭合，且灯泡放大画出了金属螺纹、绝缘圈与底部中央触点。</text>
+
+  <!-- ==================== LEFT PANEL: 甲图 ==================== -->
+  <rect x="40" y="92" width="525" height="398" rx="14" class="panel"/>
+  <text x="68" y="128" class="panel-title">甲图</text>
+  <text x="128" y="127" class="sub-label">（开关在正极一侧，已闭合）</text>
+
+  <!-- Battery A -->
+  <line x1="111" y1="254" x2="159" y2="254" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="123" y1="268" x2="147" y2="268" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="111" y1="282" x2="159" y2="282" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="123" y1="296" x2="147" y2="296" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <text x="101" y="252" text-anchor="end" class="sym-plus">+</text>
+  <text x="101" y="305" text-anchor="end" class="sym-minus">−</text>
+  <text x="90" y="280" text-anchor="end" class="label">电池组</text>
+
+  <!-- Top wire: Battery + -> Switch (closed) -> Bulb side metal threads -->
+  <polyline points="135,254 135,175 215,175" class="wire"/>
+  <line x1="215" y1="175" x2="285" y2="175" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="215" cy="175" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="285" cy="175" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="250" y="156" text-anchor="middle" class="label">开关（闭合）</text>
+
+  <polyline points="285,175 335,175 335,296 373,296" class="wire"/>
+  <circle cx="373" cy="296" r="4.5" fill="#1e293b"/>
+
+  <!-- Screw-Base Bulb A -->
+  <circle cx="405" cy="236" r="44" fill="#f8fafc" stroke="#475569" stroke-width="2.2"/>
+  <polyline points="382,282 392,250 392,232" fill="none" stroke="#64748b" stroke-width="2"/>
+  <polyline points="405,342 405,280 418,250 418,232" fill="none" stroke="#64748b" stroke-width="2"/>
+  <polyline points="392,232 396,223 401,232 405,223 409,232 414,223 418,232" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="373" y="277" width="64" height="45" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <line x1="373" y1="289" x2="437" y2="289" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="373" y1="301" x2="437" y2="301" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="373" y1="313" x2="437" y2="313" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="379,322 431,322 421,338 389,338" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M 394 338 L 416 338 Q 405 352 394 338 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Bottom wire in 甲图 touching insulating ring (neutral color so quiz stays fair) -->
+  <polyline points="135,296 135,392 356,392 356,331 384,331" class="wire"/>
+  <circle cx="384" cy="331" r="4.8" fill="#1e293b"/>
+
+  <!-- Callouts for Bulb A -->
+  <line x1="437" y1="296" x2="464" y2="288" class="leader"/>
+  <text x="468" y="292" class="part-label">侧面金属螺纹</text>
+
+  <line x1="426" y1="331" x2="464" y2="331" class="leader"/>
+  <text x="468" y="335" class="part-label">黑色绝缘圈</text>
+
+  <line x1="405" y1="346" x2="405" y2="372" class="leader"/>
+  <line x1="405" y1="372" x2="464" y2="372" class="leader"/>
+  <text x="468" y="376" class="part-label">底部中央触点</text>
+
+  <text x="302" y="432" text-anchor="middle" class="cond-label">上接线接在侧面金属螺纹，下接线头搭在绝缘圈上</text>
+  <text x="302" y="458" text-anchor="middle" class="sub-label">请从正极出发，用手指追踪到负极</text>
+
+  <!-- ==================== RIGHT PANEL: 乙图 ==================== -->
+  <rect x="595" y="92" width="525" height="398" rx="14" class="panel"/>
+  <text x="623" y="128" class="panel-title">乙图</text>
+  <text x="683" y="127" class="sub-label">（开关在灯泡与负极之间，已闭合）</text>
+
+  <!-- Battery B -->
+  <line x1="666" y1="254" x2="714" y2="254" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="678" y1="268" x2="702" y2="268" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="666" y1="282" x2="714" y2="282" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="678" y1="296" x2="702" y2="296" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <text x="656" y="252" text-anchor="end" class="sym-plus">+</text>
+  <text x="656" y="305" text-anchor="end" class="sym-minus">−</text>
+  <text x="645" y="280" text-anchor="end" class="label">电池组</text>
+
+  <polyline points="690,254 690,175 890,175 890,296 928,296" class="wire"/>
+  <circle cx="928" cy="296" r="4.5" fill="#1e293b"/>
+
+  <!-- Screw-Base Bulb B -->
+  <circle cx="960" cy="236" r="44" fill="#f8fafc" stroke="#475569" stroke-width="2.2"/>
+  <polyline points="937,282 947,250 947,232" fill="none" stroke="#64748b" stroke-width="2"/>
+  <polyline points="960,342 960,280 973,250 973,232" fill="none" stroke="#64748b" stroke-width="2"/>
+  <polyline points="947,232 951,223 956,232 960,223 964,232 969,223 973,232" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="928" y="277" width="64" height="45" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <line x1="928" y1="289" x2="992" y2="289" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="928" y1="301" x2="992" y2="301" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="928" y1="313" x2="992" y2="313" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="934,322 986,322 976,338 944,338" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M 949 338 L 971 338 Q 960 352 949 338 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Bottom wire in 乙图 -->
+  <polyline points="960,345 960,392 855,392" class="wire"/>
+  <circle cx="960" cy="345" r="4.5" fill="#1e293b"/>
+
+  <line x1="785" y1="392" x2="855" y2="392" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="785" cy="392" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="855" cy="392" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="820" y="373" text-anchor="middle" class="label">开关（闭合）</text>
+
+  <polyline points="785,392 690,392 690,296" class="wire"/>
+
+  <!-- Callouts for Bulb B -->
+  <line x1="992" y1="296" x2="1018" y2="288" class="leader"/>
+  <text x="1022" y="292" class="part-label">侧面金属螺纹</text>
+
+  <line x1="981" y1="331" x2="1018" y2="331" class="leader"/>
+  <text x="1022" y="335" class="part-label">黑色绝缘圈</text>
+
+  <line x1="965" y1="348" x2="1018" y2="372" class="leader"/>
+  <text x="1022" y="376" class="part-label">底部中央触点</text>
+
+  <text x="857" y="432" text-anchor="middle" class="cond-label">两根线分别接在侧面金属螺纹与底部中央触点</text>
+  <text x="857" y="458" text-anchor="middle" class="sub-label">请先自己判断，再核对下方参考结果</text>
+</svg>

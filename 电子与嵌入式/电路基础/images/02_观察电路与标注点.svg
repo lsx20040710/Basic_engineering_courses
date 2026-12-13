@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+  <title id="title">第 2 章观察用基本电路与观测位置标注</title>
+  <desc id="desc">在 3 V 理想直流电源、开关与小灯泡组成的单回路电路图上，标出用于观察电压的一对点（正极 P、负极 N）以及用于观察电流的两个导线截面（灯泡前的截面 A 和灯泡后的截面 B）。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
+      .title { font: 700 23px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .wire { stroke: #1e293b; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .label { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .sub-label { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .node-p { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #dc2626; }
+      .node-n { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .volt-txt { font: 700 16px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #b91c1c; }
+      .curr-txt { font: 700 15px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #1d4ed8; }
+      .sec-line { stroke: #2563eb; stroke-width: 2.4; stroke-dasharray: 5 4; }
+      .legend-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .legend-txt { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="960" height="390" class="bg"/>
+  <text x="36" y="42" class="title">本章观察的电路：标出一对点（P、N）和两个截面（A、B）</text>
+  <text x="36" y="68" class="subtitle">开关位于电池正极一侧；接下来分别观察 P 与 N 之间的电压，以及通过截面 A、B 的电流。</text>
+
+  <!-- Main Schematic Card -->
+  <rect x="36" y="88" width="560" height="274" rx="14" class="panel"/>
+
+  <!-- Circuit loop: battery x=210, bulb x=480, top y=156, bottom y=296, center y=226 -->
+  <polyline points="210,205 210,156 296,156" class="wire"/>
+  <polyline points="372,156 480,156 480,200" class="wire"/>
+  <polyline points="480,252 480,296 210,296 210,247" class="wire"/>
+
+  <!-- Battery plates (x=210, center y=226) -->
+  <line x1="187" y1="205" x2="233" y2="205" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="199" y1="219" x2="221" y2="219" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="187" y1="233" x2="233" y2="233" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="199" y1="247" x2="221" y2="247" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+
+  <!-- Nodes P and N -->
+  <circle cx="210" cy="178" r="5.5" fill="#dc2626"/>
+  <text x="224" y="184" class="node-p">P (+)</text>
+  <circle cx="210" cy="274" r="5.5" fill="#334155"/>
+  <text x="224" y="280" class="node-n">N (−)</text>
+
+  <!-- Voltage bracket -->
+  <line x1="168" y1="178" x2="202" y2="178" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="168" y1="274" x2="202" y2="274" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="168" y1="184" x2="168" y2="268" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="168,178 163,187 173,187" fill="#dc2626"/>
+  <polygon points="168,274 163,265 173,265" fill="#dc2626"/>
+  <rect x="64" y="200" width="94" height="52" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="111" y="222" text-anchor="middle" class="volt-txt">3 V 电源</text>
+  <text x="111" y="242" text-anchor="middle" class="sub-label">P 相对 N</text>
+
+  <!-- Switch (shown closed as baseline layout, clearly labeled 开关) -->
+  <line x1="296" y1="156" x2="372" y2="156" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="296" cy="156" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="372" cy="156" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="334" y="136" text-anchor="middle" class="label">开关</text>
+
+  <!-- Cross-section A -->
+  <line x1="428" y1="136" x2="428" y2="176" class="sec-line"/>
+  <rect x="388" y="102" width="136" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="456" y="121" text-anchor="middle" class="curr-txt">截面 A（灯泡前）</text>
+
+  <!-- Bulb -->
+  <circle cx="480" cy="226" r="26" fill="#ffffff" stroke="#1e293b" stroke-width="2.8"/>
+  <line x1="462" y1="208" x2="498" y2="244" stroke="#1e293b" stroke-width="2.6"/>
+  <line x1="498" y1="208" x2="462" y2="244" stroke="#1e293b" stroke-width="2.6"/>
+  <text x="518" y="232" class="label">小灯泡</text>
+
+  <!-- Cross-section B -->
+  <line x1="348" y1="276" x2="348" y2="316" class="sec-line"/>
+  <rect x="280" y="322" width="136" height="28" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="348" y="341" text-anchor="middle" class="curr-txt">截面 B（灯泡后）</text>
+
+  <!-- Right Legend Card -->
+  <rect x="616" y="88" width="308" height="274" rx="14" class="panel"/>
+  <text x="640" y="126" class="legend-title">两种观察方式</text>
+
+  <rect x="640" y="146" width="260" height="90" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.4"/>
+  <text x="658" y="174" class="volt-txt">1. 盯住一对点：P 与 N</text>
+  <text x="658" y="200" class="legend-txt">比较两点之间的电势差，</text>
+  <text x="658" y="222" class="legend-txt">这就是电压 U（伏特 V）。</text>
+
+  <rect x="640" y="252" width="260" height="90" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <text x="658" y="280" class="curr-txt">2. 盯住一个截面：A 或 B</text>
+  <text x="658" y="306" class="legend-txt">数每秒通过截面的净电荷量，</text>
+  <text x="658" y="328" class="legend-txt">这就是电流 I（安培 A）。</text>
+</svg>

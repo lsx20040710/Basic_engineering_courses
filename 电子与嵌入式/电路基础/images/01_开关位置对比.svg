@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="475" viewBox="0 0 1160 475" role="img" aria-labelledby="title desc">
+  <title id="title">开关放在正极一侧与负极一侧的断开效果对比</title>
+  <desc id="desc">左右并排展示同一单回路电路的两种开关位置：左图开关位于电池正极与小灯泡之间并断开，右图开关移到小灯泡与电池负极之间并断开。两种接法都只有一条经过灯丝的路径，任意一处断开，灯泡都熄灭。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
+      .title { font: 700 25px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .panel-title { font: 700 19.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .badge-off { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; }
+      .badge-off-txt { font: 700 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #b91c1c; }
+      .wire { stroke: #1e293b; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .label { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .sub-label { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sym-plus { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #dc2626; }
+      .sym-minus { font: 700 24px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .callout { font: 700 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #b91c1c; }
+      .summary { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.6; }
+      .summary-txt { font: 700 16.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e3a8a; }
+      .summary-sub { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e40af; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="475" class="bg"/>
+  <text x="40" y="46" class="title">把开关移到灯泡另一侧：两种接法断开后的结果对比</text>
+
+  <!-- LEFT PANEL: Switch on + side (open) -->
+  <rect x="40" y="68" width="525" height="310" rx="14" class="panel"/>
+  <text x="68" y="106" class="panel-title">接法 A：开关在正极与灯泡之间</text>
+  <rect x="415" y="83" width="124" height="32" rx="16" class="badge-off"/>
+  <text x="477" y="104" text-anchor="middle" class="badge-off-txt">断开后熄灭</text>
+
+  <!-- Loop A: left x=145, right x=445, top y=170, bottom y=315 -->
+  <polyline points="145,222 145,170 256,170" class="wire"/>
+  <polyline points="334,170 445,170 445,217" class="wire"/>
+  <polyline points="445,269 445,315 145,315 145,264" class="wire"/>
+
+  <!-- Battery A (x=145, center y=243) -->
+  <line x1="121" y1="222" x2="169" y2="222" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="133" y1="236" x2="157" y2="236" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="121" y1="250" x2="169" y2="250" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="133" y1="264" x2="157" y2="264" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <text x="111" y="219" text-anchor="end" class="sym-plus">+</text>
+  <text x="111" y="274" text-anchor="end" class="sym-minus">−</text>
+  <text x="95" y="248" text-anchor="end" class="label">电池组</text>
+
+  <!-- Open Switch A on top -->
+  <ellipse cx="331" cy="158" rx="22" ry="20" fill="#fee2e2" fill-opacity="0.65" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="256" y1="170" x2="322" y2="134" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="256" cy="170" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="334" cy="170" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="355" y="138" class="callout">在此处断开</text>
+
+  <!-- Unlit Bulb A -->
+  <circle cx="445" cy="243" r="26" fill="#ffffff" stroke="#475569" stroke-width="2.8"/>
+  <line x1="427" y1="225" x2="463" y2="261" stroke="#475569" stroke-width="2.6"/>
+  <line x1="463" y1="225" x2="427" y2="261" stroke="#475569" stroke-width="2.6"/>
+  <text x="485" y="249" class="label">小灯泡</text>
+
+  <text x="295" y="352" text-anchor="middle" class="sub-label">正极侧断开，整条单回路无法闭合</text>
+
+  <!-- RIGHT PANEL: Switch on - side (open) -->
+  <rect x="595" y="68" width="525" height="310" rx="14" class="panel"/>
+  <text x="623" y="106" class="panel-title">接法 B：开关移到灯泡与负极之间</text>
+  <rect x="970" y="83" width="124" height="32" rx="16" class="badge-off"/>
+  <text x="1032" y="104" text-anchor="middle" class="badge-off-txt">同样熄灭</text>
+
+  <!-- Loop B: left x=700, right x=1000, top y=170, bottom y=315 -->
+  <polyline points="700,222 700,170 1000,170 1000,217" class="wire"/>
+  <polyline points="1000,269 1000,315 889,315" class="wire"/>
+  <polyline points="811,315 700,315 700,264" class="wire"/>
+
+  <!-- Battery B (x=700, center y=243) -->
+  <line x1="676" y1="222" x2="724" y2="222" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="688" y1="236" x2="712" y2="236" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="676" y1="250" x2="724" y2="250" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="688" y1="264" x2="712" y2="264" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <text x="666" y="219" text-anchor="end" class="sym-plus">+</text>
+  <text x="666" y="274" text-anchor="end" class="sym-minus">−</text>
+  <text x="650" y="248" text-anchor="end" class="label">电池组</text>
+
+  <!-- Unlit Bulb B -->
+  <circle cx="1000" cy="243" r="26" fill="#ffffff" stroke="#475569" stroke-width="2.8"/>
+  <line x1="982" y1="225" x2="1018" y2="261" stroke="#475569" stroke-width="2.6"/>
+  <line x1="1018" y1="225" x2="982" y2="261" stroke="#475569" stroke-width="2.6"/>
+  <text x="1040" y="249" class="label">小灯泡</text>
+
+  <!-- Open Switch B on bottom (x=811 to 889, y=315) -->
+  <ellipse cx="886" cy="303" rx="22" ry="20" fill="#fee2e2" fill-opacity="0.65" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="811" y1="315" x2="877" y2="279" stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="811" cy="315" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="889" cy="315" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="850" y="264" text-anchor="middle" class="callout">开关移到这里断开</text>
+
+  <text x="850" y="352" text-anchor="middle" class="sub-label">正极虽连着灯泡，但回负极的路断了，同样没有持续电流</text>
+
+  <!-- Bottom takeaway banner -->
+  <rect x="40" y="396" width="1080" height="58" rx="12" class="summary"/>
+  <text x="580" y="422" text-anchor="middle" class="summary-txt">核心结论：两种接法都只有一条经过灯丝的单一路径</text>
+  <text x="580" y="445" text-anchor="middle" class="summary-sub">无论缺口出现在灯泡之前还是之后，整条回路都不再闭合，灯丝里都不会有持续电流，灯泡都会熄灭。</text>
+</svg>

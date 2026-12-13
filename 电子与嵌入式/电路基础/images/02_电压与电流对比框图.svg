@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="478" viewBox="0 0 1160 478" role="img" aria-labelledby="title desc">
+  <title id="title">电压与电流核心区别对照框图</title>
+  <desc id="desc">左右两栏对照电压 U 和电流 I 的符号单位、物理含义、必须追问的空间位置、开关断开时的表现以及在单回路里的特点，帮助读者把日常口中的“电”拆成两个不同物理量。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 25px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .card-u { fill: #ffffff; stroke: #dc2626; stroke-width: 2; }
+      .card-i { fill: #ffffff; stroke: #2563eb; stroke-width: 2; }
+      .head-u { fill: #fef2f2; }
+      .head-i { fill: #eff6ff; }
+      .col-title-u { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #991b1b; }
+      .col-title-i { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e40af; }
+      .col-sub { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .row-tag-u { fill: #fee2e2; }
+      .row-tag-u-txt { font: 700 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #b91c1c; }
+      .row-tag-i { fill: #dbeafe; }
+      .row-tag-i-txt { font: 700 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1d4ed8; }
+      .row-txt { font: 15.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
+      .row-bold { font: 700 15.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .div { stroke: #e2e8f0; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="478" class="bg"/>
+  <text x="40" y="46" class="title">把模糊的“电”拆成两个量：电压与电流速查对照</text>
+  <text x="40" y="73" class="subtitle">听到电压先问“哪两点之间”，听到电流先问“流过哪段导线”。</text>
+
+  <!-- ==================== LEFT CARD: VOLTAGE U ==================== -->
+  <rect x="40" y="94" width="525" height="358" rx="14" fill="#ffffff"/>
+  <path d="M 54 94 L 551 94 Q 565 94 565 108 L 565 164 L 40 164 L 40 108 Q 40 94 54 94 Z" class="head-u"/>
+  <line x1="40" y1="164" x2="565" y2="164" stroke="#fecaca" stroke-width="1.6"/>
+  <rect x="40" y="94" width="525" height="358" rx="14" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="66" y="128" class="col-title-u">电压 U（伏特，V）</text>
+  <text x="66" y="152" class="col-sub">描述“两点之间的电势差”</text>
+
+  <!-- Row 1 -->
+  <rect x="64" y="182" width="96" height="28" rx="6" class="row-tag-u"/>
+  <text x="112" y="201" text-anchor="middle" class="row-tag-u-txt">物理含义</text>
+  <text x="176" y="198" class="row-txt">单位正电荷在两点间的电势能之差</text>
+  <text x="176" y="220" class="col-sub">（可类比“高度差”，1 V = 1 J/C）</text>
+  <line x1="64" y1="236" x2="541" y2="236" class="div"/>
+
+  <!-- Row 2 -->
+  <rect x="64" y="252" width="96" height="28" rx="6" class="row-tag-u"/>
+  <text x="112" y="271" text-anchor="middle" class="row-tag-u-txt">关键追问</text>
+  <text x="176" y="268" class="row-bold">“相对哪一点？”</text>
+  <text x="176" y="290" class="col-sub">必须成对指定两点（如以 N 为零点，P 比 N 高 3 V）</text>
+  <line x1="64" y1="306" x2="541" y2="306" class="div"/>
+
+  <!-- Row 3 -->
+  <rect x="64" y="322" width="96" height="28" rx="6" class="row-tag-u"/>
+  <text x="112" y="341" text-anchor="middle" class="row-tag-u-txt">开关断开</text>
+  <text x="176" y="341" class="row-txt">理想电源两端（P 与 N 之间）<tspan class="row-bold" fill="#b91c1c">仍保持 3 V</tspan></text>
+  <line x1="64" y1="366" x2="541" y2="366" class="div"/>
+
+  <!-- Row 4 -->
+  <rect x="64" y="382" width="96" height="28" rx="6" class="row-tag-u"/>
+  <text x="112" y="401" text-anchor="middle" class="row-tag-u-txt">电路角色</text>
+  <text x="176" y="400" class="row-txt">提供推动电荷移动的能量差；</text>
+  <text x="176" y="424" class="row-txt">有电压不代表回路一定有电流。</text>
+
+  <!-- ==================== RIGHT CARD: CURRENT I ==================== -->
+  <rect x="595" y="94" width="525" height="358" rx="14" fill="#ffffff"/>
+  <path d="M 609 94 L 1106 94 Q 1120 94 1120 108 L 1120 164 L 595 164 L 595 108 Q 595 94 609 94 Z" class="head-i"/>
+  <line x1="595" y1="164" x2="1120" y2="164" stroke="#bfdbfe" stroke-width="1.6"/>
+  <rect x="595" y="94" width="525" height="358" rx="14" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="621" y="128" class="col-title-i">电流 I（安培 A / 毫安 mA）</text>
+  <text x="621" y="152" class="col-sub">描述“每秒通过某一截面的净电荷量”</text>
+
+  <!-- Row 1 -->
+  <rect x="619" y="182" width="96" height="28" rx="6" class="row-tag-i"/>
+  <text x="667" y="201" text-anchor="middle" class="row-tag-i-txt">物理含义</text>
+  <text x="731" y="198" class="row-txt">每秒通过截面 1 库仑（C）即为 1 安培（A）</text>
+  <text x="731" y="220" class="col-sub">（常用换算：1 A = 1000 mA）</text>
+  <line x1="619" y1="236" x2="1096" y2="236" class="div"/>
+
+  <!-- Row 2 -->
+  <rect x="619" y="252" width="96" height="28" rx="6" class="row-tag-i"/>
+  <text x="667" y="271" text-anchor="middle" class="row-tag-i-txt">关键追问</text>
+  <text x="731" y="268" class="row-bold">“通过哪一段导线或元件？”</text>
+  <text x="731" y="290" class="col-sub">外电路约定方向从正极经负载回负极（与电子反向）</text>
+  <line x1="619" y1="306" x2="1096" y2="306" class="div"/>
+
+  <!-- Row 3 -->
+  <rect x="619" y="322" width="96" height="28" rx="6" class="row-tag-i"/>
+  <text x="667" y="341" text-anchor="middle" class="row-tag-i-txt">开关断开</text>
+  <text x="731" y="341" class="row-txt">单回路中断，稳态电流降为 <tspan class="row-bold" fill="#1d4ed8">0 mA</tspan></text>
+  <line x1="619" y1="366" x2="1096" y2="366" class="div"/>
+
+  <!-- Row 4 -->
+  <rect x="619" y="382" width="96" height="28" rx="6" class="row-tag-i"/>
+  <text x="667" y="401" text-anchor="middle" class="row-tag-i-txt">单回路规律</text>
+  <text x="731" y="400" class="row-txt">闭合稳态下，灯泡前后各处电流相等；</text>
+  <text x="731" y="424" class="row-txt">灯丝消耗电能转为热和光，不消耗电荷。</text>
+</svg>

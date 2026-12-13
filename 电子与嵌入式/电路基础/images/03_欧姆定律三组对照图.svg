@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="495" viewBox="0 0 1160 495" role="img" aria-labelledby="title desc">
+  <title id="title">欧姆定律三组理想模型数据对照图</title>
+  <desc id="desc">三组理想电路的电压、电阻与电流。蓝色条的长度表示电流。甲为 3 V、1000 Ω、3 mA。乙将电阻加倍到 2000 Ω，丙将电压减半到 1.5 V，两者电流均为 1.5 mA。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
+      .title { font: 700 25px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .case-title { font: 700 20px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .tag-base { fill: #e2e8f0; }
+      .tag-base-txt { font: 700 13.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #334155; }
+      .tag-chg { fill: #fef3c7; }
+      .tag-chg-txt { font: 700 13.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #b45309; }
+      .param-key { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .param-val { font: 700 18px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .param-hi { font: 700 18px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #b45309; }
+      .curr-val { font: 700 20px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1d4ed8; }
+      .rule-card { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.6; }
+      .rule-title { font: 700 17px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e3a8a; }
+      .rule-txt { font: 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e40af; }
+      .foot-txt { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="495" class="bg"/>
+  <text x="40" y="45" class="title">三组控制变量对照：电压、电阻怎样决定电流大小</text>
+  <text x="40" y="72" class="subtitle">蓝色条长度按电流大小严格等比例绘制（3 mA 与 1.5 mA 长度比为 2 : 1）。</text>
+
+  <!-- ==================== CASE 甲 ==================== -->
+  <rect x="40" y="94" width="340" height="236" rx="14" class="card"/>
+  <text x="66" y="130" class="case-title">情形甲</text>
+  <rect x="148" y="110" width="96" height="26" rx="13" class="tag-base"/>
+  <text x="196" y="128" text-anchor="middle" class="tag-base-txt">对照基准</text>
+
+  <text x="66" y="168" class="param-key">电阻两端电压 U</text>
+  <text x="352" y="168" text-anchor="end" class="param-val">3 V</text>
+  <line x1="66" y1="180" x2="352" y2="180" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="66" y="208" class="param-key">定值电阻 R</text>
+  <text x="352" y="208" text-anchor="end" class="param-val">1000 Ω（1 kΩ）</text>
+  <line x1="66" y1="220" x2="352" y2="220" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="66" y="248" class="param-key">通过电阻的电流 I</text>
+  <text x="352" y="250" text-anchor="end" class="curr-val">3.0 mA</text>
+  <!-- Bar background (width 286 = 3.0 mA full scale) -->
+  <rect x="66" y="266" width="286" height="24" rx="6" fill="#e2e8f0"/>
+  <rect x="66" y="266" width="286" height="24" rx="6" fill="#2563eb"/>
+  <text x="209" y="313" text-anchor="middle" class="foot-txt">I = 3 V / 1000 Ω = 0.003 A</text>
+
+  <!-- ==================== CASE 乙 ==================== -->
+  <rect x="410" y="94" width="340" height="236" rx="14" class="card"/>
+  <text x="436" y="130" class="case-title">情形乙</text>
+  <rect x="518" y="110" width="132" height="26" rx="13" class="tag-chg"/>
+  <text x="584" y="128" text-anchor="middle" class="tag-chg-txt">只把电阻加倍</text>
+
+  <text x="436" y="168" class="param-key">电阻两端电压 U</text>
+  <text x="722" y="168" text-anchor="end" class="param-val">3 V（不变）</text>
+  <line x1="436" y1="180" x2="722" y2="180" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="436" y="208" class="param-key">定值电阻 R</text>
+  <text x="722" y="208" text-anchor="end" class="param-hi">2000 Ω（×2）</text>
+  <line x1="436" y1="220" x2="722" y2="220" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="436" y="248" class="param-key">通过电阻的电流 I</text>
+  <text x="722" y="250" text-anchor="end" class="curr-val">1.5 mA</text>
+  <!-- Bar: exact half width = 143 -->
+  <rect x="436" y="266" width="286" height="24" rx="6" fill="#e2e8f0"/>
+  <rect x="436" y="266" width="143" height="24" rx="6" fill="#3b82f6"/>
+  <text x="579" y="313" text-anchor="middle" class="foot-txt">I = 3 V / 2000 Ω = 0.0015 A</text>
+
+  <!-- ==================== CASE 丙 ==================== -->
+  <rect x="780" y="94" width="340" height="236" rx="14" class="card"/>
+  <text x="806" y="130" class="case-title">情形丙</text>
+  <rect x="888" y="110" width="132" height="26" rx="13" class="tag-chg"/>
+  <text x="954" y="128" text-anchor="middle" class="tag-chg-txt">只把电压减半</text>
+
+  <text x="806" y="168" class="param-key">电阻两端电压 U</text>
+  <text x="1092" y="168" text-anchor="end" class="param-hi">1.5 V（÷2）</text>
+  <line x1="806" y1="180" x2="1092" y2="180" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="806" y="208" class="param-key">定值电阻 R</text>
+  <text x="1092" y="208" text-anchor="end" class="param-val">1000 Ω（不变）</text>
+  <line x1="806" y1="220" x2="1092" y2="220" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="806" y="248" class="param-key">通过电阻的电流 I</text>
+  <text x="1092" y="250" text-anchor="end" class="curr-val">1.5 mA</text>
+  <!-- Bar: exact half width = 143 -->
+  <rect x="806" y="266" width="286" height="24" rx="6" fill="#e2e8f0"/>
+  <rect x="806" y="266" width="143" height="24" rx="6" fill="#3b82f6"/>
+  <text x="949" y="313" text-anchor="middle" class="foot-txt">I = 1.5 V / 1000 Ω = 0.0015 A</text>
+
+  <!-- ==================== COMPARISON RULE CARDS ==================== -->
+  <rect x="40" y="352" width="525" height="92" rx="12" class="rule-card"/>
+  <text x="66" y="384" class="rule-title">对比甲与乙：电压不变，电阻加倍 ⇒ 电流减半</text>
+  <text x="66" y="411" class="rule-txt">同为 3 V 时，1000 Ω 换为 2000 Ω，阻碍加倍，</text>
+  <text x="66" y="433" class="rule-txt">电流从 3 mA 降为 1.5 mA（电流与电阻成反比）。</text>
+
+  <rect x="595" y="352" width="525" height="92" rx="12" class="rule-card"/>
+  <text x="621" y="384" class="rule-title">对比甲与丙：电阻不变，电压减半 ⇒ 电流减半</text>
+  <text x="621" y="411" class="rule-txt">同为 1000 Ω 时，3 V 降为 1.5 V，驱动电势差减半，</text>
+  <text x="621" y="433" class="rule-txt">电流同样降为 1.5 mA（电流与电压成正比）。</text>
+
+  <text x="580" y="476" text-anchor="middle" class="foot-txt">乙、丙得到的电流同为 1.5 mA，但改变的条件不同：乙是电阻加倍，丙是电压减半。</text>
+</svg>
