@@ -99,7 +99,7 @@ cat robot_note.txt
 
 ![Ubuntu 中写笔记、追加文字、复制和改名的实际记录](../images/05_actual_file_operations.png)
 
-图中最后没有 `note_copy.txt`，但还有 `note.txt`，这两处一起说明复制后只改了副本的名字。截图来自 Ubuntu 24.04 容器，不表示在 WSL 图形界面实测。
+图中最后没有 `note_copy.txt`，但还有 `note.txt`，这两处一起说明复制后只改了副本的名字。
 
 ## 文字变多后，怎样查看与查找
 
@@ -111,7 +111,7 @@ grep "robot" note.txt
 
 `grep` 查找包含给定文字的行，本例预期只显示 `hello robot`。没有匹配时通常没有输出，不代表文件为空；可以用 `cat note.txt` 检查全部内容。
 
-文件变长时，可用 `less note.txt` 分页查看：方向键滚动，按 `q` 退出回到提示符。如果精简系统没有 `less`，先用本课的 `cat` 查看短文件，安装方法留到软件管理课。
+文件变长时，可用 `less note.txt` 分页查看：方向键滚动，按 `q` 退出回到提示符。
 
 | 已出现的命令 | 你可以怎样检查结果 |
 | --- | --- |
@@ -120,11 +120,8 @@ grep "robot" note.txt
 | `cat`、`less` | 查看文本内容 |
 | `cp`、`mv` | 比较源名字、目标名字和内容 |
 | `grep` | 看匹配的是哪一行 |
-| `command -v` | 查询 Shell 会使用的命令入口 |
 
-例如 `command -v ls` 通常显示程序路径；`command -v cd` 可能只显示 `cd`，因为它是 Bash 自己提供的内建命令，结果不总是磁盘文件路径。
-
-不确定选项时可用 `ls --help`；要看本机手册可用 `man ls`，按 `q` 退出。有些最小系统未装手册，`man` 不存在不等于 `ls` 不存在。
+不确定选项时可用 `ls --help`；要看本机手册可用 `man ls`，按 `q` 退出。
 
 ## 删除前，先确认完整目标
 
@@ -152,7 +149,7 @@ ls ~/linux_practice
 
 主目录里的本课练习一般不用 `sudo`。如果出现 `Permission denied`，先用 `pwd` 和 `ls -l` 核对目标位置与文件权限，不把所有失败都改成管理员执行。
 
-只把需要的权限用于对应命令，称为**最小权限**。密码在终端提示出现时手动输入；不写入脚本、环境变量或 `echo 密码 | sudo -S`，也不为整个用户设置 `NOPASSWD: ALL` 来跳过所有确认。这些做法会扩大错误操作和其他程序取得管理权限的影响。
+只把需要的权限用于对应命令，称为**最小权限**。密码在终端提示出现时手动输入，不要把密码写进脚本，也不要为了图省事给所有命令设置免密执行。这些做法会扩大错误操作和其他程序取得管理权限的影响。
 
 Ubuntu 里的系统软件常以**软件包**组织，包含程序、库和配置等；`apt` 根据软件仓库中的信息管理它们。下面只读命令结构，不要求现在安装 `tree`：
 
@@ -186,9 +183,6 @@ sudo apt install tree
 | Ubuntu 官方命令行入门 | https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/ | 2026-07-14 | 学习创建、移动、复制、删除、手册页和 `sudo` |
 | GNU Coreutils 官方手册 | https://www.gnu.org/software/coreutils/manual/coreutils.html | 2026-07-14 | 查询 `ls`、`cp`、`mv`、`rm` 等基础命令 |
 | Ubuntu `sudo` 手册页 | https://manpages.ubuntu.com/manpages/noble/man8/sudo.8.html | 2026-07-17 | 核对 `sudo` 的权限提升作用和认证方式 |
-
-| Canonical 官方固定源文 | [命令行入门](https://github.com/canonical/ubuntu-desktop-documentation/blob/b5b6f4305211682320d753af5dcf51bca1745eba/docs/tutorial/the-linux-command-line-for-beginners.md) | 2026-10-02 核对 | 终端、路径、文件操作；当前源文的 26.04 界面不当作本课 24.04 截图 |
-| 本文实际终端截图 | Ubuntu 24.04.5 容器，Bash 5.2.21、APT 2.8.3；[配图来源与核验](../配图来源与核验.md) | 2026-10-02 截取 | 对照实际输入、输出和错误，不代表 Windows、WSL 或 ROS 2 实测 |
 
 ## 下一篇
 

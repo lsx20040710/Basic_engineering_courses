@@ -58,7 +58,7 @@ AI 生成教学示意，非实拍。
 
 ![Windows 开始菜单中的 WSL 入口示例](../images/02_wsl_start_menu_entry.png)
 
-这张旧图只显示 Windows 开始菜单中的 `WSL` 入口，不是 `Ubuntu-24.04` 安装完成的证据。实际应搜索 `Ubuntu-24.04` 并打开目标应用；若只找到 WSL，在 PowerShell 用 `wsl --list --verbose` 核对安装项，再用 `wsl -d Ubuntu-24.04` 启动。以后使用不需要重复安装。
+这张图显示的是 Windows 开始菜单中的 `WSL` 入口。实际启动时请直接搜索并打开 `Ubuntu-24.04`；如果只找到 `WSL`，可以先在 PowerShell 运行 `wsl --list --verbose` 核对已安装项，再用 `wsl -d Ubuntu-24.04` 启动。以后使用不需要重复安装。
 
 首次启动会解压、配置系统，并要求创建 Linux 用户名和密码。用户名可以用小写英文，例如 `learner`，但要以自己填写的名字为准。这个账号属于 Ubuntu，不必与 Windows 用户同名。
 
@@ -97,8 +97,6 @@ sudo apt upgrade
 这里的 `sudo` 请求以管理权限执行后面的命令，可能要求输入刚才创建的 **Linux 密码**，输入时仍不会显示。`apt update` 更新可安装软件的索引；`apt upgrade` 再根据索引升级已安装的软件。
 
 第二条命令如果列出需要变更的包并询问 `Do you want to continue? [Y/n]`，先读清单，接受这次更新再输入 `Y`。如果没有待更新软件，可能不会询问。出现下载失败或 `E:` 错误时，先按错误处理，不能把最后显示了提示符当成更新成功。
-
-有些安装说明使用 `sudo apt full-upgrade`。它允许为完成依赖调整移除已安装的包，需要额外检查清单；本篇默认使用 `upgrade`。`-y` 会自动回答确认问题，因此这里保留人工确认。软件管理课会进一步解释这些区别。
 
 ## 两个“版本”分别检查
 
@@ -166,7 +164,7 @@ wsl --set-version Ubuntu-24.04 2
 | `pwd` 仍是 `/mnt/c/...` | 当前目录在 Windows 挂载路径 | 在 Ubuntu 执行 `cd ~`，再用 `pwd` 确认 |
 | Ubuntu 版本不是 `24.04` | 进入或安装了另一发行版 | 用 PowerShell 列表核对名称，并用 `wsl -d Ubuntu-24.04` 进入目标；不删除已有发行版来凑结果 |
 
-处理后重新执行刚才未通过的检查，判断范围仍是“Ubuntu 24.04 + WSL 2 可用”。这一步没有安装 ROS 2，也没有证明摄像头或 USB 设备已经能使用。
+处理后重新执行刚才未通过的检查，确认 Ubuntu 24.04 和 WSL 2 均已就绪。
 
 ## 小练习：两条记录应该怎样读
 
@@ -195,10 +193,6 @@ wsl --set-version Ubuntu-24.04 2
 | Ubuntu 24.04 LTS 发行说明 | https://documentation.ubuntu.com/release-notes/24.04/ | 2026-07-28 | 核对 24.04 LTS 名称和标准安全维护期限 |
 | Ubuntu 24.04 官方桌面安装教程 | https://documentation.ubuntu.com/desktop/en/24.04/tutorial/install-ubuntu-desktop/ | 2026-07-24 | 原生安装时核对启动盘、磁盘分区和安装向导 |
 | Ubuntu 官方：在 WSL 2 中安装 Ubuntu | https://documentation.ubuntu.com/wsl/latest/guides/install-ubuntu-wsl2/ | 2026-07-17 | 交叉核对 Ubuntu 在 WSL 2 中的安装与首次启动流程 |
-
-| Microsoft 官方固定源文 | [WSL 安装](https://github.com/MicrosoftDocs/WSL/blob/a1473a69d10c9eacdfe5e99f7496652795af28d9/WSL/install.md)、[命令](https://github.com/MicrosoftDocs/WSL/blob/a1473a69d10c9eacdfe5e99f7496652795af28d9/WSL/basic-commands.md)、[文件系统](https://github.com/MicrosoftDocs/WSL/blob/a1473a69d10c9eacdfe5e99f7496652795af28d9/WSL/filesystems.md) | 2026-10-02 核对 | 系统要求、指定发行版、WSL 版本与主目录建议；Windows 步骤未实测 |
-| Ubuntu 24.04 软件包中的支持期限记录 | [distro-info-data（Noble）](https://packages.ubuntu.com/noble/distro-info-data)；`0.72-0ubuntu0.24.04.1` 的 `/usr/share/distro-info/ubuntu.csv` | 2026-10-02 本地核对 | Noble 的 `eol` 为 2029-05-31；发行说明页面未重新读取，原链接及日期保留 |
-| Ubuntu 24.04 APT 本机手册 | `apt 2.8.3` 提供的 `apt(8)`；[APT 手册入口](https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html) | 2026-10-02 核对 | 区分 upgrade、full-upgrade 与人工确认 |
 
 ## 下一篇
 

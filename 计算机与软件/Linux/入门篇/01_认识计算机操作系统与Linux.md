@@ -99,8 +99,6 @@ ROS 2 提供程序之间交换数据和组织机器人软件的工具。它运�
 | Ubuntu Robotics 官方介绍 | https://ubuntu.com/robotics | 2026-07-17 | 了解 Ubuntu 与 ROS、机器人软件生态的关系 |
 | Linux Kernel 官方站点 | https://www.kernel.org/ | 2026-07-17 | 确认 Linux 内核的官方发布入口 |
 
-| ROS 2 官方固定源文 | [Jazzy Ubuntu deb 安装](https://github.com/ros2/ros2_documentation/blob/6e2d9851eea0517139ee31828a5e7ff9e561b2be/source/Installation/Ubuntu-Install-Debs.rst) | 2026-10-02 核对 | 确认 Jazzy 与 Ubuntu 24.04 对应，未执行 ROS 2 安装 |
-
 ## 下一篇
 
 继续读 [安装 Linux](./02_安装Linux.md)，比较原生 Ubuntu、WSL 2 和虚拟机，并选择适合当前阶段的安装方式。

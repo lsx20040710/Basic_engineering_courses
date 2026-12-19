@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="456" viewBox="0 0 1140 456" role="img" aria-labelledby="title desc">
+  <title id="title">串联电路的电势阶梯与阻值配比对照</title>
+  <desc id="desc">左侧用纵轴 0 V 到 3.0 V 的电势台阶展示 P(3.0 V) 经 R1(1 kΩ) 降 1.2 V 到 M(1.8 V)，再经 R2(1.5 kΩ) 降 1.8 V 回到 N(0 V)；右侧对照 1 kΩ 与 1.5 kΩ 不等阻值分压（1.2 V 和 1.8 V）与 1 kΩ 和 1 kΩ 等阻值平分（各 1.5 V）。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 23px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .card-title { font: 700 18px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .axis-txt { font: 13px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #64748b; }
+      .axis-hi { font: 700 13.5px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #b91c1c; }
+      .node-txt { font: 700 14.5px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .drop-txt { font: 700 14px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #b91c1c; }
+      .drop-sub { font: 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .bar-lbl { font: 700 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #ffffff; }
+      .bar-lbl-dark { font: 700 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #7c2d12; }
+      .sec-title { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .sec-note { font: 13.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .badge-bg { fill: #fef3c7; }
+      .badge-txt { font: 700 13px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #b45309; }
+      .badge-eq-bg { fill: #dbeafe; }
+      .badge-eq-txt { font: 700 13px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1d4ed8; }
+      .tip-txt { font: 13.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .sub { font-size: 0.72em; }
+    </style>
+    <marker id="arr-red-down" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-red-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="456" class="bg"/>
+  <text x="34" y="42" class="title">串联电路的电势阶梯与阻值配比对照</text>
+  <text x="34" y="68" class="subtitle">以电源负极 N 为 0 V 参考点，总落差 U<tspan class="sub" dy="3">PN</tspan><tspan dy="-3"> = 3.0 V；串联电流相同，阻值越大的电阻占去的落差越高。</tspan></text>
+
+  <!-- ==================== LEFT CARD: POTENTIAL STAIRCASE ==================== -->
+  <rect x="34" y="88" width="546" height="344" rx="14" class="card"/>
+  <text x="58" y="122" class="card-title">电势“台阶”视角（R₁ = 1 kΩ，R₂ = 1.5 kΩ）</text>
+
+  <!-- Y axis: 3.0 V at y=166, 0 V at y=346 -> 60 px per Volt -->
+  <!-- 3.0 V -> 166; 1.8 V -> 238; 0.0 V -> 346 -->
+  <line x1="106" y1="154" x2="106" y2="354" stroke="#94a3b8" stroke-width="1.6"/>
+  <line x1="100" y1="166" x2="546" y2="166" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="100" y1="238" x2="546" y2="238" stroke="#fecaca" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="100" y1="346" x2="546" y2="346" stroke="#94a3b8" stroke-width="1.6"/>
+
+  <text x="94" y="171" text-anchor="end" class="axis-txt">3.0 V</text>
+  <text x="94" y="243" text-anchor="end" class="axis-hi">1.8 V</text>
+  <text x="94" y="351" text-anchor="end" class="axis-txt">0.0 V</text>
+
+  <!-- Filled steps under the staircase -->
+  <rect x="122" y="166" width="98" height="180" fill="#fee2e2" opacity="0.55"/>
+  <rect x="266" y="238" width="114" height="108" fill="#fef3c7" opacity="0.72"/>
+
+  <!-- Top thick lines of staircase -->
+  <line x1="122" y1="166" x2="220" y2="166" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <line x1="220" y1="166" x2="266" y2="238" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <line x1="266" y1="238" x2="380" y2="238" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+  <line x1="380" y1="238" x2="424" y2="346" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <line x1="424" y1="346" x2="542" y2="346" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Node dots & non-overlapping labels -->
+  <circle cx="171" cy="166" r="5" fill="#b91c1c"/>
+  <text x="171" y="152" text-anchor="middle" class="node-txt">节点 P（3.0 V）</text>
+
+  <!-- Place M label cleanly inside the yellow step below the line -->
+  <circle cx="323" cy="238" r="5" fill="#b45309"/>
+  <text x="323" y="263" text-anchor="middle" class="node-txt" style="fill:#92400e;">节点 M</text>
+  <text x="323" y="283" text-anchor="middle" class="node-txt" style="fill:#b45309;">1.8 V</text>
+
+  <circle cx="483" cy="346" r="5" fill="#334155"/>
+  <text x="483" y="368" text-anchor="middle" class="node-txt">节点 N（0 V 参考）</text>
+
+  <!-- Drop 1: y=166 to 238 at x=244, label placed cleanly above M platform -->
+  <line x1="244" y1="172" x2="244" y2="232" stroke="#dc2626" stroke-width="2" marker-start="url(#arr-red-up)" marker-end="url(#arr-red-down)"/>
+  <rect x="256" y="170" width="138" height="48" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="325" y="191" text-anchor="middle" class="drop-txt">降 1.2 V（U<tspan class="sub" dy="3">PM</tspan><tspan dy="-3">）</tspan></text>
+  <text x="325" y="210" text-anchor="middle" class="drop-sub">经过 R₁ = 1 kΩ</text>
+
+  <!-- Drop 2: y=238 to 346 at x=402 -->
+  <line x1="402" y1="244" x2="402" y2="340" stroke="#dc2626" stroke-width="2" marker-start="url(#arr-red-up)" marker-end="url(#arr-red-down)"/>
+  <rect x="414" y="266" width="142" height="48" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="485" y="287" text-anchor="middle" class="drop-txt">降 1.8 V（U<tspan class="sub" dy="3">MN</tspan><tspan dy="-3">）</tspan></text>
+  <text x="485" y="306" text-anchor="middle" class="drop-sub">经过 R₂ = 1.5 kΩ</text>
+
+  <!-- Bottom summary line in left card -->
+  <rect x="58" y="384" width="498" height="34" rx="8" fill="#f1f5f9"/>
+  <text x="307" y="406" text-anchor="middle" class="tip-txt">两段之和：U<tspan class="sub" dy="3">PM</tspan><tspan dy="-3"> + U</tspan><tspan class="sub" dy="3">MN</tspan><tspan dy="-3"> = 1.2 V + 1.8 V = 3.0 V（M 点电势一减一加正好抵消）</tspan></text>
+
+  <!-- ==================== RIGHT CARD: RATIO COMPARISON ==================== -->
+  <rect x="602" y="88" width="504" height="344" rx="14" class="card"/>
+  <text x="626" y="122" class="card-title">什么时候平分？对比两种阻值配比</text>
+
+  <!-- Case 1: Unequal -->
+  <text x="626" y="160" class="sec-title">本例：R₁ = 1 kΩ，R₂ = 1.5 kΩ</text>
+  <rect x="974" y="142" width="108" height="24" rx="12" class="badge-bg"/>
+  <text x="1028" y="159" text-anchor="middle" class="badge-txt">阻值比 2 : 3</text>
+
+  <!-- Stacked bar 456px wide: 40% = 182px, 60% = 270px -->
+  <rect x="626" y="176" width="182" height="40" rx="8" fill="#fdba74"/>
+  <rect x="812" y="176" width="270" height="40" rx="8" fill="#dc2626"/>
+  <text x="717" y="201" text-anchor="middle" class="bar-lbl-dark">U<tspan class="sub" dy="3">PM</tspan><tspan dy="-3"> = 1.2 V（40%）</tspan></text>
+  <text x="947" y="201" text-anchor="middle" class="bar-lbl">U<tspan class="sub" dy="3">MN</tspan><tspan dy="-3"> = 1.8 V（60%）</tspan></text>
+  <text x="626" y="236" class="sec-note">相同电流 I = 1.2 mA 下，阻值更大的 R₂ 分到更高电压，不能平分。</text>
+
+  <line x1="626" y1="256" x2="1082" y2="256" stroke="#e2e8f0" stroke-width="1.4"/>
+
+  <!-- Case 2: Equal -->
+  <text x="626" y="286" class="sec-title">等阻值情形：R₁ = 1 kΩ，R₂ = 1 kΩ</text>
+  <rect x="974" y="268" width="108" height="24" rx="12" class="badge-eq-bg"/>
+  <text x="1028" y="285" text-anchor="middle" class="badge-eq-txt">阻值比 1 : 1</text>
+
+  <rect x="626" y="302" width="226" height="40" rx="8" fill="#3b82f6"/>
+  <rect x="856" y="302" width="226" height="40" rx="8" fill="#1d4ed8"/>
+  <text x="739" y="327" text-anchor="middle" class="bar-lbl">U<tspan class="sub" dy="3">PM</tspan><tspan dy="-3"> = 1.5 V（50%）</tspan></text>
+  <text x="969" y="327" text-anchor="middle" class="bar-lbl">U<tspan class="sub" dy="3">MN</tspan><tspan dy="-3"> = 1.5 V（50%）</tspan></text>
+  <text x="626" y="362" class="sec-note">两只电阻阻值相等（R₁ = R₂）时，才会恰好平分 3 V 电压。</text>
+
+  <!-- Bottom precondition note -->
+  <rect x="626" y="384" width="456" height="34" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="854" y="406" text-anchor="middle" class="tip-txt">成立前提：连接处 M 没有接出其他支路（流过 R₁ 的电流全部进入 R₂）</text>
+</svg>

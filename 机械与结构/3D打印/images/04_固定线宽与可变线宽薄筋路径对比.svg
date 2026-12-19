@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="405" viewBox="0 0 1140 405" role="img" aria-labelledby="title desc">
+  <title id="title">渐变薄筋在固定线宽与可变线宽（Arachne）下的切片路径对比</title>
+  <desc id="desc">俯看同一楔形薄筋。示意一种固定线宽路径在细端中断，可变线宽路径合并成单线后继续延伸。切片设置决定实际保留范围。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sec-hdr { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 12.2px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .warn { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .ok { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+      .axis { font: 700 12px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1140" height="405" class="bg"/>
+  <text x="34" y="38" class="title">为什么模型里的薄筋在预览里“凭空消失”？对比两种线宽算法</text>
+  <text x="34" y="62" class="subtitle">俯视同一片从 1.60 mm 渐薄到 0.25 mm 的楔形试验筋（示意条件：0.40 mm 喷嘴，标称线宽 0.45 mm，虚线框为原 CAD 轮廓）。</text>
+
+  <!-- Shared vertical reference thickness ticks: x = 140 (1.60mm) -> x = 1040 (0.25mm), length = 900px
+       1.60 mm -> 140; 1.20 mm -> 407; 0.90 mm -> 607; 0.45 mm -> 907; 0.34 mm -> 980; 0.25 mm -> 1040
+       Formula: x(t) = 140 + (1.60 - t) / 1.35 * 900 -->
+
+  <!-- ==================== TOP CARD: CLASSIC FIXED LINE WIDTH ==================== -->
+  <rect x="34" y="82" width="1072" height="142" rx="12" class="card"/>
+  <text x="56" y="108" class="sec-hdr">A · 传统固定线宽（Classic，关闭薄壁检测或受限于固定线宽）</text>
+
+  <!-- CAD tapered rib outline: center y = 160. Half height scale: 1 mm = 28 px -> 1.60 mm = 44.8 px (half 22.4), 0.25 mm = 7 px (half 3.5) -->
+  <!-- Wait: make it slightly larger for readability: 1 mm = 32 px -> 1.60 mm = 51.2 (half 25.6), 0.90 mm = 28.8 (half 14.4), 0.45 mm = 14.4 (half 7.2), 0.25 mm = 8 (half 4) -->
+  <!-- CAD outline -->
+  <polygon points="140,134.4 1040,156 1040,164 140,185.6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"/>
+
+  <!-- Fixed-width outer perimeter loop (stroke-width 14.4px = 0.45mm, drawn as two parallel bands along upper/lower edges from x=140 to x=620 where thickness drops to ~0.88mm) -->
+  <!-- Upper bead: centered 7.2px inside top edge -> at x=140 y=141.6, at x=607 y=152.8 -->
+  <line x1="147" y1="141.6" x2="607" y2="152.8" stroke="#ea580c" stroke-width="13.5" stroke-linecap="round"/>
+  <!-- Lower bead: centered 7.2px inside bottom edge -> at x=140 y=178.4, at x=607 y=167.2 -->
+  <line x1="147" y1="178.4" x2="607" y2="167.2" stroke="#ea580c" stroke-width="13.5" stroke-linecap="round"/>
+  <!-- Close left end -->
+  <line x1="607" y1="152.8" x2="607" y2="167.2" stroke="#ea580c" stroke-width="13.5" stroke-linecap="round"/>
+  <line x1="147" y1="141.6" x2="147" y2="178.4" stroke="#ea580c" stroke-width="13.5" stroke-linecap="round"/>
+  <!-- Small interior gap fill where thickness > 1.25mm (x=155..370) -->
+  <line x1="162" y1="160" x2="365" y2="160" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
+  <!-- Empty un-filled gap zone highlight between x=375 and x=585 -->
+  <line x1="480" y1="158" x2="480" y2="128" stroke="#9a3412" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <circle cx="480" cy="160" r="2.8" fill="#9a3412"/>
+  <text x="480" y="123" text-anchor="middle" style="font:700 12px 'Microsoft YaHei',sans-serif;fill:#9a3412;">中间可能留缝，检查间隙填充</text>
+
+  <!-- Missing tail highlight x=614..1040 -->
+  <line x1="614" y1="126" x2="614" y2="196" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="828" y="144" text-anchor="middle" class="warn">示例中双线在这里折返</text>
+  <text x="828" y="186" text-anchor="middle" class="warn">尖端缺线，实际停止位置随设置变化</text>
+
+  <!-- Annotations at bottom of top card -->
+  <text x="140" y="210" text-anchor="middle" class="axis">1.60 mm</text>
+  <text x="374" y="210" text-anchor="middle" class="axis">~1.25 mm</text>
+  <text x="614" y="210" text-anchor="middle" class="axis" style="fill:#b91c1c;">~0.90 mm</text>
+  <text x="907" y="210" text-anchor="middle" class="axis">0.45 mm</text>
+  <text x="1040" y="210" text-anchor="middle" class="axis">0.25 mm</text>
+
+  <!-- ==================== BOTTOM CARD: ARACHNE VARIABLE LINE WIDTH ==================== -->
+  <rect x="34" y="240" width="1072" height="146" rx="12" class="card" style="stroke:#0d9488; stroke-width:1.8;"/>
+  <text x="56" y="266" class="sec-hdr">B · Arachne 可变线宽（自动调节挤出线宽以贴合薄壁轮廓）</text>
+
+  <!-- CAD outline at center y = 318 -->
+  <polygon points="140,292.4 1040,314 1040,322 140,343.6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"/>
+
+  <!-- Arachne region 1 (1.60 -> 0.85 mm, x=140..640): two outer paths + smoothly tapered center path filling the gap -->
+  <!-- Draw solid smooth-filled dual outer paths using polygons to show variable width cleanly -->
+  <polygon points="140,293.5 640,305.5 640,317 140,308.5" fill="#ea580c" stroke="#c2410c" stroke-width="1"/>
+  <polygon points="140,342.5 640,330.5 640,319 140,327.5" fill="#ea580c" stroke="#c2410c" stroke-width="1"/>
+  <!-- Variable center fill smoothly tapering to zero from x=140 to x=560 -->
+  <polygon points="148,309.5 550,317.5 550,318.5 148,326.5" fill="#fbbf24"/>
+  <!-- Arachne region 2 (0.85 -> 0.34 mm, x=640..980): transitions smoothly to ONE single continuous variable-width bead! -->
+  <polygon points="640,305.5 978,313.5 978,322.5 640,330.5" fill="#0d9488" stroke="#115e59" stroke-width="1.2"/>
+
+  <!-- Transition markers -->
+  <line x1="640" y1="286" x2="640" y2="352" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="978" y1="286" x2="978" y2="352" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <text x="390" y="366" text-anchor="middle" class="ok">双线之间用变宽路径填缝</text>
+  <text x="808" y="294" text-anchor="middle" class="ok">平滑合并为 1 条变宽单线</text>
+  <text x="808" y="366" text-anchor="middle" class="small">线宽可以随轮廓逐步收窄</text>
+  <text x="1038" y="302" text-anchor="end" class="warn">细节仍可能丢失</text>
+
+  <!-- Legend pills top-right of bottom card -->
+  <rect x="752" y="250" width="14" height="12" rx="3" fill="#ea580c"/>
+  <text x="772" y="261" class="small">外墙双线</text>
+  <rect x="836" y="250" width="14" height="12" rx="3" fill="#fbbf24"/>
+  <text x="856" y="261" class="small">变宽填缝</text>
+  <rect x="920" y="250" width="14" height="12" rx="3" fill="#0d9488"/>
+  <text x="940" y="261" class="small">合并后的单条变宽路径</text>
+</svg>

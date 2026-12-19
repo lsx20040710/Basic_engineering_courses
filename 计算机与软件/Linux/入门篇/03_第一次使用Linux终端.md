@@ -42,7 +42,7 @@ pwd
 
 输出下面重新出现提示符，表示这次执行已经结束，Shell 正在等待下一条输入。提示符回来只说明可以继续输入，不能单凭它判断刚才成功；命令失败后通常也会回来。
 
-这个显示、输入文字的窗口叫**终端**。窗口里运行着读取命令、解析它并安排执行的程序，叫 **Shell**。Ubuntu 默认常用的 Shell 是 **Bash**；Bash 是其中一种，不是所有 Shell 的通用名称。运行的程序也能直接把结果写到终端，不必让 Bash 把每一行输出重新解释成命令。
+这个显示、输入文字的窗口叫**终端**。窗口里运行着读取命令、解析它并安排执行的程序，叫 **Shell**。Ubuntu 默认常用的 Shell 是 **Bash**；Bash 是其中一种，不是所有 Shell 的通用名称。
 
 ## 提示符里的用户名、路径和符号
 
@@ -79,11 +79,11 @@ hello linux
 
 日期和用户名随环境变化，问候文字则由输入决定。命令没有文字输出时，也可能已经完成操作；后面创建目录时，就需要另用查看命令判断实际变化。
 
-下面是真实 Ubuntu 24.04 容器中执行这类命令的终端记录，先找输入行，再找单独的输出和最后的错误行：
+下面是一份实际执行这些命令的终端记录，先找输入行，再找单独的输出和最后的错误行：
 
 ![实际执行命令并比较 pwd 与 PWD 的终端](../images/03_actual_terminal_and_error.png)
 
-图中 `pwd` 返回路径，`PWD` 却显示 `command not found`。这张图使用 Bash 5.2，窗口由浏览器终端显示，用户名为 `ubuntu`；它用于辨认命令与结果，不代表 Windows 或 WSL 桌面已经实测。
+图中 `pwd` 返回路径，`PWD` 却显示 `command not found`。你的终端窗口外观和用户名可能与示例不同，重点看输入、正常输出和报错行的区别。
 
 ## 同样的字母，换成大写就可能不是同一条命令
 
@@ -93,7 +93,7 @@ Bash 查找的是输入的命令名。这里的目录查看命令是小写 `pwd`
 -bash: PWD: command not found
 ```
 
-先看错误中的 `PWD`：系统找的是这个名字。恢复为 `pwd` 后再次运行；如果输出路径，支持这次问题是命令拼写不同，而不是需要安装一个“目录软件”。错误的 `bash` 前缀可能不同，关键是请求的名字和 `command not found`。
+先看错误中的 `PWD`：系统找的是这个名字。恢复为 `pwd` 后再次运行；如果顺利输出路径，就说明刚才只是大小写拼错了，而不是需要安装一个“目录软件”。错误的 `bash` 前缀可能不同，关键是请求的名字和 `command not found`。
 
 接着可以输入：
 
@@ -112,7 +112,7 @@ clear
 | `Ctrl + C` | 请求中断当前前台任务，或取消还没执行的输入 |
 | 终端右键菜单中的复制、粘贴 | 在终端与教程之间传文字 |
 
-在 Ubuntu 桌面终端，常用 `Ctrl + Shift + C` 和 `Ctrl + Shift + V` 复制、粘贴；Windows Terminal 的快捷键受设置影响，也可从菜单操作。`Ctrl + C` 通常用于中断，不把它默认当作终端复制键；程序也可能处理或忽略中断请求。
+在 Ubuntu 桌面终端，常用 `Ctrl + Shift + C` 和 `Ctrl + Shift + V` 复制、粘贴；Windows Terminal 的快捷键受设置影响，也可从菜单操作。`Ctrl + C` 通常用于中断，不把它默认当作终端复制键。
 
 粘贴多行命令时，带回车的内容可能立即执行。开始练习时一条一条输入，先看命令和目标，再看反馈。后面遇到 `sudo`、删除或写入文件的命令，会在对应位置说明影响。
 
@@ -136,9 +136,6 @@ clear
 | --- | --- | --- | --- |
 | Ubuntu 官方：The Linux command line for beginners | https://documentation.ubuntu.com/desktop/en/24.04/tutorial/the-linux-command-line-for-beginners/ | 2026-07-17 | 零基础学习打开终端、提示符和第一组命令 |
 | Ubuntu 24.04 官方终端图片 | https://ubuntu.com/desktop/docs/en/24.04/_images/gnome-terminal-24-04.png | 2026-07-17 下载 | 对照终端窗口和提示符位置 |
-
-| Canonical 官方固定源文 | [命令行入门](https://github.com/canonical/ubuntu-desktop-documentation/blob/b5b6f4305211682320d753af5dcf51bca1745eba/docs/tutorial/the-linux-command-line-for-beginners.md) | 2026-10-02 核对 | 终端、路径、文件操作；当前源文的 26.04 界面不当作本课 24.04 截图 |
-| 本文实际终端截图 | Ubuntu 24.04.5 容器，Bash 5.2.21、APT 2.8.3；[配图来源与核验](../配图来源与核验.md) | 2026-10-02 截取 | 对照实际输入、输出和错误，不代表 Windows、WSL 或 ROS 2 实测 |
 
 ## 下一篇
 

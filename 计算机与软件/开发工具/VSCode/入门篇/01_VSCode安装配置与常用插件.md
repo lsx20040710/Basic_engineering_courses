@@ -30,66 +30,19 @@ AI 生成教学示意，非实拍。
 | --- | --- | --- |
 | Windows 本地开发 | Windows | 安装 Windows 版 VS Code |
 | Windows + WSL 中开发 Linux/ROS 工程 | Windows | 安装 Windows 版 VS Code，再用 WSL 插件连接 Ubuntu |
-| 原生 Ubuntu 桌面 | Ubuntu | 安装 Linux `.deb` 或官方 Snap 包 |
-| 只有终端的 Ubuntu Server | 通常装在自己的电脑 | 使用 WSL、Remote SSH 等远程方式连接服务器 |
+| 原生 Ubuntu 桌面 | Ubuntu | 安装 Linux 官方安装包 |
 
-WSL 中不要再安装一套 Linux 图形版 VS Code。Windows 负责显示 VS Code 窗口，WSL 插件会自动在 Ubuntu 中安装 VS Code Server，并让 Linux 侧插件、解释器和编译器在那里运行。
+WSL 中不需要再装一套 Linux 图形版 VS Code，由 Windows 版通过 WSL 插件直接连接 Ubuntu。选择路线时看“代码最终在哪个系统运行”：零基础阶段默认先走 **Windows 本地开发** 路线。
 
-选择路线时看“代码最终在哪个系统运行”：Windows 本地程序走 Windows 路线，Linux 或 ROS 工程放在 WSL 中时走 Windows + WSL 路线，电脑直接安装 Ubuntu 时走原生 Ubuntu 路线。
+## 第 2 步：在 Windows 中安装 VS Code
 
-## 第 2 步 A：在 Windows 中安装 VS Code
-
-Windows 本地用户和 Windows + WSL 用户都执行这一组步骤。
+Windows 本地用户和 Windows + WSL 用户都按下面三步安装：
 
 1. 打开 [VS Code 官方下载页](https://code.visualstudio.com/download)，找到 Windows 区域，按电脑的处理器架构选择 `User Installer`。一般 Intel/AMD 电脑选 x64，Windows ARM 设备选 Arm64；不确定时在“开始 → 设置 → 系统 → 关于”中查看系统类型。
-2. 运行 `VSCodeUserSetup-<版本>.exe`，按安装向导完成安装。官方推荐多数个人用户使用 User Setup，它无需管理员权限并支持平滑更新。
-3. 从 Windows 开始菜单打开 VS Code，点击顶部菜单“帮助（Help）→ 关于（About）”。弹窗能显示版本号、提交标识和处理器架构，说明图形程序安装成功。
+2. 运行 `VSCodeUserSetup-<版本>.exe`，按安装向导完成安装。官方推荐多数个人用户使用 User Setup，它无需管理员权限并支持平滑更新。向导中的 `Add to PATH` 建议保持勾选，方便后续在终端使用 `code` 命令。
+3. 从 Windows 开始菜单打开 VS Code，点击顶部菜单“帮助（Help）→ 关于（About）”。弹窗能显示版本号，说明图形程序安装成功。
 
-安装向导中的 `Add to PATH` 仍建议勾选，它让 PowerShell 和 WSL 能找到 `code` 命令；初次验证不要求先打开终端。
-
-Windows 本地开发用户安装插件后可以直接使用当前窗口。使用 WSL 时，接着完成 [番外：使用 VS Code 连接 WSL](../../../Linux/进阶篇/02.5_VSCode连接WSL使用.md)：WSL 插件装在 Windows 本地，第一次连接时 VS Code Server 自动装入 Ubuntu。
-
-## 第 2 步 B：在原生 Ubuntu 桌面安装 VS Code
-
-原生 Ubuntu 桌面用户执行这一组步骤，WSL 用户跳过。
-
-先点击 Ubuntu 桌面的应用菜单，搜索并打开“终端（Terminal）”，输入下面的命令后按回车。它会告诉我们应该下载哪种架构的安装包：
-
-```bash
-dpkg --print-architecture
-```
-
-常见电脑的预期结果是 `amd64`，ARM 设备可能是 `arm64`。在 [VS Code 官方下载页](https://code.visualstudio.com/download) 选择匹配架构的 `.deb`，等待浏览器下载完成。`.deb` 是 Debian/Ubuntu 使用的一种软件安装包。
-
-如果桌面提供“软件安装”这类本地包安装器，可以在文件管理器的下载目录右键点击该 `.deb` →“打开方式”→ 选择软件安装器 → 点击“安装”，按提示输入账号密码。不同桌面和 Ubuntu 版本提供的入口不同；没有这个入口，或双击只打开归档管理器时，使用下面的终端方式。
-
-### 可选补充：通过 APT 安装下载的包
-
-回到刚才的 Ubuntu 终端，逐条执行：
-
-```bash
-cd ~/Downloads
-ls code_*.deb
-```
-
-`cd` 把终端切换到下载目录，`ls` 列出名称匹配的文件。下载目录被改名或改位置时，应把第一行替换为自己的实际目录。如果第二行只显示一个准备安装的 VS Code 包，再执行：
-
-```bash
-sudo apt install ./code_*.deb
-```
-
-`sudo` 表示用管理员权限执行安装，输入密码时终端通常不显示字符，输完后按回车。`./` 表示当前目录；`*` 会匹配文件名中的版本部分。若目录里有多个匹配包，先确定要用的文件，把上面的 `code_*.deb` 换成那个完整文件名，不要一起安装多个版本。
-
-官方 `.deb` 会询问是否加入微软的软件源和签名密钥；同意后，后续可以随 Ubuntu 软件包一起更新。安装结束后，从应用菜单搜索并打开 VS Code，再点“帮助（Help）→ 关于（About）”查看版本。
-
-需要确认终端是否也能找到它时，输入：
-
-```bash
-code --version
-command -v code
-```
-
-前者预期显示版本等信息，后者预期显示可执行入口的路径。Ubuntu 也可使用官方 Snap 包，命令是 `sudo snap install --classic code`；学习阶段选 `.deb` 或 Snap 一种即可。
+> 如果后续使用 WSL，可按 [番外：使用 VS Code 连接 WSL](../../../Linux/进阶篇/02.5_VSCode连接WSL使用.md) 接入 Ubuntu；原生 Ubuntu 桌面用户可在同一下载页获取对应架构的 `.deb` 安装包，按 Ubuntu 常规软件方式安装。
 
 ## 第 3 步：认识最常用的界面入口
 
@@ -184,11 +137,10 @@ C/C++ 插件同样以 Microsoft 和 `ms-vscode.cpptools` 为准。Windows 主线
 
 ## 第 6 步：完成最少且可控的基础配置
 
-Profile 是一套编辑器扩展与偏好的组合。本篇沿用默认 Profile；需要管理多套组合时，再选读 [Profile 与多场景配置](../进阶篇/05_Profile与多场景配置.md)。
+如果每次打开新文件夹都要重新调整字号，就很麻烦。VS Code 把设置分为两层：
 
-如果每次打开文件夹都要重新调整字号，就很麻烦。你可以把通用偏好写在**用户设置**里，通常会用于当前 Profile 打开的各个工程；后面切换 Profile 时，它可以有另一套用户设置。
-
-如果只想让某一个工程使用特殊设置，就放在**工作区设置**里。单文件夹工作区通常把它保存在 `.vscode/settings.json` 中，同一项工作区设置通常会覆盖用户设置。本篇先使用默认 Profile 的用户设置，不急着编辑工程配置文件。
+- **用户设置（User）**：对当前电脑上打开的各个工程都生效，适合放字号、自动保存等通用偏好。
+- **工作区设置（Workspace）**：只对当前打开的这一个文件夹生效（保存在该目录的 `.vscode/settings.json` 中），同名设置会覆盖用户设置。
 
 点击左下角齿轮，再点击“设置（Settings）”打开图形设置页；先选择 `User` 标签，再配置：
 
@@ -209,20 +161,7 @@ Profile 是一套编辑器扩展与偏好的组合。本篇沿用默认 Profile�
 | `Word Wrap` | `Editor: Word Wrap` | 阅读 Markdown 或长注释时设为 `on` |
 | `Format On Save` | `Editor: Format On Save` | 暂时关闭，先为具体语言确定格式化工具 |
 
-`Format On Save` 会在保存时改写文件。Python、C++、Markdown 使用的格式化工具不同，尚未确定项目规则时不要全局打开。
-
-需要查看实际配置文件时，点击图形设置页右上角的“打开设置 JSON（Open Settings JSON）”按钮。对应的最小示例如下：
-
-```json
-{
-  "files.autoSave": "afterDelay",
-  "editor.fontSize": 14,
-  "editor.wordWrap": "on",
-  "editor.formatOnSave": false
-}
-```
-
-这个例子用名称和值记录四项设置，例如 `"editor.fontSize": 14` 表示把字号设为 `14`，相邻项目用英文逗号分隔。VS Code 的设置文件还允许注释等写法，但本篇无需手写它：图形设置页已经会把对应结果记录到设置文件里。
+`Format On Save` 会在保存时自动改写代码格式。Python、C++、Markdown 使用的格式化工具不同，尚未确定项目规则时不要全局打开。图形设置页修改后会自动写入配置文件，现阶段不需要手写 `settings.json`。
 
 ## 第 7 步：完成安装验证
 
@@ -253,19 +192,19 @@ Profile 是一套编辑器扩展与偏好的组合。本篇沿用默认 Profile�
 | 搜索 Python 出现很多同名插件 | 使用 `@id:ms-python.python`，核对发布者 Microsoft |
 | 插件已安装但 Python 仍不能运行 | Python 解释器没有安装或没有被选中，先读下一篇分清插件与环境，再按路线进入 Python 环境配置 |
 | 安装插件后工程变慢或报错 | 先对当前工作区禁用该插件，确认是否为插件冲突，再决定卸载 |
-| C/C++ 的运行按钮突然消失 | 查看当前 Profile、C/C++ 扩展、文件后缀和当前文件的语言模式 |
+| C/C++ 的运行按钮突然消失 | 查看 C/C++ 扩展是否启用、文件后缀和右下角语言模式 |
 
 ## 小练习：字号改动属于哪个范围
 
-保持 `code_practice` 文件夹打开，沿用同一个 Profile。这次只改编辑器字号，不安装或运行语言环境。
+保持 `code_practice` 文件夹打开，只改编辑器字号，不安装或运行语言环境。
 
-1. 点击左下角齿轮 → 设置，记下 `User` 中 `Editor: Font Size` 的原值，暂时改成一个不同且看得清的值。观察编辑区，再通过“文件 → 新建窗口”打开同一 Profile 的空窗口：两边字号应怎样变化？
+1. 点击左下角齿轮 → 设置，记下 `User` 中 `Editor: Font Size` 的原值，暂时改成一个不同且看得清的值。观察编辑区，再通过“文件 → 新建窗口”打开一个空窗口：两边字号应怎样变化？
 2. 如果只想让 `code_practice` 使用不同字号，应选 `User` 还是 `Workspace`？完成观察后，把改过的值恢复；若增加了工作区覆盖项，也将它清除。
 
 ### 参考结果与解释
 
-1. 没有其他覆盖设置时，两边都使用修改后的字号，因为改的是当前 Profile 的用户设置。若不一致，先核对 Profile 和工作区是否覆盖字号，不必重装编辑器。
-2. 选该文件夹的 `Workspace`。它限定工程范围，而不是让所有窗口都采用这项偏好。能解释作用范围，比只看到字号变大更能说明设置改对了。
+1. 没有其他覆盖设置时，两边都使用修改后的字号，因为改的是用户设置。若不一致，先核对工作区是否单独覆盖了字号，不必重装编辑器。
+2. 选该文件夹的 `Workspace`。它只限定当前工程范围，而不是让所有窗口都采用这项偏好。能解释作用范围，比只看到字号变大更能说明设置改对了。
 
 完成本篇后，应能打开练习文件夹、找到插件、确认窗口与设置范围。解释器和编译器的安装与运行验证，接下来按语言环境课程完成。
 

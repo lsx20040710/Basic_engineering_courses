@@ -3,7 +3,7 @@
 > 状态：草稿
 > 篇章级别：入门篇
 > 顺序编号：02
-> 上一篇：[导入 VS Code 插件配置模板](../../../开发工具/VSCode/进阶篇/03_VSCode插件配置模板导入.md)
+> 上一篇：[VS Code 插件与编程环境的区别](../../../开发工具/VSCode/入门篇/02_VSCode插件与编程环境的区别.md)
 > 下一篇：[C 和 C++ 零基础学习路线](../../C_C++/入门篇/01_C和C++零基础学习路线.md)
 > 更新时间：2026-10-02
 > 适用范围：在 64 位 Windows 本机使用 VS Code 学习 C 和 C++；统一使用 Visual Studio 提供的 MSVC 工具链。
@@ -24,15 +24,7 @@
 
 本课使用微软提供的 **MSVC 工具链**，也就是完成这些步骤的一组配套工具。`cl.exe` 是编译驱动程序，能编译源码并接着调用 `link.exe` 链接；配套的标准库和 Windows SDK 提供所需头文件、库等内容。
 
-分别下载、查找和配置这些组件容易漏项，所以本篇通过 **Visual Studio** 的安装器一起获得它们。Visual Studio 是微软的完整开发环境，与 VS Code 是两个软件；装好以后仍然在 VS Code 写代码，不必打开 Visual Studio 的编辑界面才能编译。
-
-后面学到多文件工程时，还会使用 CMake 组织构建规则，由 Ninja 或 MSBuild 执行规则、调用编译器。先看下面的分工图，这部分工具会一并安装，但今天的两个单文件不经过 CMake。
-
-![Windows 中 VS Code、CMake、Ninja 和 MSVC 的分工](../images/02_windows_cpp_cmake_toolchain_生成示意.png)
-
-AI 生成教学示意，非实拍。
-
-图展示的是包含 CMake 的工程路线。现在可以直接从源码走到 MSVC，再得到 `.exe`；等多个文件需要统一组织时，再接上 CMake 和构建工具。Linux、WSL 与 ROS 2 使用 Linux 自己的 GCC/G++ 等工具，不能直接用这套 Windows MSVC 替代。
+分别下载、查找和配置这些组件容易漏项，所以本篇通过 **Visual Studio** 的安装器一起获得它们。Visual Studio 是微软的完整开发环境，与 VS Code 是两个软件；装好以后仍然在 VS Code 写代码，不必打开 Visual Studio 的编辑界面才能编译。Linux、WSL 与 ROS 2 使用 Linux 自己的 GCC/G++ 工具，不能用这套 Windows MSVC 替代。
 
 ## 在安装器里选择真正需要的组件
 
@@ -77,30 +69,20 @@ AI 生成教学示意，非实拍。
 
 ![Windows 开始菜单中的开发者命令提示符入口](../images/02_official_developer_prompt_entry.png)
 
-官方旧图显示 VS 2017，只用于辨认入口名称；你应打开自己安装版本对应的入口，不去安装图中的旧版本。普通 Developer Command Prompt 通常设置为生成 x86 程序，这不妨碍在 64 位 Windows 上运行本课示例。需要生成 x64 程序时，使用对应版本的 `x64 Native Tools Command Prompt`；当前先沿用一条路线。
+官方旧图显示 VS 2017，只用于辨认入口名称；你应打开自己安装版本对应的入口。开发者命令提示符会自动配好头文件和库的位置，普通入口就足够完成本课练习，不需要手动把 `cl.exe` 加进全局 PATH。
 
 在打开的命令提示符窗口中逐条输入：
 
 ```bat
 cl
 where.exe cl
-cmake --version
-ninja --version
-where.exe cmake
-where.exe ninja
 ```
 
-`cl` 没有附带源码，所以预期显示编译器版本和用法，不会生成程序。`where.exe` 查找当前终端中的命令位置，帮助我们核对实际使用了哪一份工具。
+`cl` 没有附带源码，所以预期显示编译器版本和用法，不会生成程序。`where.exe cl` 查找当前终端中的命令位置，你的路径应指向 Visual Studio 安装目录中的 `VC\Tools\MSVC\...`。
 
 ![在 Developer Command Prompt 中执行 cl 的官方示例](../images/02_official_msvc_cl_verified.png)
 
-图中先输入 `cl`，下面显示 Microsoft 编译器信息和 `usage`，这说明命令能启动；图中的 VS 2019、x86 和 C 盘位置是旧示例，不是本课必须复制的配置。
-
-你的 `cl` 路径应指向 Visual Studio 安装目录中的 `VC\Tools\MSVC\...`；CMake 与 Ninja 应能显示版本，路径可以位于 `CommonExtensions\Microsoft\CMake`。若 `where.exe` 列出多个副本，先看第一项，记录实际调用的是哪一份，不凭“有多行”就卸载其他工具。
-
-如果专用终端里也找不到 `cl`，先核对入口版本和 MSVC 组件；如果只有 CMake 或 Ninja 找不到，回到安装器“修改 → 单个组件”，检查 `C++ CMake tools for Windows`，完成后重新打开专用终端再查。
-
-这里不手工把 `cl.exe` 的目录加入全局 PATH。MSVC 还需要 `INCLUDE`、`LIB` 等设置来找到头文件和库，只补一个命令路径并没有准备好整条编译过程。
+图中先输入 `cl`，下面显示 Microsoft 编译器信息和 `usage`，说明编译器已能启动（图中的 VS 2019、x86 和 C 盘路径是旧示例，不需要照抄）。如果专用终端里找不到 `cl`，先核对打开的入口版本，再回到 Visual Studio Installer 确认已勾选 MSVC 组件。
 
 ## 把已经可用的环境交给 VS Code
 
@@ -121,11 +103,7 @@ code .
 
 ### 给编辑器装上调用入口
 
-在刚打开的 VS Code 中点击左侧四方块“扩展（Extensions）”图标：
-
-1. 搜索 `@id:ms-vscode.cpptools`，核对发布者 Microsoft，安装或启用 **C/C++**。
-2. 搜索 `@id:ms-vscode.cmake-tools`，核对发布者 Microsoft，安装或启用 **CMake Tools**。它留给后续工程课使用。
-3. 使用多个 Profile 时，确认扩展在当前学习用的 Profile 中启用；只用默认配置时不必创建新 Profile。
+在刚打开的 VS Code 中点击左侧四方块“扩展（Extensions）”图标，搜索 `@id:ms-vscode.cpptools`，核对发布者 Microsoft，安装或启用 **C/C++**。
 
 ![VS Code 官方 C/C++ 扩展安装界面](../images/02_vscode_official_cpp_extension.png)
 
@@ -160,7 +138,7 @@ int main(void) {
 cl /nologo /W4 /utf-8 /std:c17 .\hello.c /Fe:.\hello_c.exe
 ```
 
-`.\hello.c` 是当前目录的源码。`/Fe:` 后面指定生成的程序名；其余选项分别关闭版本横幅、开启较完整警告、使用 UTF-8 编码和选择 C17 标准。`/utf-8` 设置源码与执行字符集，不保证终端一定正确显示中文，所以这次用英文输出验证。
+`.\hello.c` 是当前目录的源码，`/Fe:` 指定生成的程序名；前面以 `/` 开头的选项负责精简提示、开启警告、使用 UTF-8 编码和 C17 标准，现阶段直接照抄即可。
 
 没有编译或链接错误时，再输入：
 
@@ -197,7 +175,7 @@ cl /nologo /EHsc /W4 /utf-8 /std:c++17 /Zi .\hello.cpp /Fe:.\hello_cpp.exe
 .\hello_cpp.exe
 ```
 
-这次用 `/std:c++17` 选择 C++17，`/EHsc` 使用常用的 C++ 异常处理模型，`/Zi` 生成调试信息，供后面的断点操作使用。其他选项与 C 示例作用相同。
+这次改用 C++17 标准并加上 `/Zi` 生成调试信息（供后面的断点操作使用），其余选项直接照抄即可。
 
 **预期输出：**
 
@@ -215,7 +193,7 @@ Hello, C++ on Windows
 
 ![VS Code 编辑器右上角的 C/C++ 运行按钮](../images/02_official_vscode_cpp_run_button.png)
 
-图里的源码比本例复杂，只看右上角 `Run C/C++ File` 与 `Debug C/C++ File` 两个选项，不需要复制图中的程序。若入口没有出现，先查 C/C++ 扩展在当前 Profile 是否启用、当前文件后缀与语言模式是否正确。
+图里的源码比本例复杂，只看右上角 `Run C/C++ File` 与 `Debug C/C++ File` 两个选项，不需要复制图中的程序。若入口没有出现，先查 C/C++ 扩展是否启用、当前文件后缀与语言模式是否正确。
 
 第一次运行可能要求选编译器。选择 `C/C++: cl.exe build and debug active file`：
 
@@ -223,28 +201,7 @@ Hello, C++ on Windows
 
 图中框出的是 `cl.exe`，不是上面的 `clang-cl.exe` 或 `g++.exe`。`active file` 指当前获得焦点的文件，所以运行前切回 `hello.cpp`，不要让配置文件成为当前文件。
 
-编译成功后应输出本例的问候语。VS Code 会在项目的 `.vscode` 文件夹生成 `tasks.json`，记录怎样调用编译器。这个任务与刚才手动命令分别保存参数，手动用过 `/utf-8` 不会自动写入按钮任务。
-
-在左侧展开 `.vscode`，打开 `tasks.json`，找到 `cl.exe` 任务的 `"args"` 数组。本例可将这一个数组替换为下面内容，保留任务其他字段：
-
-```json
-[
-  "/Zi",
-  "/EHsc",
-  "/W4",
-  "/utf-8",
-  "/std:c++17",
-  "/Fe:",
-  "${fileDirname}\\${fileBasenameNoExtension}.exe",
-  "${file}"
-]
-```
-
-数组里的每一项是交给编译器的一个参数。`${file}` 表示当前文件，两个文件名变量组合出与它同名的 `.exe`；JSON 中 `\\` 表示路径里的一个反斜杠。不要把这个数组粘贴成整个任务文件，也不要照抄 Visual Studio 内部安装路径。
-
-保存后切回 `hello.cpp`，再次点击运行。按钮任务通常生成 `hello.exe`，与手动指定的 `hello_cpp.exe` 是两个文件；验证按钮时看这次输出，别手动运行另一个旧文件。
-
-C 文件也能选 `cl.exe`，但上面的数组是本课的 C++17 任务。需要按 C17 编译时，使用前面给出的 C 命令或另设 C 专用任务，不把 `/std:c++17` 当成 C 的标准选项。
+编译成功后应输出本例的问候语。VS Code 会在项目的 `.vscode` 文件夹自动生成 `tasks.json` 记录编译任务，并生成与源码同名的 `hello.exe`（与刚才手动生成的 `hello_cpp.exe` 是两个文件）。初学单文件阶段直接点击运行按钮即可，不需要手改 JSON 文件。
 
 ### 提示开发者环境缺失时，回到证据检查
 
@@ -270,24 +227,17 @@ C 文件也能选 `cl.exe`，但上面的数组是本课的 C++17 任务。需�
 
 ## 以后文件变多，这套工具还能用吗
 
-可以。单文件任务只需要告诉编译器当前文件；多个源码和依赖需要一起安排时，CMake 会读取 `CMakeLists.txt`，生成构建规则，再由 Ninja 或 MSBuild 执行。**CMake 不绑定 GCC，也可以调用 MSVC。**
+可以。单文件练习只需要把当前源码交给 `cl.exe`；以后源码和依赖变多时，再接上刚才一并安装的 **CMake** 和构建工具（Ninja / MSBuild）来统一组织工程，同样调用这套 MSVC 编译器。
+
+![Windows 中 VS Code、CMake、Ninja 和 MSVC 的分工](../images/02_windows_cpp_cmake_toolchain_生成示意.png)
+
+AI 生成教学示意，非实拍。
 
 ![VS Code 运行 C/C++ 的两条路线](../images/07_vscode_cpp_two_run_paths_生成示意.png)
 
 AI 生成教学示意，非实拍。
 
-图的左侧是今天的单文件入口，右侧是后续 CMake 工程入口。扩展找不到 `CMakeLists.txt` 时，先判断自己是不是只在做今天的单文件练习；这里不需要补一个空文件来消除提示。
-
-进入 [CMake 基础](../../C_C++/进阶篇/03_CMake基础.md) 后，再用“文件 → 打开文件夹”打开根目录包含 `CMakeLists.txt` 的工程，在 CMake Tools 项目状态中选择对应 Visual Studio / MSVC 的 amd64 Kit，依次 Configure、Build，并在 Launch 节点选择可执行 target 后启动。Kit 是工程选择的工具链配置，target 是工程规则中定义的构建目标。
-
-以后在相应的 x64 开发者终端、工程根目录里，使用 Ninja 的命令路线是：
-
-```bat
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
-```
-
-这里只给后续入口，不在当前没有 `CMakeLists.txt` 的练习目录执行。若工程 Configure 后没有可执行目标，要回查规则是否用 `add_executable()` 定义了它，具体写法留给工程课。
+今天只走单文件路线；等多文件工程需要统一编译规则时，再进入 [CMake 基础](../../C_C++/进阶篇/03_CMake基础.md) 安装配套插件并学习 `CMakeLists.txt`。
 
 ## 小练习：源码改了，程序也改了吗
 
@@ -295,17 +245,17 @@ cmake --build build
 
 1. 在 `hello.c` 中，把输出文字改成 `My first C program` 并保存，先只运行原来的 `hello_c.exe`，再用本篇的 C 命令重新编译、运行。两次应分别看到什么？随后在 `hello.cpp` 的原输出行下面，增加 `std::cout << "Build updated" << std::endl;`，保存后用本篇的 C++ 命令重新编译、运行，应该看到几行？
 2. 给定记录：Developer Command Prompt 中 `cl` 能显示版本、编译原示例成功；从桌面图标打开的 VS Code 中 `cl` 无法识别。现有证据能否说明必须重装 MSVC？先改变哪一个条件，再看什么结果？
-3. 只有 `hello.cpp` 的文件夹被 CMake Tools 提示“找不到 CMakeLists.txt”。为了运行今天的程序，是否需要先创建这个文件？应使用哪个入口？
+3. 只有 `hello.cpp` 一个单文件的练习目录里没有 `CMakeLists.txt`。为了运行今天的程序，需要先创建它吗？应该使用哪个入口？
 
 ### 参考结果与判断依据
 
 1. 第一次仍是 `Hello, C on Windows`，因为运行的是上次生成的程序；重新编译成功后才输出 `My first C program`。C++ 重新编译后应有两行，先 `Hello, C++ on Windows`，再 `Build updated`。运行按钮有自己的生成文件和任务参数，不能拿另一个旧 `.exe` 判断它。练习后恢复 C 的原文字、删去新增 C++ 输出行，保存并重新编译，再用按钮重建，回到正文起点。
 2. 不能。专用终端已经能完成同一源码的编译。先保存退出全部 VS Code 窗口，从开发者终端进入目录并执行 `code .`，新建终端核对 `cl` 与实际路径，再编译同一文件，检查环境是否传递。
-3. 不需要。当前是单文件练习，使用 C/C++ 扩展的“运行 C/C++ 文件”，或本篇的 `cl` 编译命令。CMake 工程入口留到后续有工程规则的课程。
+3. 不需要。单文件练习直接使用 C/C++ 扩展的“运行 C/C++ 文件”，或本篇的 `cl` 编译命令即可；`CMakeLists.txt` 留到后续多文件工程课。
 
 ## 本篇做到哪一步就可以继续
 
-专用终端与 VS Code 都能找到同一套 MSVC，C 和 C++ 两个文件都能编译并输出预期文字，按钮任务能运行当前文件，调试能在输出行暂停并继续；再确认 CMake 与 Ninja 能显示版本，就可以进入语言课。此时不要求建立 CMake 工程。
+专用终端与 VS Code 都能找到同一套 MSVC，C 和 C++ 两个文件都能编译并输出预期文字，按钮任务能运行当前文件，调试能在输出行暂停并继续，就可以进入语言课了。此时不要求建立 CMake 工程。
 
 ## 扩展资料
 

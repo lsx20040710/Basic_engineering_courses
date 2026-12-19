@@ -3,7 +3,7 @@
 > 状态：草稿
 > 篇章级别：入门篇
 > 顺序编号：01
-> 上一篇：[导入 VS Code 插件配置模板](../../../开发工具/VSCode/进阶篇/03_VSCode插件配置模板导入.md)
+> 上一篇：[VS Code 插件与编程环境的区别](../../../开发工具/VSCode/入门篇/02_VSCode插件与编程环境的区别.md)
 > 下一篇：[Python 零基础学习路线](../../Python/入门篇/01_Python零基础学习路线.md)
 > 更新时间：2026-10-02
 > 适用范围：在 Windows 本机使用 VS Code 学习 Python 基础；本篇直接使用本机 Python，不建立虚拟环境。
@@ -53,7 +53,7 @@ Add commands directory to your PATH now? [y/N]
 
 ![在配置窗口中确认把 Python 命令目录加入 PATH](../images/01_python_add_to_path.png)
 
-这里必须主动输入 `y`。`[y/N]` 中的大写 `N` 表示默认选择是“不添加”；直接按 Enter 会跳过这一步。Python 官方说明，`python` 和 `py` 本身不一定依赖这个目录；本课程仍统一选择添加，因为这也能让带版本号的命令（例如 `python3.14.exe`）更容易被终端找到。以后软件包提供的附加命令可能还有各自的目录，需要时再按对应工具说明处理。加入成功后，窗口会显示 `PATH has been updated`，新的 `PATH` 要在重新打开终端后才会生效。
+这里必须主动输入 `y` 再按 Enter：`[y/N]` 中的大写 `N` 表示默认不添加，直接按 Enter 会跳过这一步。加入成功后窗口会显示 `PATH has been updated`，新的 `PATH` 在重新打开终端后才会生效。
 
 5. 若看到 `Install CPython now? [Y/n]`，直接按 Enter，或者输入 `y` 后按 Enter。大写 `Y` 表示默认选择是“安装”。这里的 CPython 是 Python 官方维护的标准实现，也是本课要用的解释器。
 
@@ -67,15 +67,7 @@ Add commands directory to your PATH now? [y/N]
 
 7. 关闭此前已经打开的 PowerShell 和 VS Code，再重新打开 PowerShell。旧窗口不会自动读取刚修改的 `PATH`。
 
-如果安装后没有出现相同的配置窗口，不必为了追上截图反复安装。点击 Windows“开始”按钮，搜索并打开 PowerShell，执行 `py list`。若没有已安装的 Python 3 运行时，再执行：
-
-```powershell
-py install 3
-```
-
-如果 `py list` 被当成打开名为 `list` 的脚本，可能是旧版 Python Launcher 占用了 `py`；改用 `pymanager list` 查看新管理器记录，安装命令对应为 `pymanager install 3`。不要只凭这个错误就删除已有项目环境。
-
-本步完成标志是管理器已安装、Python 3 运行时已准备好，并且重新打开了 PowerShell。接下来通过命令确认，而不是仅凭安装窗口消失判断成功。
+接下来在新的 PowerShell 窗口中用命令确认安装结果。
 
 ## 第 2 步：验证本机解释器
 
@@ -97,7 +89,7 @@ python -m pip --version
 
 这四条命令分别检查解释器、管理器记录、命令入口和软件包工具。`where.exe` 是 Windows 的命令查找工具；它显示的可能是别名或转发入口，不能直接拿这个路径判断实际运行了哪份解释器。版本号会随安装日期变化，本篇不固定补丁版本。
 
-若 `python` 找不到或打开商店，先重开 PowerShell，再核对管理器安装和 Windows“设置 → 应用 → 高级应用设置 → 应用执行别名”中的 Python 入口。若 `py list` 使用的是旧 Launcher，按上一步用 `pymanager list` 检查。若 pip 检查失败，先保留完整错误并确认当前解释器，暂时不要安装第三方库；本课示例只使用 Python 自带功能。
+若 `python` 找不到或打开了 Microsoft Store，先重开 PowerShell，检查 Windows“设置 → 应用 → 高级应用设置 → 应用执行别名”中的 Python 开关；如果 `py list` 没有任何已装运行时，可执行 `py install 3` 补装（若旧版启动器占用了 `py`，改用 `pymanager list` 和 `pymanager install 3`）。若 pip 检查失败，先保留完整错误并确认当前解释器，本课示例只使用 Python 自带功能。
 
 ## 第 3 步：建立第一个练习文件夹
 
@@ -177,18 +169,13 @@ python .\hello.py
 
 自己修改：把第一条输出改成 `My first Python program`，保存并再次运行。终端出现新文字，说明你修改的源码已经被本机 Python 执行。
 
-## 最终验收
+## 完成标志
 
-在 `python_hello` 文件夹的新 PowerShell 终端中逐条执行：
+确认满足下面三点，Windows Python 基础学习环境就配置完成了：
 
-```powershell
-python --version
-python -c "import sys; print(sys.executable)"
-python -m pip --version
-python .\hello.py
-```
-
-四条命令全部成功，VS Code 状态栏选择的解释器与 `sys.executable` 相符，并且路径不属于 `.venv` 或 Conda，表示 Windows Python 基础学习环境已经配置完成。
+1. 新开的 PowerShell 里 `python --version` 和 `python -m pip --version` 均能正常显示版本。
+2. VS Code 右下角状态栏选中的解释器，与 `hello.py` 打印出的 `sys.executable` 路径一致，且不属于 `.venv` 或 Conda。
+3. 修改 `hello.py` 并保存后，点击右上角运行按钮和在终端运行 `python .\hello.py` 都能看到更新后的文字。
 
 ## 小练习：认出实际运行的解释器
 

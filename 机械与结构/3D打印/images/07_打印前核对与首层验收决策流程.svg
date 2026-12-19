@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="505" viewBox="0 0 1140 505" role="img" aria-labelledby="title desc">
+  <title id="title">从开机前核对、首层判停到试片与支架分级验收流程图</title>
+  <desc id="desc">上半部分展示开机前四项硬件与安全核对，以及打印首层时的三种视觉状态判断（偏高有缝、适中融合、过近刮板）与停机放行分支；下半部分展示先冷却取件验收试片、再打正式支架、完成单双孔试装与工作台定载观测，最后指出跨环境（户外/水下）必须追加独立验证。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sec-hdr { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .pill { font: 700 12px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .body { font: 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .red { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .ok { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+      .amber { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b45309; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="505" class="bg"/>
+  <text x="34" y="38" class="title">从开机前对表到工作台验收：每一步都有明确的“停机”或“放行”依据</text>
+  <text x="34" y="62" class="subtitle">先打试片定孔径，再打正式支架；每通过一级测试，结论就只写到这一级覆盖的条件。</text>
+
+  <!-- ==================== TOP ROW: PRE-FLIGHT -> FIRST LAYER TRIAGE ==================== -->
+  <!-- Pre-flight box -->
+  <rect x="34" y="82" width="318" height="176" rx="12" class="card"/>
+  <rect x="48" y="96" width="96" height="22" rx="11" fill="#1e293b"/>
+  <text x="96" y="111" text-anchor="middle" class="pill">开机前核对</text>
+  <text x="154" y="112" class="sec-hdr">四项对表 + 安全就位</text>
+  <line x1="48" y1="126" x2="338" y2="126" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="148" class="body">1. 机型、喷嘴孔径/材质、耗材牌号、成形</text>
+  <text x="64" y="166" class="body">板材质与切片工程逐项一致</text>
+  <text x="48" y="188" class="body">2. 板面洁净无油污，料盘放丝顺畅不打结</text>
+  <text x="48" y="210" class="body">3. 确认通风/排风匹配当前耗材</text>
+  <text x="48" y="232" class="red">4. 提前认清急停/取消任务入口，避开高温</text>
+  <text x="64" y="248" class="red">喷嘴、热床与运动夹伤区</text>
+
+  <line x1="356" y1="170" x2="386" y2="170" stroke="#64748b" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- First layer decision box -->
+  <rect x="392" y="82" width="714" height="176" rx="12" class="card" style="stroke:#2563eb; stroke-width:1.8;"/>
+  <rect x="406" y="96" width="96" height="22" rx="11" fill="#2563eb"/>
+  <text x="454" y="111" text-anchor="middle" class="pill">盯住第一层</text>
+  <text x="512" y="112" class="sec-hdr">首层还没打完前，按线迹决定“停下重来”还是“放行继续”</text>
+
+  <!-- 3 sub-cards for first layer states -->
+  <!-- State 1: Too high -->
+  <rect x="406" y="130" width="218" height="114" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="418" y="150" class="red">喷嘴偏高 / 局部不粘</text>
+  <text x="418" y="170" class="body">• 线条呈圆条、线间有透光缝</text>
+  <text x="418" y="188" class="body">• 转角被拖起、底缘脱落</text>
+  <text x="418" y="210" class="red">→ 立即停机，待冷却后查板面</text>
+  <text x="430" y="226" class="red">洁净度、喷嘴间距与出料</text>
+
+  <!-- State 2: Good -->
+  <rect x="638" y="130" width="222" height="114" rx="8" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="650" y="150" class="ok">首层合格（放行继续）</text>
+  <text x="650" y="170" class="body">• 线条微压扁、相邻平滑相接</text>
+  <text x="650" y="188" class="body">• 无缝隙、无刮起毛糙棱脊</text>
+  <text x="650" y="206" class="body">• 外框、孔边和边角牢牢贴板</text>
+  <text x="650" y="228" class="ok">→ 继续观察前几层后进入验收</text>
+
+  <!-- State 3: Too close -->
+  <rect x="874" y="130" width="218" height="114" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="886" y="150" class="amber">喷嘴过近 / 刮板</text>
+  <text x="886" y="170" class="body">• 线条半透明、边沿挤起波纹</text>
+  <text x="886" y="188" class="body">• 刮擦板面或挤出轮“咯哒”跳步</text>
+  <text x="886" y="210" class="amber">→ 停机冷却，查板面和喷嘴</text>
+  <text x="898" y="226" class="amber">按机型说明核对首层校准</text>
+
+  <!-- Arrow going down from Good state to Row 2 -->
+  <line x1="749" y1="244" x2="749" y2="274" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="749" y1="274" x2="150" y2="274" stroke="#0d9488" stroke-width="2.2"/>
+  <line x1="150" y1="274" x2="150" y2="294" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-ok)"/>
+
+  <!-- ==================== BOTTOM ROW: 4-LEVEL ACCEPTANCE ==================== -->
+  <!-- Stage A: Cool & Coupon -->
+  <rect x="34" y="300" width="244" height="136" rx="12" class="card"/>
+  <rect x="48" y="314" width="70" height="22" rx="11" fill="#475569"/>
+  <text x="83" y="329" text-anchor="middle" class="pill">验收 1</text>
+  <text x="128" y="330" class="sec-hdr">冷却取件与记档</text>
+  <line x1="48" y1="344" x2="264" y2="344" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="366" class="body">• 按板面说明冷却后取下，清</text>
+  <text x="60" y="384" class="body">除 brim、支撑与毛边</text>
+  <text x="48" y="404" class="body">• 先验孔位试片，再打正式件</text>
+  <text x="48" y="424" class="small">登记版本/机型/牌号/摆向/预设</text>
+
+  <line x1="282" y1="368" x2="306" y2="368" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage B: Fit check -->
+  <rect x="310" y="300" width="244" height="136" rx="12" class="card"/>
+  <rect x="324" y="314" width="70" height="22" rx="11" fill="#2563eb"/>
+  <text x="359" y="329" text-anchor="middle" class="pill">验收 2</text>
+  <text x="404" y="330" class="sec-hdr">外观与试装检查</text>
+  <line x1="324" y1="344" x2="540" y2="344" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="324" y="366" class="body">• 对照预览查转角、孔顶、底</text>
+  <text x="336" y="384" class="body">面翘曲与层间裂纹</text>
+  <text x="324" y="404" class="body">• 先单孔穿钉 → 再双孔贴合</text>
+  <text x="324" y="424" class="body">• 确认拧紧到位、工具能退出</text>
+
+  <line x1="558" y1="368" x2="582" y2="368" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage C: Bench load test -->
+  <rect x="586" y="300" width="244" height="136" rx="12" class="card" style="stroke:#0d9488; stroke-width:1.6;"/>
+  <rect x="600" y="314" width="70" height="22" rx="11" fill="#0d9488"/>
+  <text x="635" y="329" text-anchor="middle" class="pill">验收 3</text>
+  <text x="680" y="330" class="sec-hdr">工作台定载观测</text>
+  <line x1="600" y1="344" x2="816" y2="344" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="600" y="366" class="body">• 固定基准，装模拟相机配重</text>
+  <text x="600" y="386" class="body">• 记四个时刻位置：加载前、</text>
+  <text x="612" y="404" class="body">刚加载、保载规定时长、卸载后</text>
+  <text x="600" y="424" class="ok">同时复核螺钉有无松动或裂纹</text>
+
+  <line x1="834" y1="368" x2="858" y2="368" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage D: Environment boundary -->
+  <rect x="862" y="300" width="244" height="136" rx="12" class="card" style="stroke:#d97706; stroke-width:1.6;"/>
+  <rect x="876" y="314" width="70" height="22" rx="11" fill="#d97706"/>
+  <text x="911" y="329" text-anchor="middle" class="pill">验收 4</text>
+  <text x="956" y="330" class="sec-hdr">跨环境追加验证</text>
+  <line x1="876" y1="344" x2="1092" y2="344" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="876" y="366" class="body">• 移到水下外置支架：追加浸</text>
+  <text x="888" y="384" class="body">水前后尺寸、刚度与连接复查</text>
+  <text x="876" y="404" class="amber">• 严格区分：材料吸水、打印</text>
+  <text x="888" y="422" class="amber">壁渗漏与壳体耐外压三件事</text>
+
+  <!-- Bottom scope banner -->
+  <rect x="34" y="452" width="1072" height="36" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="570" y="475" text-anchor="middle" class="red">结论边界：只测过孔位就只写孔位结果。外置支架试装结果与任意填充率，都绝不能用来证明水下舱体水密或耐外压。</text>
+</svg>

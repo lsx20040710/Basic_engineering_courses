@@ -1,0 +1,37 @@
+\documentclass[12pt]{standalone}
+\usepackage[europeanresistors,RPvoltages]{circuitikz}
+\definecolor{ink}{HTML}{162432}
+\definecolor{flow}{HTML}{1256A3}
+\definecolor{voltage}{HTML}{A1351D}
+
+\begin{document}
+\setlength{\fboxsep}{5mm}
+\colorbox{white}{\resizebox{15cm}{!}{%
+\begin{circuitikz}[color=ink, line width=0.8pt,
+    current arrow/.style={flow, -{Latex[length=3mm,width=2mm]}}]
+  \coordinate (P) at (0,3.6);
+  \coordinate (M) at (4,3.6);
+  \coordinate (N) at (4,0);
+  \coordinate (L) at ([xshift=3.2cm]M);
+
+  % 3 V 电源、上臂 R1 和下臂 R2
+  \draw (P |- N) to[battery, name=source] (P)
+        to[R, l={$R_1=1\,\mathrm{k}\Omega$}] (M)
+        to[R, name=Rtwo] (N) -- (P |- N);
+  \node[left=6mm] at (source.center) {$3\,\mathrm{V}$};
+  \node[left=4.5mm, align=center] at (Rtwo.center) {$R_2$\\$1.5\,\mathrm{k}\Omega$};
+  \node[above] at (P) {$P$};
+  \node[above] at (M) {$M$};
+  \node[below] at (N) {$N$};
+  \draw[current arrow] ([xshift=2.5mm]P) -- ++(0.85,0) node[midway,below] {$I_1$};
+  \draw[current arrow] ([yshift=-2.8mm]M) -- ++(0,-0.74) node[midway,right] {$I_2$};
+
+  % 负载 R3 与 R2 共用 M、N 两个节点
+  \draw (M) node[circ]{} -- (L) to[R, name=Rthree] (L |- N) -- (N) node[circ]{};
+  \node[left=4.5mm, align=center] at (Rthree.center) {$R_3$\\$3\,\mathrm{k}\Omega$};
+  \draw[current arrow] ([yshift=-2.8mm]L) -- ++(0,-0.74) node[midway,right] {$I_3$};
+  \path[voltage] ([xshift=1.3cm]L) node {$+$}
+      -- node[midway] {$U_{MN}$} ([xshift=1.3cm]L |- N) node {$-$};
+\end{circuitikz}%
+}}
+\end{document}

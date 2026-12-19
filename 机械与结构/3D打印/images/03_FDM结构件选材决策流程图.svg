@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="465" viewBox="0 0 1140 465" role="img" aria-labelledby="title desc">
+  <title id="title">FDM 结构件选材与设备核对决策流程图</title>
+  <desc id="desc">四步选材流程：第一步把零件用途拆成力学与环境条件；第二步按室内试装、耐热日晒、柔性缓冲、耐磨高温高刚圈出候选丝材；第三步核对手头机器的喷嘴温度、热床、封箱排风、送料方式、耐磨喷嘴和干燥条件；第四步对照具体牌号的技术数据表（TDS）与安全数据表（SDS），安排防潮干燥与服役复查。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .step-num { font: 700 12.5px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .step-title { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .bold { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .small { font: 12.2px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .warn { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .ok { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="465" class="bg"/>
+  <text x="34" y="40" class="title">FDM 结构件选材决策流程：先看工况，再查机器，最后读牌号数据表</text>
+  <text x="34" y="64" class="subtitle">不靠“听说某种料最强”盲选，逐级收窄范围并把未验证的风险留成后续复查项。</text>
+
+  <!-- Step 1 -->
+  <rect x="34" y="88" width="242" height="248" rx="12" class="card"/>
+  <rect x="48" y="102" width="60" height="22" rx="11" fill="#475569"/>
+  <text x="78" y="117" text-anchor="middle" class="step-num">步骤 1</text>
+  <text x="118" y="118" class="step-title">先拆使用工况</text>
+  <line x1="48" y1="134" x2="262" y2="134" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="48" y="158" class="bold">力学上怕什么？</text>
+  <text x="48" y="180" class="body">• 怕弯/晃 → 查刚度</text>
+  <text x="48" y="200" class="body">• 怕拉断 → 查强度</text>
+  <text x="48" y="220" class="body">• 怕摔脆 → 查冲击韧性</text>
+  <text x="48" y="240" class="body">• 看软硬 → 查邵氏硬度</text>
+  <text x="48" y="268" class="bold">环境和时长怎样？</text>
+  <text x="48" y="290" class="body">• 温度上限 / 日晒紫外</text>
+  <text x="48" y="310" class="body">• 涉水受潮 / 长期持续受力</text>
+  <text x="60" y="328" class="small">（注意蠕变下垂与吸水软化）</text>
+
+  <line x1="280" y1="212" x2="306" y2="212" stroke="#64748b" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="310" y="88" width="242" height="248" rx="12" class="card" style="stroke:#2563eb; stroke-width:1.8;"/>
+  <rect x="324" y="102" width="60" height="22" rx="11" fill="#2563eb"/>
+  <text x="354" y="117" text-anchor="middle" class="step-num">步骤 2</text>
+  <text x="394" y="118" class="step-title">圈出候选丝材</text>
+  <line x1="324" y1="134" x2="538" y2="134" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="324" y="146" width="214" height="40" rx="6" fill="#eff6ff"/>
+  <text x="334" y="164" class="bold">室内快打试装</text>
+  <text x="334" y="180" class="small">PLA（易打高刚）/ PETG（更韧）</text>
+
+  <rect x="324" y="194" width="214" height="40" rx="6" fill="#fffbeb"/>
+  <text x="334" y="212" class="bold">较高温度或户外日晒</text>
+  <text x="334" y="228" class="small">ABS（耐热）/ ASA（更耐紫外）</text>
+
+  <rect x="324" y="242" width="214" height="40" rx="6" fill="#f0fdfa"/>
+  <text x="334" y="260" class="bold">柔性减震与缓冲</text>
+  <text x="334" y="276" class="small">TPU（按 Shore A 选硬度）</text>
+
+  <rect x="324" y="290" width="214" height="38" rx="6" fill="#f5f3ff"/>
+  <text x="334" y="307" class="bold">耐磨 / 高温 / 高刚结构</text>
+  <text x="334" y="323" class="small">PA / PC / 短纤填充（CF、GF）</text>
+
+  <line x1="556" y1="212" x2="582" y2="212" stroke="#64748b" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="586" y="88" width="242" height="248" rx="12" class="card" style="stroke:#d97706; stroke-width:1.8;"/>
+  <rect x="600" y="102" width="60" height="22" rx="11" fill="#d97706"/>
+  <text x="630" y="117" text-anchor="middle" class="step-num">步骤 3</text>
+  <text x="670" y="118" class="step-title">过一遍机器门槛</text>
+  <line x1="600" y1="134" x2="814" y2="134" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="600" y="158" class="body">1. <tspan class="bold">喷嘴与热床温度</tspan>够不够？</text>
+  <text x="600" y="182" class="body">2. <tspan class="bold">封箱与排风</tspan>满足 ABS/ASA</text>
+  <text x="616" y="200" class="body">或 PA/PC 的防翘与排放吗？</text>
+  <text x="600" y="224" class="body">3. <tspan class="bold">喷嘴材质与孔径</tspan>符合</text>
+  <text x="616" y="242" class="body">短纤耗材的耐磨与防堵要求吗？</text>
+  <text x="600" y="266" class="body">4. <tspan class="bold">直驱送料</tspan>能稳推 TPU 吗？</text>
+  <text x="600" y="290" class="body">5. <tspan class="bold">成形板材质</tspan>是否兼容粘附？</text>
+  <text x="600" y="320" class="warn">不达标 → 换料 / 改设备 / 外协</text>
+
+  <line x1="832" y1="212" x2="858" y2="212" stroke="#64748b" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <rect x="862" y="88" width="244" height="248" rx="12" class="card" style="stroke:#0d9488; stroke-width:1.8;"/>
+  <rect x="876" y="102" width="60" height="22" rx="11" fill="#0d9488"/>
+  <text x="906" y="117" text-anchor="middle" class="step-num">步骤 4</text>
+  <text x="946" y="118" class="step-title">核牌号与留复查</text>
+  <line x1="876" y1="134" x2="1092" y2="134" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="876" y="158" class="body">• 读线盘标签与具体牌号 <tspan class="bold">TDS</tspan></text>
+  <text x="876" y="182" class="body">• 读 <tspan class="bold">SDS</tspan> 确认排放与安全条件</text>
+  <text x="876" y="206" class="body">• 查 HDT 的试验应力、退火</text>
+  <text x="888" y="224" class="body">与调湿条件，另验长期耐温</text>
+  <text x="876" y="248" class="body">• 分开管理：<tspan class="bold">打印前干燥</tspan> vs</text>
+  <text x="888" y="266" class="body"><tspan class="bold">服役期吸水</tspan>与<tspan class="bold">长期蠕变</tspan></text>
+  <text x="876" y="302" class="ok">写出首选、备选、设备限制</text>
+  <text x="876" y="322" class="ok">与尚未验证的复查项目</text>
+
+  <!-- Feedback loop line at bottom -->
+  <path d="M 707 336 L 707 370 L 431 370 L 431 342" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#arr-red)"/>
+  <rect x="466" y="357" width="206" height="24" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="569" y="373" text-anchor="middle" class="warn">设备门槛不满足：退回调整候选</text>
+
+  <!-- Bottom note bar -->
+  <rect x="34" y="400" width="1072" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="570" y="427" text-anchor="middle" class="body">关键原则：<tspan class="bold">大类缩写（如 PA、PETG）只用来初筛，最终打印参数与服役判断必须落实到具体厂商的牌号 TDS 与实际零件验证。</tspan></text>
+</svg>

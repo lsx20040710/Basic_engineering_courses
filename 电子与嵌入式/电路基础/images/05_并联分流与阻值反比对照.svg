@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="444" viewBox="0 0 1140 444" role="img" aria-labelledby="title desc">
+  <title id="title">并联分流与等效电阻变化对照</title>
+  <desc id="desc">左侧对照只接 R1(1 kΩ) 与并联接入 R2(1.5 kΩ) 后的干路总电流与支路电流，展示 I 从 3 mA 增至 5 mA、I1 保持 3 mA、等效电阻从 1000 Ω 降至 600 Ω；右侧展示阻值比 2:3 对应电流比 3:2 的反比分流关系。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 23px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .card-title { font: 700 18px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .sec-title { font: 700 15px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .lbl { font: 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .val-b { font: 700 15px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1d4ed8; }
+      .val-dark { font: 700 15px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .bar-w { font: 700 13.5px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .tag-keep-bg { fill: #dcfce7; }
+      .tag-keep-txt { font: 700 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #166534; }
+      .tag-chg-bg { fill: #fef3c7; }
+      .tag-chg-txt { font: 700 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b45309; }
+      .note { font: 13.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .formula { font: 700 14px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1e293b; }
+      .sub { font-size: 0.72em; }
+    </style>
+  </defs>
+
+  <rect width="1140" height="444" class="bg"/>
+  <text x="34" y="42" class="title">并联分流与等效电阻变化对照（U<tspan class="sub" dy="3">PN</tspan><tspan dy="-3"> 恒为 3 V）</tspan></text>
+  <text x="34" y="68" class="subtitle">两只电阻直接跨在理想电源的 P、N 两端；多开一条支路后，原支路电流不变，电源总电流增大，总电阻变小。</text>
+
+  <!-- ==================== LEFT CARD: BEFORE VS AFTER ==================== -->
+  <rect x="34" y="88" width="536" height="332" rx="14" class="card"/>
+  <text x="58" y="122" class="card-title">接入 R₂ 前后：哪个 3 mA 需要改？</text>
+
+  <!-- Before -->
+  <text x="58" y="156" class="sec-title">接入前（只接 R₁ = 1 kΩ）</text>
+  <text x="546" y="156" text-anchor="end" class="note">等效电阻 = 1000 Ω</text>
+
+  <text x="58" y="186" class="lbl">总电流 I = I₁</text>
+  <rect x="182" y="168" width="276" height="26" rx="6" fill="#e2e8f0"/>
+  <!-- 3 mA out of 5 mA = 166px -->
+  <rect x="182" y="168" width="166" height="26" rx="6" fill="#2563eb"/>
+  <text x="265" y="186" text-anchor="middle" class="bar-w">3.0 mA</text>
+
+  <line x1="58" y1="212" x2="546" y2="212" stroke="#e2e8f0" stroke-width="1.4"/>
+
+  <!-- After -->
+  <text x="58" y="242" class="sec-title">接入后（P、N 间再并入 R₂ = 1.5 kΩ）</text>
+  <text x="546" y="242" text-anchor="end" class="note">等效电阻 = 600 Ω</text>
+
+  <!-- Total I = 5 mA: split cleanly into 164px (3.0 mA) + 108px (2.0 mA), no text across seam -->
+  <text x="58" y="274" class="lbl">干路总电流 I</text>
+  <rect x="182" y="256" width="164" height="26" rx="6" fill="#2563eb"/>
+  <rect x="349" y="256" width="109" height="26" rx="6" fill="#0ea5e9"/>
+  <text x="264" y="274" text-anchor="middle" class="bar-w">3.0 mA</text>
+  <text x="403" y="274" text-anchor="middle" class="bar-w">+ 2.0 mA</text>
+  <rect x="466" y="257" width="84" height="24" rx="12" class="tag-chg-bg"/>
+  <text x="508" y="273" text-anchor="middle" class="tag-chg-txt">改 5.0 mA</text>
+
+  <!-- Branch I1 = 3 mA -->
+  <text x="58" y="312" class="lbl">R₁ 支路 I₁</text>
+  <rect x="182" y="294" width="276" height="26" rx="6" fill="#f1f5f9"/>
+  <rect x="182" y="294" width="164" height="26" rx="6" fill="#2563eb"/>
+  <text x="264" y="312" text-anchor="middle" class="bar-w">3.0 mA</text>
+  <rect x="466" y="295" width="84" height="24" rx="12" class="tag-keep-bg"/>
+  <text x="508" y="311" text-anchor="middle" class="tag-keep-txt">保持不变</text>
+
+  <!-- Branch I2 = 2 mA -->
+  <text x="58" y="350" class="lbl">R₂ 支路 I₂</text>
+  <rect x="182" y="332" width="276" height="26" rx="6" fill="#f1f5f9"/>
+  <rect x="182" y="332" width="110" height="26" rx="6" fill="#0ea5e9"/>
+  <text x="237" y="350" text-anchor="middle" class="bar-w">2.0 mA</text>
+  <rect x="466" y="333" width="84" height="24" rx="12" class="tag-chg-bg"/>
+  <text x="508" y="349" text-anchor="middle" class="tag-chg-txt">新增支路</text>
+
+  <rect x="58" y="374" width="492" height="32" rx="8" fill="#eff6ff"/>
+  <text x="304" y="395" text-anchor="middle" class="note">理想电源维持 P、N 之间的电压为 3 V，接入 R₂ 后多送出 2 mA。</text>
+
+  <!-- ==================== RIGHT CARD: INVERSE RATIO & REQ ==================== -->
+  <rect x="594" y="88" width="512" height="332" rx="14" class="card"/>
+  <text x="618" y="122" class="card-title">按阻值反比分流（两路电压都是 3 V）</text>
+
+  <!-- Resistance bars -->
+  <text x="618" y="156" class="sec-title">① 电阻大小比：R₁ : R₂ = 2 : 3</text>
+  <text x="618" y="186" class="lbl">R₁</text>
+  <rect x="652" y="168" width="180" height="24" rx="6" fill="#64748b"/>
+  <text x="844" y="185" class="val-dark">1000 Ω（阻值较小）</text>
+
+  <text x="618" y="218" class="lbl">R₂</text>
+  <rect x="652" y="200" width="270" height="24" rx="6" fill="#334155"/>
+  <text x="934" y="217" class="val-dark">1500 Ω（阻值较大）</text>
+
+  <!-- Bridge line -->
+  <rect x="618" y="238" width="464" height="30" rx="8" fill="#fef3c7"/>
+  <text x="850" y="258" text-anchor="middle" class="note" style="fill:#92400e;font-weight:700;">两条支路的电压同为 3 V，阻值越小，支路电流越大</text>
+
+  <!-- Current bars -->
+  <text x="618" y="294" class="sec-title">② 支路电流比：I₁ : I₂ = 3 : 2（正好颠倒）</text>
+  <text x="618" y="324" class="lbl">I₁</text>
+  <rect x="652" y="306" width="270" height="24" rx="6" fill="#2563eb"/>
+  <text x="934" y="323" class="val-b">3.0 mA（占 60%）</text>
+
+  <text x="618" y="356" class="lbl">I₂</text>
+  <rect x="652" y="338" width="180" height="24" rx="6" fill="#0ea5e9"/>
+  <text x="844" y="355" class="val-b">2.0 mA（占 40%）</text>
+
+  <!-- Req formula -->
+  <rect x="618" y="374" width="464" height="32" rx="8" fill="#f1f5f9"/>
+  <text x="850" y="395" text-anchor="middle" class="formula">等效电阻：R<tspan class="sub" dy="3">eq</tspan><tspan dy="-3"> = [(1000 × 1500) / (1000 + 1500)] Ω = 600 Ω &lt; 1000 Ω</tspan></text>
+</svg>

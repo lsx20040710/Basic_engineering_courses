@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="530" viewBox="0 0 1140 530" role="img" aria-labelledby="title desc">
+  <title id="title">增材制造七类工艺分类与打印报价拆解框图</title>
+  <desc id="desc">上半部分按 GB/T 35351-2025 与 ISO/ASTM 52900:2021 展示七类增材制造工艺，突出材料挤出、立体光固化与粉末床熔融三类常见塑料路线并简列其余四类；下半部分演示如何把一句笼统的“尼龙打印”报价拆成成形工艺、材料牌号、交付状态与尺寸后处理四项核对项。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .card-blue { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; }
+      .card-amber { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; }
+      .card-teal { fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.8; }
+      .card-muted { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sec-hdr { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .cat-name { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .cat-en { font: 600 12px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .body { font: 13.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .pill-txt { font: 700 12px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #ffffff; }
+      .quote-box { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.8; }
+      .quote-txt { font: 700 15px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #991b1b; }
+      .check-hdr { font: 700 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .check-body { font: 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="530" class="bg"/>
+  <text x="34" y="40" class="title">增材制造七类工艺框架与打印报价拆解</text>
+  <text x="34" y="64" class="subtitle">依据 GB/T 35351—2025（对应 ISO/ASTM 52900:2021）按“这一层怎样形成”归类；看报价单时把工艺、牌号与后处理拆开核对。</text>
+
+  <!-- ==================== TOP SECTION: 7 CATEGORIES ==================== -->
+  <rect x="34" y="82" width="1072" height="254" rx="14" class="card"/>
+  <text x="56" y="110" class="sec-hdr">一、按成形机理分成的七类基本工艺（重点先掌握前三类常见塑料路线）</text>
+
+  <!-- Main 3 cards -->
+  <!-- Card 1: MEX -->
+  <rect x="56" y="126" width="328" height="114" rx="10" class="card-blue"/>
+  <rect x="70" y="138" width="84" height="22" rx="11" fill="#2563eb"/>
+  <text x="112" y="153" text-anchor="middle" class="pill-txt">1 · 材料挤出</text>
+  <text x="164" y="154" class="cat-en">MEX · 常见名 FDM / FFF</text>
+  <text x="70" y="182" class="body">原料：热塑性塑料丝材（卷盘供料）</text>
+  <text x="70" y="204" class="body">机理：加热熔融后经喷嘴沿路径挤出铺线</text>
+  <text x="70" y="226" class="small">重点问：悬空支撑怎么拆？层纹与各向异性？</text>
+
+  <!-- Card 2: VPP -->
+  <rect x="406" y="126" width="328" height="114" rx="10" class="card-amber"/>
+  <rect x="420" y="138" width="96" height="22" rx="11" fill="#d97706"/>
+  <text x="468" y="153" text-anchor="middle" class="pill-txt">2 · 立体光固化</text>
+  <text x="526" y="154" class="cat-en">VPP · SLA / DLP / MSLA</text>
+  <text x="420" y="182" class="body">原料：料槽内的液态光敏树脂</text>
+  <text x="420" y="204" class="body">机理：激光扫描或面投影/液晶掩膜选择曝光交联</text>
+  <text x="420" y="226" class="small">重点问：排液清洗通道、后固化与支撑痕位置？</text>
+
+  <!-- Card 3: PBF -->
+  <rect x="756" y="126" width="328" height="114" rx="10" class="card-teal"/>
+  <rect x="770" y="138" width="96" height="22" rx="11" fill="#0d9488"/>
+  <text x="818" y="153" text-anchor="middle" class="pill-txt">3 · 粉末床熔融</text>
+  <text x="876" y="154" class="cat-en">PBF · SLS / MJF / 金属SLM</text>
+  <text x="770" y="182" class="body">原料：铺平在粉床上的聚合物或金属粉末</text>
+  <text x="770" y="204" class="body">机理：激光选区熔合，或喷助剂后红外供热熔合</text>
+  <text x="770" y="226" class="small">重点问：孔腔清粉通路、金属件如何支撑和去应力？</text>
+
+  <!-- Other 4 categories compact row -->
+  <rect x="56" y="254" width="244" height="66" rx="8" class="card-muted"/>
+  <text x="70" y="276" class="check-hdr">4 · 材料喷射（MJT）</text>
+  <text x="70" y="296" class="small">喷头直接喷出微滴光敏树脂并</text>
+  <text x="70" y="312" class="small">紫外固化，可做多材料/全彩件</text>
+
+  <rect x="316" y="254" width="244" height="66" rx="8" class="card-muted"/>
+  <text x="330" y="276" class="check-hdr">5 · 粘结剂喷射（BJT）</text>
+  <text x="330" y="296" class="small">在粉床上喷液态粘结剂先粘牢</text>
+  <text x="330" y="312" class="small">素坯，金属/陶瓷件后续再烧结</text>
+
+  <rect x="576" y="254" width="244" height="66" rx="8" class="card-muted"/>
+  <text x="590" y="276" class="check-hdr">6 · 薄材叠层（SHL）</text>
+  <text x="590" y="296" class="small">把纸、塑料或金属薄片逐层切</text>
+  <text x="590" y="312" class="small">割并粘接/超声焊合叠成实体</text>
+
+  <rect x="836" y="254" width="248" height="66" rx="8" class="card-muted"/>
+  <text x="850" y="276" class="check-hdr">7 · 定向能量沉积（DED）</text>
+  <text x="850" y="296" class="small">激光/电弧边送粉或送丝边熔覆，</text>
+  <text x="850" y="312" class="small">多用于大型金属结构与零件修复</text>
+
+  <!-- ==================== BOTTOM SECTION: QUOTE DISSECTION ==================== -->
+  <rect x="34" y="354" width="1072" height="156" rx="14" class="card"/>
+  <text x="56" y="382" class="sec-hdr">二、收到“尼龙 3D 打印 ¥45”这类模糊报价时，必须拆成四栏追问</text>
+
+  <!-- Left ambiguous quote box -->
+  <rect x="56" y="400" width="194" height="90" rx="10" class="quote-box"/>
+  <text x="153" y="428" text-anchor="middle" class="quote-txt">模糊报价单</text>
+  <text x="153" y="452" text-anchor="middle" class="body">“尼龙打印，1 件，¥45”</text>
+  <text x="153" y="476" text-anchor="middle" class="small" style="fill:#b91c1c;">缺工艺、缺牌号、缺交付态</text>
+
+  <!-- Branching arrow -->
+  <line x1="254" y1="445" x2="294" y2="445" stroke="#64748b" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- 4 breakdown boxes -->
+  <rect x="302" y="398" width="184" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="302" y="398" width="184" height="26" rx="10" fill="#1e293b"/>
+  <rect x="302" y="414" width="184" height="10" fill="#1e293b"/>
+  <text x="394" y="416" text-anchor="middle" class="pill-txt">1 · 成形工艺与摆向</text>
+  <text x="314" y="446" class="check-body">FDM、SLS 还是 MJF？</text>
+  <text x="314" y="466" class="check-body">按哪面摆？能指定关键</text>
+  <text x="314" y="483" class="check-body">受力面或外观面吗？</text>
+
+  <rect x="502" y="398" width="184" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="502" y="398" width="184" height="26" rx="10" fill="#2563eb"/>
+  <rect x="502" y="414" width="184" height="10" fill="#2563eb"/>
+  <text x="594" y="416" text-anchor="middle" class="pill-txt">2 · 具体材料牌号</text>
+  <text x="514" y="446" class="check-body">PA12、PA11 还是加纤</text>
+  <text x="514" y="466" class="check-body">PA6-CF？有没有对应</text>
+  <text x="514" y="483" class="check-body">厂家牌号的数据表？</text>
+
+  <rect x="702" y="398" width="184" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="702" y="398" width="184" height="26" rx="10" fill="#0d9488"/>
+  <rect x="702" y="414" width="184" height="10" fill="#0d9488"/>
+  <text x="794" y="416" text-anchor="middle" class="pill-txt">3 · 交付状态与后处理</text>
+  <text x="714" y="446" class="check-body">是否含清粉/拆支撑、</text>
+  <text x="714" y="466" class="check-body">喷砂、染色、后固化、</text>
+  <text x="714" y="483" class="check-body">退火或攻丝？</text>
+
+  <rect x="902" y="398" width="182" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="902" y="398" width="182" height="26" rx="10" fill="#d97706"/>
+  <rect x="902" y="414" width="182" height="10" fill="#d97706"/>
+  <text x="993" y="416" text-anchor="middle" class="pill-txt">4 · 尺寸保证与交期</text>
+  <text x="914" y="446" class="check-body">孔径与孔距公差多少？</text>
+  <text x="914" y="466" class="check-body">按单件还是拼版报价？</text>
+  <text x="914" y="483" class="check-body">发件时含不含质检？</text>
+</svg>

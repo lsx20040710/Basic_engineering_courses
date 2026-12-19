@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="545" viewBox="0 0 1140 545" role="img" aria-labelledby="title desc">
+  <title id="title">L 形相机支架三种摆放姿态、打印堆层方向与安装后根部受力对照</title>
+  <desc id="desc">三栏对比背板贴平台、托板贴平台和 L 形侧面贴平台三种摆法。上排显示打印时的贴底面、未扣孔的毛面积与堆层方向 Z。下排把三件都转回相同的安装姿态，保留各自层面走向并施加相同的向下相机载荷 F，清晰对比根部受拉方向与层缝的夹角、水平孔数量与平台附着风险。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .col-hdr { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #ffffff; }
+      .sub-hdr { font: 700 13.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .body { font: 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .bad { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .warn { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b45309; }
+      .good { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+      .bed { fill: #cbd5e1; stroke: #64748b; stroke-width: 1.4; }
+      .wall { fill: #e2e8f0; stroke: #64748b; stroke-width: 1.4; }
+    </style>
+    <marker id="arr-z" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-f" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-pull" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 8 4 L 0 7 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-pull-rev" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 8 1 L 0 4 L 8 7 Z" fill="#dc2626"/>
+    </marker>
+    <!-- Horizontal layer hatch pattern -->
+    <pattern id="layers-h" width="12" height="7" patternUnits="userSpaceOnUse">
+      <rect width="12" height="7" fill="#dbeafe"/>
+      <line x1="0" y1="6.5" x2="12" y2="6.5" stroke="#3b82f6" stroke-width="1.1"/>
+    </pattern>
+    <!-- Vertical layer hatch pattern (rotated 90 deg!) -->
+    <pattern id="layers-v" width="7" height="12" patternUnits="userSpaceOnUse">
+      <rect width="7" height="12" fill="#fee2e2"/>
+      <line x1="6.5" y1="0" x2="6.5" y2="12" stroke="#dc2626" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1140" height="545" class="bg"/>
+  <text x="34" y="38" class="title">同一个 L 形支架换个面打印，装好后层缝朝哪边？</text>
+  <text x="34" y="62" class="subtitle">标出打印 Z 方向，连同层纹转回安装姿态，再看同一载荷 F 怎样拉动根部。毛面积按贴底面外形计算，未扣通孔，也未计入 brim。</text>
+
+  <!-- ==================== COLUMN 1: BACK PLATE DOWN ==================== -->
+  <rect x="34" y="80" width="342" height="448" rx="12" class="card" style="stroke:#ef4444; stroke-width:1.8;"/>
+  <rect x="34" y="80" width="342" height="34" rx="12" fill="#dc2626"/>
+  <rect x="34" y="102" width="342" height="12" fill="#dc2626"/>
+  <text x="205" y="103" text-anchor="middle" class="col-hdr">摆法 A · 背板背面贴平台</text>
+
+  <!-- Print posture box -->
+  <text x="52" y="136" class="sub-hdr">1. 打印时（毛面积 36×30 = 1080 mm²）</text>
+  <rect x="52" y="250" width="236" height="14" rx="2" class="bed"/>
+  <text x="170" y="261" text-anchor="middle" style="font:700 10.5px 'Microsoft YaHei',sans-serif;fill:#334155;">打印平台（Z = 0）</text>
+  <!-- L bracket rotated: back plate flat at bottom (width 90 = 30mm, h 12 = 4mm), shelf goes UP on right (w 12 = 4mm, h 110 = 44mm) -->
+  <!-- Wait: scale 2.5px/mm -> 30mm=75, 44mm=110, 4mm=10 -->
+  <polygon points="104,250 179,250 179,140 169,140 169,240 104,240" fill="url(#layers-h)" stroke="#1e3a8a" stroke-width="1.8"/>
+  <!-- Horizontal shelf hole through vertical stem at Z_print = 32mm -> y = 250 - 80 = 170 -->
+  <line x1="169" y1="165" x2="179" y2="165" stroke="#1e3a8a" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <line x1="169" y1="175" x2="179" y2="175" stroke="#1e3a8a" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <text x="188" y="174" class="small">托板孔横打</text>
+  <text x="188" y="218" class="small">托板沿 Z</text>
+  <text x="188" y="233" class="small">竖直长出</text>
+  <!-- Print Z arrow -->
+  <line x1="76" y1="242" x2="76" y2="164" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-z)"/>
+  <text x="84" y="178" style="font:700 12.5px 'Segoe UI',sans-serif;fill:#1d4ed8;">打印 Z</text>
+
+  <line x1="52" y1="278" x2="358" y2="278" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Working posture box -->
+  <text x="52" y="300" class="sub-hdr">2. 装好后，根部层缝可能被拉开</text>
+  <!-- Vertical frame wall on left -->
+  <rect x="64" y="316" width="18" height="106" class="wall"/>
+  <!-- L bracket upright: back plate x=82..94 (12px), y=324..414 (90px=30mm); shelf x=82..214 (132px=44mm), y=402..414 -->
+  <!-- Wait: scale 3px/mm -> 30mm=90, 44mm=132, 4mm=12 -->
+  <polygon points="82,324 94,324 94,402 214,402 214,414 82,414" fill="url(#layers-v)" stroke="#991b1b" stroke-width="1.8"/>
+  <!-- Screw at back plate Z=20mm -> y=414-60=354 -->
+  <rect x="60" y="350" width="40" height="8" rx="1" fill="#475569"/>
+  <!-- Downward camera force F at shelf hole x=82+96=178 -->
+  <line x1="178" y1="328" x2="178" y2="394" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-f)"/>
+  <text x="190" y="350" class="bad">相机载荷 F</text>
+  <!-- Root tensile pull arrows across vertical seams! -->
+  <line x1="100" y1="392" x2="146" y2="392" stroke="#dc2626" stroke-width="2.2" marker-start="url(#arr-pull-rev)" marker-end="url(#arr-pull)"/>
+  <circle cx="104" cy="402" r="10" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="190" y="384" class="bad">拉力垂直于层面</text>
+  <line x1="148" y1="392" x2="186" y2="380" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <!-- Summary bullets -->
+  <text x="52" y="444" class="bad">• 托板受弯时，根部上表面的拉力</text>
+  <text x="64" y="462" class="bad">垂直于层面，裂纹可能沿层缝扩展。</text>
+  <text x="52" y="484" class="body">• 背板双孔竖打，托板孔横打。</text>
+  <text x="52" y="504" class="body">• 背板贴底，注意检查安装面是否平整。</text>
+
+  <!-- ==================== COLUMN 2: SHELF BOTTOM DOWN ==================== -->
+  <rect x="398" y="80" width="342" height="448" rx="12" class="card" style="stroke:#d97706; stroke-width:1.8;"/>
+  <rect x="398" y="80" width="342" height="34" rx="12" fill="#d97706"/>
+  <rect x="398" y="102" width="342" height="12" fill="#d97706"/>
+  <text x="569" y="103" text-anchor="middle" class="col-hdr">摆法 B · 托板底面贴平台</text>
+
+  <!-- Print posture -->
+  <text x="416" y="136" class="sub-hdr">1. 打印时（毛面积 36×44 = 1584 mm²）</text>
+  <rect x="416" y="250" width="236" height="14" rx="2" class="bed"/>
+  <text x="534" y="261" text-anchor="middle" style="font:700 10.5px 'Microsoft YaHei',sans-serif;fill:#334155;">打印平台（Z = 0）</text>
+  <!-- Upright L on bed: back plate x=474..486, y=160..250; shelf x=474..606, y=238..250 -->
+  <polygon points="474,160 486,160 486,238 606,238 606,250 474,250" fill="url(#layers-h)" stroke="#1e3a8a" stroke-width="1.8"/>
+  <!-- Back holes horizontal at y=250-60=190 -->
+  <line x1="474" y1="185" x2="486" y2="185" stroke="#1e3a8a" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <line x1="474" y1="195" x2="486" y2="195" stroke="#1e3a8a" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <text x="496" y="194" class="small">背板双孔横打</text>
+  <!-- Print Z arrow -->
+  <line x1="440" y1="242" x2="440" y2="164" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-z)"/>
+  <text x="412" y="198" style="font:700 12px 'Segoe UI',sans-serif;fill:#1d4ed8;">Z</text>
+  <text x="412" y="214" style="font:700 11px 'Microsoft YaHei',sans-serif;fill:#1d4ed8;">向上</text>
+
+  <line x1="416" y1="278" x2="722" y2="278" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Working posture -->
+  <text x="416" y="300" class="sub-hdr">2. 装好后，重点看背板根部的水平层缝</text>
+  <rect x="428" y="316" width="18" height="106" class="wall"/>
+  <polygon points="446,324 458,324 458,402 578,402 578,414 446,414" fill="url(#layers-h)" stroke="#1e3a8a" stroke-width="1.8"/>
+  <rect x="424" y="350" width="40" height="8" rx="1" fill="#475569"/>
+  <line x1="542" y1="328" x2="542" y2="394" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-f)"/>
+  <text x="554" y="350" class="bad">相机载荷 F</text>
+  <!-- Safe along shelf, warning at corner seam -->
+  <circle cx="458" cy="402" r="10" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="3 2"/>
+  <text x="554" y="384" class="warn">转角有剥离风险</text>
+  <line x1="468" y1="398" x2="550" y2="380" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="584" y="412" class="good">托板顺层受拉</text>
+
+  <text x="416" y="444" class="warn">• 托板沿层面受拉。内角张开时，</text>
+  <text x="428" y="462" class="warn">背板根部的水平层缝仍可能被拉开。</text>
+  <text x="416" y="484" class="body">• 托板孔竖打，背板双孔横打。</text>
+  <text x="416" y="504" class="body">• 贴底面最大，留意首层外扩影响贴合。</text>
+
+  <!-- ==================== COLUMN 3: L-SIDE DOWN ==================== -->
+  <rect x="762" y="80" width="344" height="448" rx="12" class="card" style="stroke:#0d9488; stroke-width:1.8;"/>
+  <rect x="762" y="80" width="344" height="34" rx="12" fill="#0d9488"/>
+  <rect x="762" y="102" width="344" height="12" fill="#0d9488"/>
+  <text x="934" y="103" text-anchor="middle" class="col-hdr">摆法 C · L 形侧面贴平台</text>
+
+  <!-- Print posture (top-down view of L lying flat on bed, Z coming up out of plate) -->
+  <text x="780" y="136" class="sub-hdr">1. 打印时（L 形窄边毛面积 280 mm²）</text>
+  <rect x="780" y="150" width="194" height="114" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="877" y="166" text-anchor="middle" style="font:11px 'Microsoft YaHei',sans-serif;fill:#475569;">俯视平台（打印 Z 垂直纸面向上 ⊙）</text>
+  <!-- L-shape flat on bed with continuous perimeter loops -->
+  <polygon points="814,176 830,176 830,236 938,236 938,252 814,252" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <!-- Continuous inner L-loop line -->
+  <polyline points="822,182 822,244 932,244" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 2"/>
+  <text x="984" y="188" class="small">外墙可</text>
+  <text x="984" y="205" class="small">绕过 L 转角</text>
+  <text x="984" y="232" class="warn">接触面很窄</text>
+  <text x="984" y="249" class="warn">可试加 brim</text>
+
+  <line x1="780" y1="278" x2="1088" y2="278" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Working posture -->
+  <text x="780" y="300" class="sub-hdr">2. 装好后，看层内路径能否绕过转角</text>
+  <rect x="792" y="316" width="18" height="106" class="wall"/>
+  <polygon points="810,324 822,324 822,402 942,402 942,414 810,414" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Draw continuous perimeter curves along L-contour inside bracket! -->
+  <polyline points="814,328 814,410 938,410" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <polyline points="818,328 818,406 938,406" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="788" y="350" width="40" height="8" rx="1" fill="#475569"/>
+  <line x1="906" y1="328" x2="906" y2="394" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-f)"/>
+  <text x="918" y="350" class="bad">相机载荷 F</text>
+  <circle cx="822" cy="402" r="10" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="918" y="384" class="good">检查转角处的走线</text>
+  <line x1="832" y1="398" x2="914" y2="380" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <text x="780" y="444" class="good">• 避开孔的层内，外墙可从托板绕到</text>
+  <text x="792" y="462" class="good">背板。预览时检查转角是否有接缝。</text>
+  <text x="780" y="484" class="body">• 三孔都横打，背板两孔的打印高度不同。</text>
+  <text x="780" y="504" class="body">• 贴底面窄，检查首层附着和翘边情况。</text>
+</svg>

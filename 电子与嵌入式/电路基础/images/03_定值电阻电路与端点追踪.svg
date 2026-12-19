@@ -1,149 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="495" viewBox="0 0 1180 495" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="440" viewBox="0 0 1140 440" role="img" aria-labelledby="title desc">
   <title id="title">从灯泡电路过渡到定值电阻电路及端点追踪</title>
-  <desc id="desc">左右对照：左图展示第 2 章的小灯泡电路，右图保留相同的 3 V 电源、P/N 节点和闭合开关，将灯泡替换为定值电阻器 R，标出电阻的两个端点 a 和 b。沿理想导线追踪，端点 a 直连 P、端点 b 直连 N，因此闭合时电阻两端电压 U_ab 等于电源电压 3 V。底部附带 IEC 与美标两种常见电阻符号对照。</desc>
+  <desc id="desc">左图为小灯泡电路，右图替换为定值电阻器 R 并标出端点 a、b。开关闭合时 a 直连 P、b 直连 N，电阻两端电压 U_ab = 3 V。底部给出国标与美标两种电阻符号。</desc>
   <defs>
     <style>
       .bg { fill: #f8fafc; }
-      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.8; }
-      .title { font: 700 24.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
-      .panel-title { font: 700 19px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .panel-title { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
       .wire { stroke: #1e293b; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
       .trace-p { stroke: #fecaca; stroke-width: 11; fill: none; stroke-linecap: round; stroke-linejoin: round; }
       .trace-n { stroke: #cbd5e1; stroke-width: 11; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .label { font: 700 15px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #1e293b; }
-      .sub-label { font: 13.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
-      .node-p { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #dc2626; }
-      .node-n { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #334155; }
-      .volt-txt { font: 700 15px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #b91c1c; }
-      .res-txt { font: 700 15.5px "Microsoft YaHei", "Segoe UI", sans-serif; fill: #0f766e; }
-      .sym-bar { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
-      .sym-head { font: 700 15.5px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .label { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; fill: #1e293b; }
+      .sub-label { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 13.5px; fill: #475569; }
+      .node-p { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; fill: #dc2626; }
+      .node-n { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 15.5px; font-weight: 700; fill: #334155; }
+      .volt-txt { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; fill: #b91c1c; }
+      .volt-sm { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #b91c1c; }
+      .res-txt { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; fill: #0f766e; }
+      .sym-bar { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .sym-head { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
     </style>
     <marker id="arr-trans" markerWidth="14" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M 0 0 L 14 6 L 0 12 L 3.5 6 z" fill="#2563eb"/>
     </marker>
   </defs>
 
-  <rect width="1180" height="495" class="bg"/>
-  <text x="40" y="44" class="title">把小灯泡换成定值电阻器：先沿导线追清两端点 a 与 b</text>
+  <rect width="1140" height="440" class="bg"/>
+  <text x="34" y="42" class="title">把小灯泡换成定值电阻器：追清两个端点 a 与 b</text>
 
-  <!-- ==================== LEFT PANEL: PREVIOUS BULB CIRCUIT ==================== -->
-  <rect x="40" y="66" width="445" height="320" rx="14" class="panel"/>
-  <text x="66" y="101" class="panel-title">原来的小灯泡电路</text>
-  <text x="66" y="124" class="sub-label">灯丝发热后阻值会变化</text>
+  <!-- ==================== LEFT PANEL ==================== -->
+  <rect x="34" y="62" width="420" height="278" rx="14" class="panel"/>
+  <text x="60" y="96" class="panel-title">小灯泡电路</text>
 
-  <!-- Loop: battery x=150, bulb x=370, top y=172, bottom y=310, center y=241 -->
-  <polyline points="150,220 150,172 224,172" class="wire"/>
-  <polyline points="292,172 370,172 370,215" class="wire"/>
-  <polyline points="370,267 370,310 150,310 150,262" class="wire"/>
+  <polyline points="140,192 140,146 212,146" class="wire"/>
+  <polyline points="278,146 352,146 352,188" class="wire"/>
+  <polyline points="352,240 352,284 140,284 140,234" class="wire"/>
 
   <!-- Battery -->
-  <line x1="128" y1="220" x2="172" y2="220" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
-  <line x1="140" y1="234" x2="160" y2="234" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
-  <line x1="128" y1="248" x2="172" y2="248" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
-  <line x1="140" y1="262" x2="160" y2="262" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="118" y1="192" x2="162" y2="192" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="130" y1="206" x2="150" y2="206" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="118" y1="220" x2="162" y2="220" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="130" y1="234" x2="150" y2="234" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
 
-  <circle cx="150" cy="194" r="4.8" fill="#dc2626"/>
-  <text x="162" y="200" class="node-p">P</text>
-  <circle cx="150" cy="288" r="4.8" fill="#334155"/>
-  <text x="162" y="294" class="node-n">N</text>
-  <text x="114" y="247" text-anchor="end" class="volt-txt">3 V</text>
+  <circle cx="140" cy="168" r="4.8" fill="#dc2626"/>
+  <text x="152" y="174" class="node-p">P</text>
+  <circle cx="140" cy="262" r="4.8" fill="#334155"/>
+  <text x="152" y="268" class="node-n">N</text>
+  <text x="104" y="219" text-anchor="end" class="volt-txt">3 V</text>
 
   <!-- Closed switch -->
-  <line x1="224" y1="172" x2="292" y2="172" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round"/>
-  <circle cx="224" cy="172" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.3"/>
-  <circle cx="292" cy="172" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.3"/>
-  <text x="258" y="155" text-anchor="middle" class="sub-label">开关（闭合）</text>
+  <line x1="212" y1="146" x2="278" y2="146" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="212" cy="146" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.3"/>
+  <circle cx="278" cy="146" r="4.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.3"/>
+  <text x="245" y="130" text-anchor="middle" class="sub-label">开关闭合</text>
 
   <!-- Bulb -->
-  <circle cx="370" cy="241" r="25" fill="#fef08a" stroke="#b45309" stroke-width="2.6"/>
-  <line x1="353" y1="224" x2="387" y2="258" stroke="#92400e" stroke-width="2.4"/>
-  <line x1="387" y1="224" x2="353" y2="258" stroke="#92400e" stroke-width="2.4"/>
-  <text x="406" y="246" class="label">小灯泡</text>
-
-  <text x="262" y="356" text-anchor="middle" class="sub-label">保持电源、P/N 和开关位置不变，只替换右侧元件</text>
+  <circle cx="352" cy="214" r="24" fill="#fef08a" stroke="#b45309" stroke-width="2.6"/>
+  <line x1="335" y1="197" x2="369" y2="231" stroke="#92400e" stroke-width="2.4"/>
+  <line x1="369" y1="197" x2="335" y2="231" stroke="#92400e" stroke-width="2.4"/>
+  <text x="386" y="219" class="label">小灯泡</text>
 
   <!-- Transition arrow -->
-  <line x1="498" y1="226" x2="544" y2="226" stroke="#2563eb" stroke-width="3.4" marker-end="url(#arr-trans)"/>
-  <text x="520" y="210" text-anchor="middle" class="label" fill="#1d4ed8">替换</text>
+  <line x1="468" y1="201" x2="516" y2="201" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-trans)"/>
+  <text x="490" y="186" text-anchor="middle" class="label" fill="#1d4ed8">替换</text>
 
-  <!-- ==================== RIGHT PANEL: RESISTOR CIRCUIT ==================== -->
-  <rect x="556" y="66" width="584" height="320" rx="14" class="panel"/>
-  <text x="582" y="101" class="panel-title">换成定值电阻器（开关闭合）</text>
-  <text x="582" y="124" class="sub-label">沿理想导线把电阻的两个端点 a、b 追回 P、N</text>
+  <!-- ==================== RIGHT PANEL ==================== -->
+  <rect x="528" y="62" width="578" height="278" rx="14" class="panel"/>
+  <text x="554" y="96" class="panel-title">定值电阻电路（开关闭合）</text>
 
   <!-- Equipotential path highlights -->
-  <polyline points="706,194 706,162 968,162 968,194" class="trace-p"/>
-  <polyline points="968,292 968,322 706,322 706,292" class="trace-n"/>
+  <polyline points="676,170 676,142 938,142 938,170" class="trace-p"/>
+  <polyline points="938,266 938,296 676,296 676,266" class="trace-n"/>
 
-  <!-- Wires: battery x=706, resistor x=968, top y=162, bottom y=322, center y=242 -->
-  <polyline points="706,221 706,162 798,162" class="wire"/>
-  <polyline points="870,162 968,162 968,206" class="wire"/>
-  <polyline points="968,278 968,322 706,322 706,263" class="wire"/>
+  <!-- Wires -->
+  <polyline points="676,197 676,142 768,142" class="wire"/>
+  <polyline points="840,142 938,142 938,182" class="wire"/>
+  <polyline points="938,254 938,296 676,296 676,239" class="wire"/>
 
   <!-- Battery -->
-  <line x1="684" y1="221" x2="728" y2="221" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
-  <line x1="696" y1="235" x2="716" y2="235" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
-  <line x1="684" y1="249" x2="728" y2="249" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
-  <line x1="696" y1="263" x2="716" y2="263" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="654" y1="197" x2="698" y2="197" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="666" y1="211" x2="686" y2="211" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
+  <line x1="654" y1="225" x2="698" y2="225" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="666" y1="239" x2="686" y2="239" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/>
 
-  <circle cx="706" cy="194" r="5.2" fill="#dc2626"/>
-  <text x="720" y="200" class="node-p">P (+)</text>
-  <circle cx="706" cy="292" r="5.2" fill="#334155"/>
-  <text x="720" y="298" class="node-n">N (−)</text>
+  <circle cx="676" cy="170" r="5" fill="#dc2626"/>
+  <text x="690" y="176" class="node-p">P (+)</text>
+  <circle cx="676" cy="266" r="5" fill="#334155"/>
+  <text x="690" y="272" class="node-n">N (−)</text>
 
   <!-- U_PN bracket -->
-  <line x1="668" y1="194" x2="700" y2="194" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <line x1="668" y1="292" x2="700" y2="292" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <line x1="668" y1="200" x2="668" y2="286" stroke="#dc2626" stroke-width="2"/>
-  <polygon points="668,194 663,203 673,203" fill="#dc2626"/>
-  <polygon points="668,292 663,283 673,283" fill="#dc2626"/>
-  <rect x="574" y="218" width="86" height="50" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-  <text x="617" y="239" text-anchor="middle" class="volt-txt">U<tspan dy="3" font-size="11">PN</tspan></text>
-  <text x="617" y="259" text-anchor="middle" class="volt-txt">= 3 V</text>
+  <line x1="638" y1="170" x2="670" y2="170" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="638" y1="266" x2="670" y2="266" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="638" y1="176" x2="638" y2="260" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="638,170 633,179 643,179" fill="#dc2626"/>
+  <polygon points="638,266 633,257 643,257" fill="#dc2626"/>
+  <rect x="546" y="193" width="84" height="48" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="588" y="213" text-anchor="middle" class="volt-txt">U<tspan dy="3" font-size="11">PN</tspan></text>
+  <text x="588" y="233" text-anchor="middle" class="volt-txt">= 3 V</text>
 
   <!-- Closed switch -->
-  <line x1="798" y1="162" x2="870" y2="162" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="798" cy="162" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
-  <circle cx="870" cy="162" r="4.8" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
-  <text x="834" y="146" text-anchor="middle" class="sub-label">开关（闭合）</text>
-  <text x="836" y="187" text-anchor="middle" class="volt-txt" style="font-size:13px">a 经闭合开关直连 P</text>
+  <line x1="768" y1="142" x2="840" y2="142" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="768" cy="142" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="840" cy="142" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="2.4"/>
+  <text x="804" y="126" text-anchor="middle" class="sub-label">开关闭合</text>
+  <text x="804" y="167" text-anchor="middle" class="volt-sm">a 经闭合开关直连 P</text>
 
   <!-- Resistor R -->
-  <rect x="954" y="206" width="28" height="72" rx="3" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.8"/>
-  <text x="944" y="247" text-anchor="end" class="res-txt">定值电阻 R</text>
+  <rect x="924" y="182" width="28" height="72" rx="3" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.8"/>
+  <text x="914" y="223" text-anchor="end" class="res-txt">电阻 R</text>
 
-  <!-- Terminals a and b -->
-  <circle cx="968" cy="194" r="5.2" fill="#dc2626"/>
-  <text x="952" y="200" text-anchor="end" class="node-p">端点 a</text>
-  <circle cx="968" cy="292" r="5.2" fill="#334155"/>
-  <text x="952" y="298" text-anchor="end" class="node-n">端点 b</text>
+  <circle cx="938" cy="170" r="5" fill="#dc2626"/>
+  <text x="922" y="176" text-anchor="end" class="node-p">端点 a</text>
+  <circle cx="938" cy="266" r="5" fill="#334155"/>
+  <text x="922" y="272" text-anchor="end" class="node-n">端点 b</text>
 
   <!-- U_ab bracket -->
-  <line x1="974" y1="194" x2="1008" y2="194" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <line x1="974" y1="292" x2="1008" y2="292" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <line x1="1008" y1="200" x2="1008" y2="286" stroke="#dc2626" stroke-width="2"/>
-  <polygon points="1008,194 1003,203 1013,203" fill="#dc2626"/>
-  <polygon points="1008,292 1003,283 1013,283" fill="#dc2626"/>
-  <rect x="1018" y="218" width="102" height="50" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
-  <text x="1069" y="239" text-anchor="middle" class="volt-txt">U<tspan dy="3" font-size="11">ab</tspan><tspan dy="-3"> = 3 V</tspan></text>
-  <text x="1069" y="259" text-anchor="middle" class="sub-label">电阻两端</text>
+  <line x1="944" y1="170" x2="978" y2="170" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="944" y1="266" x2="978" y2="266" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="978" y1="176" x2="978" y2="260" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="978,170 973,179 983,179" fill="#dc2626"/>
+  <polygon points="978,266 973,257 983,257" fill="#dc2626"/>
+  <rect x="988" y="193" width="98" height="48" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="1037" y="213" text-anchor="middle" class="volt-txt">U<tspan dy="3" font-size="11">ab</tspan><tspan dy="-3"> = 3 V</tspan></text>
+  <text x="1037" y="233" text-anchor="middle" class="sub-label">电阻两端</text>
 
-  <text x="836" y="346" text-anchor="middle" class="sub-label">b 经导线直连 N ⇒ 开关闭合时 U<tspan dy="3" font-size="10.5">ab</tspan><tspan dy="-3"> = U</tspan><tspan dy="3" font-size="10.5">PN</tspan><tspan dy="-3"> = 3 V</tspan></text>
+  <text x="804" y="320" text-anchor="middle" class="sub-label">b 直连 N</text>
 
   <!-- ==================== BOTTOM BAR: RESISTOR SYMBOLS ==================== -->
-  <rect x="40" y="406" width="1100" height="68" rx="12" class="sym-bar"/>
-  <text x="68" y="446" class="sym-head">定值电阻器的两种常见符号：</text>
+  <rect x="34" y="358" width="1072" height="60" rx="12" class="sym-bar"/>
+  <text x="64" y="394" class="sym-head">常见电阻符号：</text>
 
-  <!-- IEC rectangle -->
-  <line x1="308" y1="440" x2="338" y2="440" class="wire"/>
-  <rect x="338" y="428" width="60" height="24" rx="2" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.6"/>
-  <line x1="398" y1="440" x2="428" y2="440" class="wire"/>
-  <text x="444" y="445" class="sub-label">IEC / 国标长方形（本教程统一采用）</text>
+  <line x1="220" y1="388" x2="250" y2="388" class="wire"/>
+  <rect x="250" y="376" width="58" height="24" rx="2" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.6"/>
+  <line x1="308" y1="388" x2="338" y2="388" class="wire"/>
+  <text x="354" y="393" class="sub-label">国标 / IEC（本章采用）</text>
 
-  <!-- US zigzag -->
-  <line x1="736" y1="440" x2="762" y2="440" class="wire"/>
-  <polyline points="762,440 769,429 779,451 789,429 799,451 809,429 819,451 825,440" fill="none" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
-  <line x1="825" y1="440" x2="852" y2="440" class="wire"/>
-  <text x="868" y="445" class="sub-label">美标教材 / 部分芯片手册常见折线</text>
+  <line x1="620" y1="388" x2="646" y2="388" class="wire"/>
+  <polyline points="646,388 653,377 663,399 673,377 683,399 693,377 703,399 709,388" fill="none" stroke="#334155" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="709" y1="388" x2="736" y2="388" class="wire"/>
+  <text x="752" y="393" class="sub-label">美标折线</text>
 </svg>

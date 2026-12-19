@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="540" viewBox="0 0 1140 540" role="img" aria-labelledby="title desc">
+  <title id="title">L 形相机支架三视图尺寸与从 CAD 到 G-code 的切片链路</title>
+  <desc id="desc">左侧按统一比例绘制全课共用的 L 形相机支架三视图：两板等宽 36 mm、厚 4 mm、外高 30 mm、总深 44 mm，背板两孔对称间距 24 mm 且孔心距底面 20 mm，托板孔居中且孔心距背板外侧 32 mm，三孔建模直径均为 3.4 mm；右侧展示从可编辑 CAD 模型经 STEP/STL/3MF 导入切片器、配置机型预设、检查切片预览到生成机器专用 G-code 的完整流程。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sec-hdr { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .view-lbl { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .part { fill: #dbeafe; stroke: #1e3a8a; stroke-width: 1.8; }
+      .part-alt { fill: #bfdbfe; stroke: #1e3a8a; stroke-width: 1.8; }
+      .hole { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.6; }
+      .hidden-line { stroke: #64748b; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .center-line { stroke: #dc2626; stroke-width: 1; stroke-dasharray: 8 3 2 3; }
+      .dim-line { stroke: #334155; stroke-width: 1.1; }
+      .dim-txt { font: 700 12.2px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .dim-hi { font: 700 12.2px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #b91c1c; }
+      .flow-title { font: 700 14.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .flow-body { font: 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .flow-small { font: 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .pill { font: 700 11.8px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; }
+    </style>
+    <marker id="darr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 8 4 L 0 7 Z" fill="#334155"/>
+    </marker>
+    <marker id="darr-rev" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 8 1 L 0 4 L 8 7 Z" fill="#334155"/>
+    </marker>
+    <marker id="farr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="540" class="bg"/>
+  <text x="34" y="38" class="title">全课共用 L 形相机支架尺寸图，以及从模型到 G-code 的切片流程</text>
+  <text x="34" y="62" class="subtitle">教学设定尺寸（单位均为 mm）：三孔建模先取 Ø3.4 mm 配 M3 螺钉试装，孔径实际补偿留到第 6 篇用试片核对。</text>
+
+  <!-- ==================== LEFT CARD: ORTHOGRAPHIC DRAWING ==================== -->
+  <!-- Scale: 1 mm = 4.0 px. 36mm=144, 30mm=120, 44mm=176, 4mm=16, Ø3.4=13.6(r=6.8) -->
+  <rect x="34" y="80" width="560" height="442" rx="14" class="card"/>
+  <text x="56" y="108" class="sec-hdr">L 形相机支架三视图（比例统一，单位：mm）</text>
+
+  <!-- FRONT VIEW (looking at inner face of back plate, shelf at bottom): x=104..248 (w=144), y=156..276 (h=120) -->
+  <rect x="104" y="156" width="144" height="120" class="part"/>
+  <!-- Shelf front edge strip at bottom: y=260..276 (h=16 = 4mm) -->
+  <rect x="104" y="260" width="144" height="16" class="part-alt"/>
+  <!-- Two back plate holes: X=6mm (104+24=128) and X=30mm (104+120=224); Z=20mm from bottom (276-80=196) -->
+  <circle cx="128" cy="196" r="6.8" class="hole"/>
+  <circle cx="224" cy="196" r="6.8" class="hole"/>
+  <line x1="128" y1="184" x2="128" y2="208" class="center-line"/>
+  <line x1="224" y1="184" x2="224" y2="208" class="center-line"/>
+  <line x1="114" y1="196" x2="238" y2="196" class="center-line"/>
+  <!-- Hidden shelf hole in front edge strip centered at X=18mm (104+72=176) -->
+  <line x1="169.2" y1="260" x2="169.2" y2="276" class="hidden-line"/>
+  <line x1="182.8" y1="260" x2="182.8" y2="276" class="hidden-line"/>
+
+  <!-- Dimensions on Front View -->
+  <!-- Total width 36 mm above -->
+  <line x1="104" y1="152" x2="104" y2="126" class="dim-line"/>
+  <line x1="248" y1="152" x2="248" y2="126" class="dim-line"/>
+  <line x1="107" y1="134" x2="245" y2="134" class="dim-line" marker-start="url(#darr-rev)" marker-end="url(#darr)"/>
+  <text x="176" y="129" text-anchor="middle" class="dim-hi">总宽 36（导入核对基准）</text>
+
+  <!-- Hole pitch 24 mm inside upper zone or just below 36 -->
+  <line x1="128" y1="184" x2="128" y2="164" class="dim-line"/>
+  <line x1="224" y1="184" x2="224" y2="164" class="dim-line"/>
+  <line x1="131" y1="170" x2="221" y2="170" class="dim-line" marker-start="url(#darr-rev)" marker-end="url(#darr)"/>
+  <text x="176" y="166" text-anchor="middle" class="dim-txt">孔距 24</text>
+
+  <!-- Left side: hole height 20 mm & total height 30 mm -->
+  <line x1="100" y1="276" x2="54" y2="276" class="dim-line"/>
+  <line x1="100" y1="196" x2="78" y2="196" class="dim-line"/>
+  <line x1="84" y1="200" x2="84" y2="272" class="dim-line" marker-start="url(#darr-rev)" marker-end="url(#darr)"/>
+  <text x="80" y="240" text-anchor="end" class="dim-txt">20</text>
+
+  <line x1="100" y1="156" x2="54" y2="156" class="dim-line"/>
+  <line x1="60" y1="160" x2="60" y2="272" class="dim-line" marker-start="url(#darr-rev)" marker-end="url(#darr)"/>
+  <text x="55" y="220" text-anchor="end" class="dim-txt">30</text>
+
+  <text x="176" y="296" text-anchor="middle" class="view-lbl">主视图（从相机侧看背板）</text>
+
+  <!-- SIDE VIEW (L-profile, aligned with Front View y=156..276): x=356..532 (w=176 = 44mm) -->
+  <!-- L polygon: back plate x=356..372, y=156..276; shelf x=356..532, y=260..276 -->
+  <polygon points="356,156 372,156 372,260 532,260 532,276 356,276" class="part"/>
+  <!-- Hidden back hole at y=196±6.8 across x=356..372 -->
+  <line x1="356" y1="189.2" x2="372" y2="189.2" class="hidden-line"/>
+  <line x1="356" y1="202.8" x2="372" y2="202.8" class="hidden-line"/>
+  <line x1="350" y1="196" x2="380" y2="196" class="center-line"/>
+  <!-- Hidden shelf hole at x=356+128=484 (±6.8) across y=260..276 -->
+  <line x1="477.2" y1="260" x2="477.2" y2="276" class="hidden-line"/>
+  <line x1="490.8" y1="260" x2="490.8" y2="276" class="hidden-line"/>
+  <line x1="484" y1="252" x2="484" y2="284" class="center-line"/>
+
+  <!-- Dimensions on Side View -->
+  <!-- Back plate thickness 4 mm -->
+  <line x1="356" y1="152" x2="356" y2="132" class="dim-line"/>
+  <line x1="372" y1="152" x2="372" y2="132" class="dim-line"/>
+  <line x1="336" y1="140" x2="353" y2="140" class="dim-line" marker-end="url(#darr)"/>
+  <line x1="392" y1="140" x2="375" y2="140" class="dim-line" marker-end="url(#darr)"/>
+  <line x1="356" y1="140" x2="372" y2="140" class="dim-line"/>
+  <text x="398" y="144" class="dim-txt">板厚 4</text>
+
+  <!-- Shelf thickness 4 mm on right -->
+  <line x1="536" y1="260" x2="554" y2="260" class="dim-line"/>
+  <line x1="536" y1="276" x2="554" y2="276" class="dim-line"/>
+  <line x1="546" y1="242" x2="546" y2="257" class="dim-line" marker-end="url(#darr)"/>
+  <line x1="546" y1="294" x2="546" y2="279" class="dim-line" marker-end="url(#darr)"/>
+  <text x="556" y="272" class="dim-txt">厚 4</text>
+
+  <!-- Hole distance 32 mm from back outer face (356 to 484) -->
+  <line x1="356" y1="280" x2="356" y2="332" class="dim-line"/>
+  <line x1="484" y1="284" x2="484" y2="306" class="dim-line"/>
+  <line x1="359" y1="300" x2="481" y2="300" class="dim-line" marker-start="url(#darr-rev)" marker-end="url(#darr)"/>
+  <text x="420" y="295" text-anchor="middle" class="dim-txt">孔心距背板外侧 32</text>
+
+  <!-- Total depth 44 mm (356 to 532) -->
+  <line x1="532" y1="280" x2="532" y2="332" class="dim-line"/>
+  <line x1="359" y1="324" x2="529" y2="324" class="dim-line" marker-start="url(#darr-rev)" marker-end="url(#darr)"/>
+  <text x="444" y="340" text-anchor="middle" class="dim-txt">总深 44</text>
+
+  <!-- Annotate back & shelf labels cleanly -->
+  <text x="406" y="196" class="flow-small">背板（贴机架）</text>
+  <text x="412" y="248" class="flow-small">水平托板（托相机）</text>
+  <text x="444" y="366" text-anchor="middle" class="view-lbl">侧视图（L 形轮廓）</text>
+
+  <!-- TOP VIEW (aligned under Front View x=104..248): y=318..494 (h=176 = 44mm) -->
+  <rect x="104" y="318" width="144" height="176" class="part"/>
+  <!-- Back plate strip at top: y=318..334 (h=16 = 4mm) -->
+  <rect x="104" y="318" width="144" height="16" class="part-alt"/>
+  <!-- Hidden back holes through y=318..334 at x=128 & x=224 -->
+  <line x1="121.2" y1="318" x2="121.2" y2="334" class="hidden-line"/>
+  <line x1="134.8" y1="318" x2="134.8" y2="334" class="hidden-line"/>
+  <line x1="217.2" y1="318" x2="217.2" y2="334" class="hidden-line"/>
+  <line x1="230.8" y1="318" x2="230.8" y2="334" class="hidden-line"/>
+  <!-- Shelf hole at X=18mm (176), Y=32mm from back outer face (318+128=446) -->
+  <circle cx="176" cy="446" r="6.8" class="hole"/>
+  <line x1="164" y1="446" x2="188" y2="446" class="center-line"/>
+  <line x1="176" y1="434" x2="176" y2="458" class="center-line"/>
+
+  <!-- Callout 3×Ø3.4 -->
+  <line x1="182" y1="451" x2="274" y2="474" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="280" y="478" class="dim-hi">3× Ø3.4 通孔（配 M3 试装）</text>
+  <text x="280" y="498" class="flow-small">托板孔左右居中（距边缘 18）</text>
+
+  <text x="176" y="512" text-anchor="middle" class="view-lbl">俯视图（托板底面贴平台姿态）</text>
+
+  <!-- Key summary callout box in lower-right of left card -->
+  <rect x="318" y="382" width="260" height="84" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="332" y="402" class="flow-body" style="font-weight:700;">导入切片器前先核清 3 件事：</text>
+  <text x="332" y="421" class="flow-small">① 总宽 36 mm 校验单位无缩放错</text>
+  <text x="332" y="438" class="flow-small">② 三个通孔贯通、实体闭合无破面</text>
+  <text x="332" y="455" class="flow-small">③ 圆孔网格细密光滑，未被切出多边棱角</text>
+
+  <!-- ==================== RIGHT CARD: SLICING PIPELINE ==================== -->
+  <rect x="614" y="80" width="492" height="442" rx="14" class="card"/>
+  <text x="636" y="108" class="sec-hdr">从三维模型到打印机指令：五步不混文件</text>
+
+  <!-- Box 1: CAD -->
+  <rect x="636" y="124" width="448" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="648" y="134" width="66" height="22" rx="11" fill="#475569"/>
+  <text x="681" y="149" text-anchor="middle" class="pill">1 · CAD</text>
+  <text x="724" y="150" class="flow-title">可修改的源工程模型</text>
+  <text x="648" y="172" class="flow-body">保留草图与尺寸参数（孔径、板厚可随时回改）</text>
+
+  <line x1="860" y1="184" x2="860" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#farr)"/>
+
+  <!-- Box 2: Export Formats -->
+  <rect x="636" y="206" width="448" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <rect x="648" y="216" width="84" height="22" rx="11" fill="#2563eb"/>
+  <text x="690" y="231" text-anchor="middle" class="pill">2 · 导出交换</text>
+  <text x="742" y="232" class="flow-title">STEP / STL / 3MF 分工不同</text>
+  <text x="648" y="253" class="flow-body">• <tspan style="font-weight:700;">STEP</tspan>：精确曲面几何　• <tspan style="font-weight:700;">STL</tspan>：三角面网格（<tspan style="fill:#b91c1c;font-weight:700;">不带长度单位</tspan>）</text>
+  <text x="648" y="270" class="flow-body">• <tspan style="font-weight:700;">3MF</tspan>：带单位与模型，切片工程还可打包机型和耗材配置</text>
+
+  <line x1="860" y1="280" x2="860" y2="298" stroke="#64748b" stroke-width="2" marker-end="url(#farr)"/>
+
+  <!-- Box 3: Slicer Setup -->
+  <rect x="636" y="302" width="448" height="58" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="648" y="312" width="84" height="22" rx="11" fill="#d97706"/>
+  <text x="690" y="327" text-anchor="middle" class="pill">3 · 切片配置</text>
+  <text x="742" y="328" class="flow-title">选对四件套，再把底面贴平台</text>
+  <text x="648" y="350" class="flow-body">核对机型、实际喷嘴、耗材与打印预设；存盘为切片工程（.3mf）</text>
+
+  <line x1="860" y1="362" x2="860" y2="380" stroke="#64748b" stroke-width="2" marker-end="url(#farr)"/>
+
+  <!-- Box 4: Slice Preview -->
+  <rect x="636" y="384" width="448" height="58" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="648" y="394" width="84" height="22" rx="11" fill="#0d9488"/>
+  <text x="690" y="409" text-anchor="middle" class="pill">4 · 逐层预览</text>
+  <text x="742" y="410" class="flow-title">拖动层滑块，验收打印路径</text>
+  <text x="648" y="432" class="flow-body">按图例查外墙、内墙、顶底层、填充、支撑、空移与接缝</text>
+
+  <line x1="860" y1="444" x2="860" y2="462" stroke="#64748b" stroke-width="2" marker-end="url(#farr)"/>
+
+  <!-- Box 5: G-code -->
+  <rect x="636" y="466" width="448" height="44" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+  <rect x="648" y="477" width="84" height="22" rx="11" fill="#dc2626"/>
+  <text x="690" y="492" text-anchor="middle" class="pill">5 · 机器代码</text>
+  <text x="742" y="493" class="flow-body"><tspan style="font-weight:700;fill:#991b1b;">G-code</tspan> 绑定当前机型与耗材，<tspan style="font-weight:700;">换机必须重新切片</tspan></text>
+</svg>

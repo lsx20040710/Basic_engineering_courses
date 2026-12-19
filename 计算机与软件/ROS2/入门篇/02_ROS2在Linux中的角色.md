@@ -10,7 +10,7 @@
 
 上一课说，ROS 2 能帮助多个机器人程序协作。但它的名字里带着“操作系统”，安装它时却又要先有 Ubuntu。这两者到底谁负责什么？另外，教程常常让你先执行 `source`，这一步是否已经启动了机器人？
 
-本篇把这些动作分开。先读 [为什么机器人需要 ROS 2](./01_为什么机器人需要ROS2.md)，并回想 [环境变量、source 与 bashrc](../../Linux/进阶篇/06_Linux环境变量source与bashrc.md) 中“安装文件”和“当前 Shell 找得到文件”的区别。还没有安装 ROS 2 也可以读完；命令用来说明关系，实际验证留到下一课。
+本篇把这些动作分开。先读 [为什么机器人需要 ROS 2](./01_为什么机器人需要ROS2.md) 即可；如果想深入理解环境变量的底层原理，后续可选读 [环境变量、source 与 bashrc](../../Linux/进阶篇/06_Linux环境变量source与bashrc.md)。还没有安装 ROS 2 也可以读完；命令用来说明关系，实际验证留到下一课。
 
 ## Ubuntu 负责运行程序，ROS 2 帮程序协作
 
@@ -36,7 +36,7 @@ ROS 2 全称中的 `Robot Operating System` 是项目名称。本课程使用的
 
 ## 文件已经安装，为什么当前终端还找不到
 
-在常规 Ubuntu APT 安装中，Jazzy 的主要文件放在 `/opt/ros/jazzy`。安装让这些文件留在磁盘上，但 Bash 找命令要查 `PATH`，程序找库和 ROS 包也需要相应路径。
+在常规 Ubuntu APT 安装中，Jazzy 的主要文件放在 `/opt/ros/jazzy`。安装把这些文件放进磁盘，但终端找命令时会查一张叫 `PATH` 的常用路径名单，程序找库和 ROS 包也需要相应路径。
 
 ROS 2 提供 `setup.bash` 来准备这些环境设置：
 
@@ -61,7 +61,7 @@ echo "$ROS_DISTRO"
 
 ## 新终端为什么又要准备一遍
 
-Linux 课已经说明，环境变量有作用范围。你在一个终端中执行 `source`，不会自动改变另一个已经打开的终端。
+环境变量只在当前终端生效。你在一个终端中执行 `source`，不会自动改变另一个已经打开的终端。
 
 常见 Ubuntu 交互式 Bash 会读取 `~/.bashrc`。如果其中配置了加载 ROS 2 的命令，新开的相应终端就能自动准备环境。FishROS 会协助配置这部分，但仍要检查实际输出；不是所有 Shell、所有启动方式都读取这份文件。
 
@@ -100,8 +100,7 @@ Linux 课已经说明，环境变量有作用范围。你在一个终端中执�
 | 资料 | 获取位置 | 版本/日期 | 用途 |
 | --- | --- | --- | --- |
 | ROS 2 官方：About ROS | https://docs.ros.org/en/jazzy/About-ROS.html | Jazzy | ROS 2 软件生态与平台条件 |
-| ROS 2 官方：Configuring environment | https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html | Jazzy；2026-10-02 核对源码 | 每个 Shell 的环境加载、变量与启动配置 |
-| ROS 2 官方文档源码 | https://github.com/ros2/ros2_documentation/tree/6e2d9851eea0517139ee31828a5e7ff9e561b2be | `jazzy`，固定提交 | 核对文档版本；本篇分层图是原有示意图，不是安装截图 |
+| ROS 2 官方：Configuring environment | https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html | Jazzy | 每个 Shell 的环境加载、变量与启动配置 |
 
 ## 下一篇
 

@@ -69,7 +69,7 @@ pwd
 
 ![在主目录、opt 和根目录之间移动的实际记录](../images/04_actual_path_changes.png)
 
-对照每个 `pwd` 的输出，而不是只看提示符中的简写。这张图来自容器中的 Bash；目录含义可用于本课，窗口样式并非 WSL 界面。练习结束输入 `cd ~`，回到主目录。
+对照每个 `pwd` 的输出，而不是只看提示符中的简写（示例终端的外观和用户名可能与你的不同）。练习结束输入 `cd ~`，回到主目录。
 
 ## 从根目录写，还是从当前目录写
 
@@ -85,7 +85,7 @@ pwd
 
 前三种结果在这个条件下相同。若工作目录换成 `/opt`，相对路径 `robot_ws` 就去找 `/opt/robot_ws`；绝对路径和主目录简写仍指向原来的地方。这就是教程执行命令前要交代工作目录的原因。
 
-若 `cd` 显示 `No such file or directory`，先用 `pwd` 确认起点，再用下面的 `ls` 查看现有名称。`cd` 失败时不会自动创建目标目录，也不会进入一个“同名的大概位置”。
+若 `cd` 显示 `No such file or directory`，先用 `pwd` 确认起点，再用下面的 `ls` 查看现有名称。`cd` 失败时不会自动创建目标目录。
 
 ## 看目录里有什么，再决定下一步路径
 
@@ -110,7 +110,7 @@ ls -la
 | `/tmp` | 临时文件，不能作为长期保存资料的保证 |
 | `/dev` | 设备文件入口；本课不操作真实设备 |
 
-这些是识别用途的线索，不要求现在逐一修改。不同系统布局可以不同，某个目录不存在时按实际错误核对。
+这些是识别用途的线索，不要求现在逐一修改。
 
 ## 名字里有空格，要让 Bash 把它读成一个路径
 
@@ -149,9 +149,6 @@ Linux 主目录中的文件名通常区分大小写，`Robot` 与 `robot` 可以
 | 资料 | 获取位置 | 查询日期 | 用途 |
 | --- | --- | --- | --- |
 | Ubuntu 官方命令行入门 | https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/ | 2026-07-14 | 学习工作目录、绝对路径、相对路径和常用文件操作 |
-
-| Canonical 官方固定源文 | [命令行入门](https://github.com/canonical/ubuntu-desktop-documentation/blob/b5b6f4305211682320d753af5dcf51bca1745eba/docs/tutorial/the-linux-command-line-for-beginners.md) | 2026-10-02 核对 | 终端、路径、文件操作；当前源文的 26.04 界面不当作本课 24.04 截图 |
-| 本文实际终端截图 | Ubuntu 24.04.5 容器，Bash 5.2.21、APT 2.8.3；[配图来源与核验](../配图来源与核验.md) | 2026-10-02 截取 | 对照实际输入、输出和错误，不代表 Windows、WSL 或 ROS 2 实测 |
 
 ## 下一篇
 

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="400" viewBox="0 0 1140 400" role="img" aria-labelledby="title desc">
+  <title id="title">悬垂角基准定义、桥接与支撑间隙及横孔改形几何图</title>
+  <desc id="desc">左栏标清悬垂角从竖直面起算还是从水平面起算两种口径，避免误设切片阈值；中栏对比两端有落点的桥接与需要下方支撑托住的悬垂，标出支撑顶部与零件底面之间的微小分离间隙；右栏给出水平圆孔顶部改水滴/切角以及给支架根部加圆角或三角筋时的工具避让检查。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sec-hdr { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .blue { font: 700 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .red { font: 700 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .teal { font: 700 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <rect width="1140" height="400" class="bg"/>
+  <text x="34" y="38" class="title">悬垂和桥接怎么分？什么时候可以改形状省掉支撑？</text>
+  <text x="34" y="62" class="subtitle">极限悬垂角与可桥接跨距会随冷却条件和耗材变化，具体数值需用试样验证。图中支撑间隙已放大。</text>
+
+  <!-- ==================== LEFT CARD: OVERHANG ANGLE ==================== -->
+  <rect x="34" y="80" width="342" height="302" rx="12" class="card"/>
+  <text x="54" y="108" class="sec-hdr">1. 悬垂角从竖直还是水平起算？</text>
+
+  <!-- Build plate -->
+  <rect x="54" y="276" width="302" height="12" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+  <!-- Vertical wall & 60 deg from vertical (=30 deg from horizontal) overhanging slope -->
+  <polygon points="94,276 150,276 150,236 270,166 270,146 94,146" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.8"/>
+  <!-- Vertical dashed ref line at corner (150, 236) going UP -->
+  <line x1="150" y1="236" x2="150" y2="148" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- Horizontal dashed ref line at corner (150, 236) going RIGHT -->
+  <line x1="150" y1="236" x2="294" y2="236" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- Arc from vertical (150, 198) to slope (183, 217) -> 60 deg from vertical -->
+  <path d="M 150 194 A 42 42 0 0 1 186 215" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="160" y="184" class="blue">60°（距竖直）</text>
+  <!-- Arc from horizontal (202, 236) to slope (195, 210) -> 30 deg from horizontal -->
+  <path d="M 206 236 A 56 56 0 0 0 198 208" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="214" y="226" class="red">30°（距水平）</text>
+  <!-- Layer step marks along overhang slope -->
+  <polyline points="150,236 168,236 168,225 186,225 186,215 204,215 204,204" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <text x="220" y="256" class="small">每层向外伸出越多</text>
+  <text x="220" y="271" class="small">下方承托越少</text>
+
+  <text x="54" y="314" class="body">• 同一斜面，按“距竖直”和“距水平”读出</text>
+  <text x="66" y="332" class="body">的两个角度互余（相加 90°）。</text>
+  <text x="54" y="354" class="body">• PrusaSlicer 的悬垂阈值从水平面起算，</text>
+  <text x="66" y="372" class="body">图中这段斜面与水平面夹角约为 30°。</text>
+
+  <!-- ==================== MIDDLE CARD: BRIDGE VS SUPPORT GAP ==================== -->
+  <rect x="398" y="80" width="342" height="302" rx="12" class="card"/>
+  <text x="418" y="108" class="sec-hdr">2. 桥接的落点与可拆支撑的间隙</text>
+
+  <!-- Left mini: Bridge -->
+  <rect x="418" y="252" width="144" height="10" rx="2" fill="#cbd5e1"/>
+  <polygon points="424,252 448,252 448,188 532,188 532,252 556,252 556,162 424,162" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+  <!-- Taut bridge line -->
+  <line x1="448" y1="188" x2="532" y2="188" stroke="#0d9488" stroke-width="3.6"/>
+  <circle cx="448" cy="188" r="3.5" fill="#0f766e"/>
+  <circle cx="532" cy="188" r="3.5" fill="#0f766e"/>
+  <text x="490" y="148" text-anchor="middle" class="teal">桥接（Bridge）</text>
+  <text x="490" y="210" text-anchor="middle" class="small">两端稳稳搭住</text>
+  <text x="490" y="226" text-anchor="middle" class="small">拉直跨过空隙</text>
+
+  <!-- Right mini: Support with Z gap -->
+  <rect x="578" y="252" width="144" height="10" rx="2" fill="#cbd5e1"/>
+  <!-- Overhanging cantilever -->
+  <polygon points="586,252 612,252 612,186 714,186 714,162 586,162" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+  <!-- Support structure underneath leaving deliberate gap y=195..252 (gap = 9px from y=186!) -->
+  <rect x="618" y="196" width="90" height="56" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <line x1="636" y1="196" x2="636" y2="252" stroke="#d97706" stroke-width="1.1"/>
+  <line x1="658" y1="196" x2="658" y2="252" stroke="#d97706" stroke-width="1.1"/>
+  <line x1="680" y1="196" x2="680" y2="252" stroke="#d97706" stroke-width="1.1"/>
+  <text x="663" y="232" text-anchor="middle" style="font:700 12px 'Microsoft YaHei',sans-serif;fill:#92400e;">可拆支撑</text>
+  <!-- Highlight gap -->
+  <rect x="616" y="186" width="94" height="10" fill="#fee2e2" fill-opacity="0.9"/>
+  <text x="650" y="146" text-anchor="middle" class="red">支撑顶部留 Z 间隙</text>
+  <polyline points="710,191 726,191 726,154 708,154" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+  <text x="418" y="294" class="body">• <tspan style="font-weight:700;">桥接</tspan>两端有落点，料道拉直后冷却成形。</text>
+  <text x="418" y="316" class="body">• <tspan style="font-weight:700;">同料支撑</tspan>的顶面间隙太小，容易粘牢，</text>
+  <text x="430" y="334" class="body">太大则零件底面容易下垂、变粗糙。</text>
+  <text x="418" y="358" class="small">因此尽量别把关键贴合基准面压在支撑顶上。</text>
+
+  <!-- ==================== RIGHT CARD: GEOMETRY FIXES ==================== -->
+  <rect x="762" y="80" width="344" height="302" rx="12" class="card"/>
+  <text x="782" y="108" class="sec-hdr">3. 改几何减负：横孔切角与根部加筋</text>
+
+  <!-- Sub-fig A: Teardrop hole vs circular horizontal hole -->
+  <rect x="782" y="128" width="146" height="122" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="855" y="146" text-anchor="middle" class="body" style="font-weight:700;">横孔顶改水滴形</text>
+  <!-- Circle with 45° pitched peak at top -->
+  <path d="M 831 206 A 24 24 0 1 0 879 206 A 24 24 0 0 0 872 189 L 855 172 L 838 189 A 24 24 0 0 0 831 206 Z" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
+  <circle cx="855" cy="206" r="24" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <text x="855" y="242" text-anchor="middle" class="small">45° 尖顶可减轻下垂</text>
+
+  <!-- Sub-fig B: Gusset / fillet + tool clearance check -->
+  <rect x="942" y="128" width="146" height="122" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="1015" y="146" text-anchor="middle" class="body" style="font-weight:700;">根部加筋查避让</text>
+  <!-- L-bracket with gusset triangle & camera block -->
+  <polygon points="960,158 972,158 972,226 1068,226 1068,238 960,238" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>
+  <!-- Triangular gusset -->
+  <polygon points="972,186 1010,226 972,226" fill="#99f6e4" stroke="#0f766e" stroke-width="1.6"/>
+  <!-- Camera block dashed outline above shelf -->
+  <rect x="1016" y="176" width="52" height="50" fill="#fef2f2" fill-opacity="0.7" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="1042" y="206" text-anchor="middle" class="red">相机</text>
+  <text x="990" y="218" text-anchor="middle" class="teal">筋</text>
+
+  <text x="782" y="278" class="body">• 保留螺钉穿过所需的圆形空间，再把</text>
+  <text x="794" y="296" class="body">孔顶改成尖顶，核对剩余壁厚。</text>
+  <text x="782" y="320" class="body">• 给支架加<tspan style="font-weight:700;">根部圆角/侧边三角筋</tspan>或<tspan style="font-weight:700;">缩短悬臂</tspan></text>
+  <text x="794" y="338" class="body">后，务必重新核对相机机身、螺钉头与</text>
+  <text x="794" y="356" class="body">六角扳手是否还有安装和退出的空间。</text>
+</svg>

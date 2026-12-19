@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="390" viewBox="0 0 1140 390" role="img" aria-labelledby="title desc">
+  <title id="title">支架工作台定载观测侧视基准图与四时刻变形判读</title>
+  <desc id="desc">左侧为支架侧视基准图：背板用两颗 M3 螺钉锁紧在固定于刚性工作台的立柱上，托板前端 32 mm 孔位安装规定配重的模拟相机块，右侧放置与同一工作台刚性固定的高度标尺作为不变基准，读出托板前端标记点在加载前、刚加载、保载后与卸载后的高度变化；右侧说明四个时刻各自能判断出的变形类型。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .sec-hdr { font: 700 15.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .blue { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .red { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .teal { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+      .amber { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b45309; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 8 4 L 0 7 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-blue-rev" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 8 1 L 0 4 L 8 7 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="390" class="bg"/>
+  <text x="34" y="38" class="title">怎么在工作台上判断支架“撑得住”？固定基准看四个时刻的位置</text>
+  <text x="34" y="62" class="subtitle">不靠手掰凭感觉：选同一个不变的桌面基准，用模拟相机配重记录加载前、刚加载、保载后、卸载后的前端高度。</text>
+
+  <!-- ==================== LEFT CARD: SIDE VIEW BENCH SETUP ==================== -->
+  <rect x="34" y="80" width="584" height="292" rx="12" class="card"/>
+  <text x="56" y="108" class="sec-hdr">工作台侧视观测布置（图示下弯已夸大便于读数）</text>
+
+  <!-- Rigid workbench surface -->
+  <rect x="56" y="324" width="540" height="26" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/>
+  <text x="326" y="342" text-anchor="middle" style="font:700 13px 'Microsoft YaHei',sans-serif;fill:#1e293b;">刚性工作台面（统一高度零基准 z = 0 mm）</text>
+
+  <!-- Rigid test post bolted to workbench -->
+  <rect x="92" y="138" width="48" height="186" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+  <text x="116" y="294" text-anchor="middle" class="small">固定立柱</text>
+
+  <!-- L-bracket unloaded position (dashed reference) -->
+  <!-- Back plate x=140..156, y=156..260; Shelf x=140..326, y=244..260 -->
+  <polygon points="140,156 156,156 156,244 326,244 326,260 140,260" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <!-- L-bracket loaded deflected position (solid blue, exaggerated slight droop at tip) -->
+  <path d="M 140 156 L 156 156 L 156 244 Q 230 248 326 266 L 324 282 Q 228 264 140 260 Z" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- Two M3 screws clamping back plate to post -->
+  <rect x="116" y="182" width="48" height="10" rx="2" fill="#475569"/>
+  <text x="172" y="184" class="small">两颗 M3</text>
+  <text x="172" y="200" class="small">锁紧背板</text>
+
+  <!-- Mock camera load block sitting on shelf tip (around x=252..314) -->
+  <rect x="248" y="176" width="66" height="72" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="281" y="206" text-anchor="middle" class="red">模拟相机</text>
+  <text x="281" y="226" text-anchor="middle" class="small">规定配重块</text>
+  <!-- Screw from bottom into mock camera -->
+  <rect x="276" y="248" width="10" height="32" fill="#475569"/>
+  <rect x="270" y="278" width="22" height="8" rx="1" fill="#334155"/>
+  <!-- Force arrow -->
+  <line x1="281" y1="138" x2="281" y2="170" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <text x="294" y="156" class="red">恒定载荷</text>
+
+  <!-- Tip measurement mark dots -->
+  <circle cx="326" cy="252" r="4" fill="#64748b"/>
+  <circle cx="325" cy="274" r="4.5" fill="#dc2626"/>
+
+  <!-- Reference height ruler / stand fixed on workbench at x=474 -->
+  <rect x="478" y="140" width="26" height="184" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <rect x="458" y="314" width="66" height="10" fill="#92400e"/>
+  <!-- Ticks on ruler -->
+  <line x1="478" y1="168" x2="492" y2="168" stroke="#92400e" stroke-width="1.2"/>
+  <line x1="478" y1="196" x2="492" y2="196" stroke="#92400e" stroke-width="1.2"/>
+  <line x1="478" y1="224" x2="492" y2="224" stroke="#92400e" stroke-width="1.2"/>
+  <line x1="478" y1="252" x2="496" y2="252" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="478" y1="274" x2="496" y2="274" stroke="#dc2626" stroke-width="2"/>
+  <line x1="478" y1="300" x2="492" y2="300" stroke="#92400e" stroke-width="1.2"/>
+  <text x="514" y="168" class="amber">固定标尺</text>
+  <text x="514" y="186" class="small">（或高度规）</text>
+
+  <!-- Projection lines to ruler -->
+  <line x1="330" y1="252" x2="476" y2="252" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="330" y1="274" x2="476" y2="274" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="514" y="256" class="blue">z₀（加载前）</text>
+  <text x="514" y="278" class="red">z₁ / z₂（加载后）</text>
+
+  <!-- Delta z callout -->
+  <line x1="414" y1="254" x2="414" y2="272" stroke="#2563eb" stroke-width="2" marker-start="url(#arr-blue-rev)" marker-end="url(#arr-blue)"/>
+  <text x="424" y="267" class="blue">Δz</text>
+
+  <!-- ==================== RIGHT CARD: 4 TIMESTAMPS ==================== -->
+  <rect x="638" y="80" width="468" height="292" rx="12" class="card"/>
+  <text x="660" y="108" class="sec-hdr">四次读数分别看什么？</text>
+
+  <rect x="660" y="124" width="424" height="52" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="674" y="145" class="blue">1 · 加载前（z₀）</text>
+  <text x="674" y="165" class="body">空载紧固后读基准高度，并做标记点确保每次读同一处。</text>
+
+  <rect x="660" y="184" width="424" height="52" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="674" y="205" class="teal">2 · 刚加载（z₁ → 瞬时下挠 Δz₁ = z₀ − z₁）</text>
+  <text x="674" y="225" class="body">对照允许下挠量，判断这次加载时的刚度是否够用。</text>
+
+  <rect x="660" y="244" width="424" height="52" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="674" y="265" class="amber">3 · 保持规定时长后（z₂ → 下挠增量 z₁ − z₂）</text>
+  <text x="674" y="285" class="body">保载 24 h 后多下沉了多少？再查连接处有无松动。</text>
+
+  <rect x="660" y="304" width="424" height="52" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="674" y="325" class="red">4 · 卸载静置后（z₃ → 残余变形 z₀ − z₃）</text>
+  <text x="674" y="345" class="body">记下静置时长。若仍有偏差，再查延迟恢复、松动与变形。</text>
+</svg>

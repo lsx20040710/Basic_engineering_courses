@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="540" viewBox="0 0 1140 540" role="img" aria-labelledby="title desc">
+  <title id="title">FDM 打印缺陷排查与单变量对照决策流程图</title>
+  <desc id="desc">以“切片预览中有没有这条路径”作为第一判断分支的 FDM 缺陷排查流程图：若预览中已缺路径则直接回到模型、线宽与切片算法修正；若路径存在，则按异常首次出现的位置和时机分流至体积流量/供料能力、首层象脚与翘曲、空移拉丝、横孔悬垂、错层和沿层开裂六个排查分支，最后进入保持其余条件不变、只改一项的单变量对照闭环。</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.6; }
+      .title { font: 700 22px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 14px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .node-title { font: 700 14.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .body { font: 12.5px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+      .small { font: 11.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .pill { font: 700 12px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .red { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #b91c1c; }
+      .blue { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1d4ed8; }
+      .teal { font: 700 12.8px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f766e; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="540" class="bg"/>
+  <text x="34" y="38" class="title">FDM 打印缺陷排查流程：先查切片预览有没有路径，再按出现时机单变量对照</text>
+  <text x="34" y="62" class="subtitle">安全前提：观察到碰撞或脱件先按设备规程停机；实物检查与拆检一律在运动停止、热部件冷却后进行。</text>
+
+  <!-- ==================== TOP ROW: OBSERVE -> FIRST BRANCH (PREVIEW CHECK) ==================== -->
+  <!-- Box 1: Observe -->
+  <rect x="34" y="82" width="266" height="92" rx="12" class="card"/>
+  <rect x="48" y="94" width="76" height="22" rx="11" fill="#1e293b"/>
+  <text x="86" y="109" text-anchor="middle" class="pill">步骤 1</text>
+  <text x="134" y="110" class="node-title">记录异常时空位置</text>
+  <text x="48" y="136" class="body">记下缺陷首次出现的层号、具体位置</text>
+  <text x="48" y="156" class="body">（长直段/拐角/底边/孔顶）和发生时刻</text>
+
+  <line x1="304" y1="128" x2="342" y2="128" stroke="#64748b" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- Decision Diamond / Highlight Box: FIRST BRANCH -->
+  <rect x="348" y="78" width="350" height="100" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+  <rect x="434" y="88" width="178" height="22" rx="11" fill="#2563eb"/>
+  <text x="523" y="103" text-anchor="middle" class="pill">第一分支 · 必先核对</text>
+  <text x="523" y="134" text-anchor="middle" style="font:700 17px 'Microsoft YaHei',sans-serif;fill:#1e3a8a;">切片预览中有没有这条路径？</text>
+  <text x="523" y="160" text-anchor="middle" class="small">拖层滑块对齐同层号，对照线宽、速度与空移视图</text>
+
+  <!-- NO branch to right -->
+  <line x1="702" y1="128" x2="770" y2="128" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <rect x="712" y="104" width="46" height="20" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="735" y="118" text-anchor="middle" class="red">没有</text>
+
+  <rect x="776" y="82" width="330" height="92" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="792" y="108" class="red">先回查模型和切片设置</text>
+  <text x="792" y="132" class="body">• 查 CAD 实体破面/非流形、薄壁是否太薄</text>
+  <text x="792" y="152" class="body">• 查喷嘴孔径、线宽、Arachne 和支撑设置</text>
+
+  <!-- YES branch straight down to Triage Grid -->
+  <line x1="523" y1="180" x2="523" y2="214" stroke="#0d9488" stroke-width="2.2"/>
+  <rect x="466" y="186" width="114" height="20" rx="10" fill="#f0fdfa" stroke="#2dd4bf"/>
+  <text x="523" y="200" text-anchor="middle" class="teal">有路径 → 按症分流</text>
+  <!-- Horizontal bus distributing to 6 columns (3x2 grid or 6 cards in 2 rows of 3) -->
+  <line x1="205" y1="214" x2="935" y2="214" stroke="#0d9488" stroke-width="2"/>
+  <line x1="205" y1="214" x2="205" y2="228" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="570" y1="214" x2="570" y2="228" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="935" y1="214" x2="935" y2="228" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- ==================== MIDDLE GRID: 6 FAULT TRIAGE CARDS (2 ROWS × 3 COLS) ==================== -->
+  <!-- Row 1, Col 1: Under-extrusion -->
+  <rect x="34" y="234" width="342" height="90" rx="10" class="card" style="stroke:#2563eb; stroke-width:1.6;"/>
+  <text x="50" y="258" class="blue">A · 慢处正常，长直段缺料</text>
+  <text x="50" y="279" class="body">算流量 Q ≈ w·h·v，查预览速度/流量是否触顶；</text>
+  <text x="50" y="298" class="body">单降直段速度对照 → 减轻则查料盘阻力、</text>
+  <text x="50" y="315" class="small">送料打滑、局部堵头或温度/流量上限。</text>
+
+  <!-- Row 1, Col 2: Bottom edge flare / warp -->
+  <rect x="398" y="234" width="342" height="90" rx="10" class="card"/>
+  <text x="414" y="258" class="node-title">B · 底边外扩或边角翘起</text>
+  <text x="414" y="279" class="body">对照首层与后续层：首层压扁外挤是<tspan style="font-weight:700;">象脚</tspan>，</text>
+  <text x="414" y="298" class="body">零件边角翘起是<tspan style="font-weight:700;">翘曲</tspan>。分别查首层</text>
+  <text x="414" y="315" class="small">校准与象脚补偿，或查洁净度、床温、brim 与防风。</text>
+
+  <!-- Row 1, Col 3: Stringing -->
+  <rect x="762" y="234" width="344" height="90" rx="10" class="card"/>
+  <text x="778" y="258" class="node-title">C · 凸起或孔间拉出细丝</text>
+  <text x="778" y="279" class="body">先核对预览里的<tspan style="font-weight:700;">空移线</tspan>位置，再优先确认</text>
+  <text x="778" y="298" class="body"><tspan style="font-weight:700;">耗材是否受潮</tspan>；干燥后再把喷嘴温度与</text>
+  <text x="778" y="315" class="small">回抽长度/速度分开逐项做对照。</text>
+
+  <!-- Row 2, Col 1: Horizontal hole roof droop -->
+  <rect x="34" y="336" width="342" height="90" rx="10" class="card"/>
+  <text x="50" y="360" class="node-title">D · 横孔顶部下垂塌陷</text>
+  <text x="50" y="381" class="body">看孔顶第一条悬空路径两端有没有落点（桥接）；</text>
+  <text x="50" y="400" class="body">核对模型冷却风量、桥接速度与支撑间隙，</text>
+  <text x="50" y="417" class="small">或改为 45° 水滴形孔/换摆向避开横孔。</text>
+
+  <!-- Row 2, Col 2: Layer shift -->
+  <rect x="398" y="336" width="342" height="90" rx="10" class="card"/>
+  <text x="414" y="360" class="node-title">E · 某层以上整体平移错层</text>
+  <text x="414" y="381" class="body">先对齐层号与平移轴向（X 或 Y）：排除模型</text>
+  <text x="414" y="400" class="body">固有台阶与零件整块松脱后，再查皮带松紧、</text>
+  <text x="414" y="417" class="small">同步轮顶丝、喷嘴撞翘边或线束挂扯受阻。</text>
+
+  <!-- Row 2, Col 3: Delamination -->
+  <rect x="762" y="336" width="344" height="90" rx="10" class="card"/>
+  <text x="778" y="360" class="node-title">F · 沿层间结合面开裂</text>
+  <text x="778" y="381" class="body">先分时机：<tspan style="font-weight:700;">打印中开裂</tspan>追查冷却风过大、</text>
+  <text x="778" y="400" class="body">喷嘴温度偏低、无封箱受冷风直吹；<tspan style="font-weight:700;">拧紧或</tspan></text>
+  <text x="778" y="417" class="small"><tspan style="font-weight:700;">加载后开裂</tspan>回查摆向受力、壁圈与孔周实心环。</text>
+
+  <!-- ==================== BOTTOM BAR: CONTROLLED SINGLE-VARIABLE EXPERIMENT ==================== -->
+  <rect x="34" y="444" width="1072" height="78" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="52" y="458" width="118" height="24" rx="12" fill="#0d9488"/>
+  <text x="111" y="474" text-anchor="middle" class="pill">单变量对照闭环</text>
+  <text x="184" y="475" class="node-title">提 2 个候选原因 → 锁定其余条件 → 每次只改 1 项 → 预览确认差异 → 对照实测结果</text>
+  <text x="52" y="504" class="body">• <tspan class="teal">变化符合预期</tspan>，可沿该方向进一步验证　　• <tspan class="red">变化不明显或无变化</tspan>，先核对改动是否生效，恢复原值后再验证其他原因。</text>
+</svg>

@@ -71,11 +71,11 @@ apt list --installed htop
 
 常规 APT 安装的第一条通常返回 `/usr/bin/htop`，第二条显示版本，第三条列出带 `[installed]` 标记的包记录。它们分别确认当前 Shell 找到的入口、实际能启动的程序和 APT 管理的安装状态。
 
-下面是 Ubuntu 24.04 容器中实际安装 `htop` 后取得的记录：
+下面是实际安装 `htop` 后查询得到的终端记录：
 
 ![实际查询 htop 包、程序路径、版本与安装状态](../images/07_actual_package_verification.png)
 
-图中提示符为 `root`，因为它来自隔离验证容器；本课个人 Ubuntu 中仍按前文使用普通账号和 `sudo`。图中 Bash 为 5.2、APT 为 2.8，`htop` 版本只表示这份记录，不要求你的软件源提供完全相同的小版本。
+图中的提示符和 `htop` 小版本号可能与你的系统不同，个人电脑上仍按前文使用普通账号和 `sudo`。
 
 想使用时可直接输入 `htop`，看到任务列表后按 `q` 退出。
 
@@ -115,17 +115,16 @@ sudo apt purge htop
 
 ```bash
 apt list --installed htop
-hash -r
 command -v htop
 ```
 
-第一条不应再列出它的已安装记录。Bash 可能还缓存着此前找到的命令路径，`hash -r` 清除这个查找缓存，再让 `command -v` 重新查找；它不删除程序或个人文件。当前环境没有其他同名程序时，最后一条通常没有输出。若仍有路径，先看是否是另一种方式安装的程序，不把 APT 卸载成功等同于“所有来源的同名工具都消失”。
+第一条不应再列出它的已安装记录；当前环境没有其他同名程序时，第二条通常没有输出。若卸载后 `command -v` 偶尔还返回旧路径，往往是 Bash 缓存了之前的查找结果，执行 `hash -r` 清除查找缓存再查一次即可；若清除后仍有路径，再核对是否用其他方式另装过一份同名工具。
 
-下面的真实记录先卸载，再比较缓存路径与文件是否存在：
+下面的对照记录演示了卸载后旧缓存路径与清除缓存后的区别：
 
 ![卸载后 Bash 保留旧命令路径以及清除缓存后的对照](../images/07_actual_cached_lookup.png)
 
-图中首次查询还返回 `/usr/bin/htop`，但 `ls -l` 已显示文件不存在；执行 `hash -r` 后查询才没有输出。这份 Ubuntu 24.04 容器记录解释了为什么只凭一个路径不能判定卸载失败。普通用户仍按上文使用 `sudo`。
+图中首次查询还返回 `/usr/bin/htop`，但 `ls -l` 已显示文件不存在；执行 `hash -r` 刷新查找缓存后，查询就没有输出了。
 
 一些包原来作为依赖自动安装，后来不再被已装包需要。先预览：
 
@@ -148,7 +147,7 @@ sudo apt autoremove --dry-run
 | `Unmet dependencies` | 哪个包要求哪个依赖，是否混用了发行版或来源 | 先核对来源与版本，再预览修复计划，避免盲目接受删除 |
 | 包已安装，命令仍找不到 | `apt list --installed`、`command -v`、当前环境 | 区分包安装、命令名称与 PATH，而不是重复安装全部软件 |
 
-需要处理确实存在的损坏依赖时，可以先运行只预览的 `apt --fix-broken --simulate install`，读清它建议安装或移除什么；原因和清单确认后，再考虑 `sudo apt --fix-broken install`。修复命令不保证按自己的预想处理所有问题，完成后还要回到原来的安装或运行检查。
+如果确实遇到损坏依赖，可以先运行只预览的 `apt --fix-broken --simulate install` 核对变更清单，确认不会误删需要的软件后再执行 `sudo apt --fix-broken install`。
 
 ## 小练习：安装和卸载分别需要哪些证据
 
@@ -158,7 +157,7 @@ sudo apt autoremove --dry-run
 2. 记录 B：`command -v htop` 返回 `/usr/bin/htop`，`htop --version` 显示版本，`apt list --installed htop` 显示 `[installed]`。这三项分别补上什么证据？
 3. 记录 C：执行 `apt remove htop` 后，APT 不再列出已安装的 `htop`，但主目录中还有自己的配置文件。卸载是否必然失败？若还有同名命令路径，应先检查哪里？
 
-只为本课新装的工具，可按上文选择保留或 `remove`；需要再用时可通过同一包名重新安装。不执行练习范围外的 `autoremove`，也不删除个人配置来追求空目录。
+只为本课新装的工具，可按上文选择保留或 `remove`；需要再用时可通过同一包名重新安装。
 
 ## 参考结果与解释
 
@@ -173,10 +172,6 @@ sudo apt autoremove --dry-run
 | Ubuntu 官方：Install and manage packages | https://ubuntu.com/server/docs/how-to/software/package-management/ | 2026-07-16 | 核对 `apt update`、`install`、`remove`、`purge` 和 `upgrade` |
 | Ubuntu 官方：Managing your software | https://documentation.ubuntu.com/server/tutorial/managing-software/ | 2026-07-16 | 理解 APT 软件包、依赖和 `autoremove` |
 | Snap 官方入门文档 | https://snapcraft.io/docs/tutorials/get-started/ | 2026-07-16 | 查询 Snap 的查找、安装、列表和卸载命令 |
-
-| Canonical 官方固定源文 | [软件包管理](https://github.com/canonical/ubuntu-server-documentation/blob/3238607359310a573aca203209e86362003f8754/docs/how-to/software/package-management.md)、[软件管理入门](https://github.com/canonical/ubuntu-server-documentation/blob/3238607359310a573aca203209e86362003f8754/docs/tutorial/managing-software.md) | 2026-10-02 核对 | 索引、安装、升级、移除和依赖；源文 26.04 示例不替换本课 24.04 条件 |
-| Ubuntu 24.04 本机 APT 与 Bash 手册 | `apt 2.8.3` 的 `apt(8)`；GNU `bash-doc 5.2.21-2ubuntu4` 的命令查找与 hash 章节 | 2026-10-02 核对 | upgrade/full-upgrade、配置保留和 Bash 命令缓存 |
-| 本文实际终端截图 | Ubuntu 24.04.5 容器，Bash 5.2.21、APT 2.8.3；[配图来源与核验](../配图来源与核验.md) | 2026-10-02 截取 | 对照实际输入、输出和错误，不代表 Windows、WSL 或 ROS 2 实测 |
 
 ## 下一步
 
